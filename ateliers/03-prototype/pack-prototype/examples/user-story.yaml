@@ -1,51 +1,47 @@
+# Source : epic AS2-3 « Gestion des commentaires » (projet Ai Shift 2026)
+# Board : le board AS2 (VOTRE-SITE.atlassian.net)
+# Périmètre retenu pour le prototype : le cycle commenter un passage → répondre →
+# assigner → retrouver dans le centre → résoudre, plus le cas « passage supprimé ».
+# Hors périmètre AS2-3 : e-mail, push, réactions emoji, échéance.
 user_story:
-  key: AISDLC-456
-  parent_opportunity: checkout-mobile-abandon
-  as_a: "acheteur mobile dont l'autocomplete d'adresse échoue"
-  i_want: "pouvoir basculer vers une saisie manuelle de mon adresse de livraison en 1 tap"
-  so_that: "je puisse valider ma commande sans quitter l'app ni appeler le support"
+  key: AS2-3
+  parent_opportunity: gestion-des-commentaires
+  as_a: "membre d'un espace qui relit une page partagée, y compris en lecture seule"
+  i_want: "commenter une phrase précise, en discuter, l'assigner à un collègue et la retrouver dans un centre de notifications"
+  so_that: "je puisse faire un retour sans modifier le contenu, et que la personne concernée sache ce qu'on attend d'elle"
   acceptance_criteria:
     - id: AC-1
-      given: "Je suis sur l'écran « Adresse de livraison » en mobile et l'autocomplete Google Places répond 200 OK"
-      when: "Je tape au moins 3 caractères dans le champ adresse"
-      then: "Je vois au moins 1 suggestion dans les 400 ms et je peux la sélectionner d'un tap"
+      given: "Je consulte la page « Spécification — partage et édition » (accès lecture ou édition) et le panneau de commentaires est vide"
+      when: "Je sélectionne la phrase « Le passage commenté est surligné et un clic ouvre le fil. » et je publie « Il faut pointer la phrase exacte. »"
+      then: "Le texte de la page n'est pas modifié, la phrase est surlignée, et le commentaire apparaît dans le panneau latéral"
       testable: true
     - id: AC-2
-      given: "Je suis sur l'écran « Adresse de livraison » en mobile et Google Places répond en erreur (5xx, timeout > 2 s, ou 0 résultat après 3 caractères)"
-      when: "L'erreur est détectée"
-      then: "Un lien « Saisir mon adresse manuellement » apparaît sous le champ, et un tap ouvre un formulaire 5 champs (rue, complément, code postal, ville, pays)"
+      given: "Le fil de Camille est ouvert dans le panneau latéral"
+      when: "Léa répond « Je prends cette phrase. »"
+      then: "La réponse s'affiche sous le commentaire d'origine, dans l'ordre chronologique, sans fil imbriqué"
       testable: true
     - id: AC-3
-      given: "Je remplis le formulaire manuel avec rue=10 rue des Lilas, cp=43000, ville=Le Puy-en-Velay, pays=FR"
-      when: "Je tape sur « Valider mon adresse »"
-      then: "L'adresse est acceptée, affichée sur le récap, et je peux passer à l'étape paiement"
+      given: "Je rédige un commentaire sur la phrase sélectionnée et Léa est membre de l'espace avec accès à la page"
+      when: "Je saisis @Léa et je coche « Lui assigner »"
+      then: "Léa devient l'unique assignée du commentaire"
       testable: true
     - id: AC-4
-      given: "Je remplis le formulaire manuel avec un code postal invalide (`00000`)"
-      when: "Je tape sur « Valider mon adresse »"
-      then: "Le champ « code postal » est marqué en erreur avec le message « Code postal non reconnu », aucun passage à l'étape suivante"
+      given: "Un commentaire m'est assigné et je ne l'ai pas encore lu"
+      when: "J'ouvre le centre de notifications, vue « Assignés à moi »"
+      then: "Le commentaire apparaît comme non lu, et un tap ouvre la page en mettant le passage en évidence"
       testable: true
-  code_hints:
-    - repo: aisdlc-sandbox
-      path: "apps/web/src/checkout/AddressStep.tsx"
-      note: "Composant actuel qui porte l'autocomplete. À étendre, pas réécrire."
-    - repo: aisdlc-sandbox
-      path: "packages/api-client/src/places.ts"
-      note: "Wrapper Google Places. Ajouter détection timeout + 0 résultats."
-    - repo: aisdlc-sandbox
-      path: "apps/web/src/checkout/__tests__/AddressStep.test.tsx"
-      note: "Tests existants à compléter avec le scénario fallback."
-  design_hints:
-    - file_key: "fig_AISDLC_DS_main"
-      node_id: "412:88"
-      note: "Composant TextField avec slot error déjà dispo dans AI SDLC DS."
-    - file_key: "fig_AISDLC_Prototypes"
-      node_id: "9:21"
-      note: "Page checkout existante — ajouter le flow fallback à côté."
+    - id: AC-5
+      given: "Le commentaire est assigné à Léa"
+      when: "Léa marque le fil comme résolu, ou le passage commenté a été supprimé par quelqu'un d'autre"
+      then: "Si le passage existe, il n'est plus surligné, le fil est masqué mais consultable, et il quitte « Assignés à moi ». S'il a été supprimé, le commentaire reste dans le panneau avec la mention « Passage supprimé » et rien n'est surligné"
+      testable: true
   non_functional:
     - "a11y-AA"
-    - "i18n (FR-fr prioritaire, EN-en en V2)"
-    - "perf (fallback visible en < 500 ms après détection de l'erreur)"
-  effort_estimate_days: 2
-  open_questions: []
+    - "temps réel : un nouveau commentaire est visible sans recharger la page"
+    - "un accès en lecture seule suffit pour commenter"
+    - "pas de notification e-mail ni push (hors périmètre AS2-3)"
+  effort_estimate_days: 3
+  open_questions:
+    - "AS2-3 : que deviennent les commentaires si la page entière est supprimée ?"
+    - "AS2-3 : une sélection qui traverse plusieurs blocs reste hors de ce prototype."
   status: ready_for_proto_and_qa

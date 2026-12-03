@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aisdlc/pivots/handoff-manifest.schema.json",
+  "title": "HandoffManifest",
+  "description": "Sortie de Proto Builder : handoff/handoff-manifest.json dans design-output/<featureId>/. Consommé par les agents Qualité & Tests et Architecture & Code. Un statut ready_for_implementation exige les validations sponsor et users.",
+  "type": "object",
+  "required": ["schemaVersion", "featureId", "status", "sources", "artifacts", "requirements", "openQuestions", "validation"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "featureId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$" },
+    "status": { "type": "string", "enum": ["review_required", "ready_for_implementation"] },
+    "sources": {
+      "type": "object",
+      "required": ["requirementsPath", "designSystemPath", "codebaseRoot", "screenManifestPath", "prototypePath"],
+      "additionalProperties": false,
+      "properties": {
+        "requirementsPath": { "type": ["string", "null"] },
+        "designSystemPath": { "type": ["string", "null"] },
+        "codebaseRoot": { "type": ["string", "null"] },
+        "screenManifestPath": { "type": "string" },
+        "prototypePath": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["implementationBrief", "acceptanceCriteria", "traceability"],
+      "additionalProperties": false,
+      "properties": {
+        "implementationBrief": { "type": "string" },
+        "acceptanceCriteria": { "type": "string" },
+        "traceability": { "type": "string" }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^REQ-[0-9]{3}$" }
+    },
+    "openQuestions": { "type": "array", "items": { "type": "string" } },
+    "validation": {
+      "type": "object",
+      "required": ["sponsor", "users"],
+      "additionalProperties": false,
+      "properties": {
+        "sponsor": { "type": "string", "enum": ["not_yet_validated", "validated"] },
+        "users": { "type": "string", "enum": ["not_yet_validated", "validated"] }
+      }
+    }
+  },
+  "if": { "properties": { "status": { "const": "ready_for_implementation" } }, "required": ["status"] },
+  "then": {
+    "properties": {
+      "validation": {
+        "properties": {
+          "sponsor": { "const": "validated" },
+          "users": { "const": "validated" }
+        }
+      }
+    }
+  }
+}
