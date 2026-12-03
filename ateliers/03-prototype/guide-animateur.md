@@ -1,7 +1,7 @@
 # Guide facilitateur — Atelier 3 · Prototype
 
-> **Lead** : Yassine AQEJJAJ · **Mercredi 17 h – 19 h** · 20 participants, 4 sous-groupes de 5.
-> **Objectif** : chaque sous-groupe fait passer 1 à 2 stories `prete` du projet Jira AS2 dans la chaîne Flow Mapper → Design Generator → Proto Builder, et obtient un prototype HTML/JS interactif avec son `handoff-manifest.json`.
+> **Lead** : Yassine AQEJJAJ · **Mercredi 17 h – 19 h** · 20 participants, travail individuel.
+> **Objectif** : chaque participant fait passer 1 à 2 stories `prete` dont il est le rapporteur dans la chaîne Flow Mapper → Design Generator → Proto Builder, et obtient un prototype HTML/JS interactif avec son `handoff-manifest.json`.
 
 ## Alignement Specify (nov 2026)
 
@@ -27,7 +27,7 @@
 - [ ] Les sous-agents `design-generator` et `proto-builder` sont présents dans `.cursor/agents/` (copiés par `install.sh`).
 - [ ] Les variables `ATLASSIAN_SITE_URL`, `ATLASSIAN_EMAIL` et `ATLASSIAN_API_TOKEN` sont exportées sur chaque poste. Aucun autre jeton n'est nécessaire.
 - [ ] Lecture AS2 OK avec le compte de chaque participant (il en est le rapporteur).
-- [ ] Consigne lab : ne pas prendre AS2-3 (démo) ; viser 1 à 2 stories `prete` par binôme.
+- [ ] Consigne lab : le lab est individuel. Ne pas prendre AS2-3 (démo) ; viser 1 à 2 stories `prete` par participant.
 
 ## Timing détaillé (17 h – 19 h)
 
@@ -35,8 +35,8 @@
 |---|---|---|---|
 | 17 h 00 | 10 min | Accueil | Rappel : Prototype et Quality consomment la **même** entrée Jira. Pas de dépendance entre eux. |
 | 17 h 10 | 25 min | Démo | Yassine joue la chaîne complète sur 1 story. Montrer : Jira → flow → maquettes → prototype HTML → `handoff-manifest.json`. |
-| 17 h 35 | 65 min | Lab | 4 sous-groupes × 1 à 2 stories. Visé : 1 prototype interactif et 1 handoff par sous-groupe. |
-| 18 h 40 | 20 min | Restitution | Démo croisée : chaque groupe ouvre le `interactive/index.html` d'un autre groupe et relève 1 point UX. |
+| 17 h 35 | 65 min | Lab | Chaque participant traite 1 à 2 de ses stories `prete`. Visé : 1 prototype interactif et 1 handoff par participant. |
+| 18 h 40 | 20 min | Restitution | Démo croisée : chaque participant ouvre le `interactive/index.html` d'un autre et relève 1 point UX. |
 
 ## Prompts de lancement (Composer)
 
@@ -77,7 +77,7 @@ Pas de commentaire Jira sans invitation explicite de l'animateur.
 
 ## Critères de clôture (go/no-go pour Quality et Code)
 
-- [ ] 1 prototype interactif par sous-groupe, soit 4 à 8 au total, qui s'ouvre sans serveur.
+- [ ] 1 prototype interactif par participant (au moins une story `prete`), qui s'ouvre sans serveur.
 - [ ] Chaque `handoff/handoff-manifest.json` valide `pivots/handoff-manifest.schema.json`, avec statut `review_required` tant que les validations ne sont pas faites.
 - [ ] Chaque `screens-manifest.json` valide `pivots/screens-manifest.schema.json`.
 - [ ] Tous les AC de chaque story sont couverts par un REQ, un écran et une action.
@@ -85,7 +85,7 @@ Pas de commentaire Jira sans invitation explicite de l'animateur.
 
 ## Pièges fréquents
 
-- **Dérive vers Figma** : les agents ne produisent plus de fichier Figma. Si un groupe ouvre Figma, revenir à `design-output/`.
+- **Dérive vers Figma** : les agents ne produisent plus de fichier Figma. Si un participant ouvre Figma, revenir à `design-output/`.
 - **Action non simulée** : un bouton affiché sans comportement dans `interactive/`. Le corriger, ou le marquer comme non simulé dans `prototype-flows.md`.
 - **Maquette sans REQ** : Design Generator doit rattacher chaque écran à un REQ. Sinon, revenir à Flow Mapper.
 - **Handoff prématurément prêt** : le statut `ready_for_implementation` exige `sponsor` et `users` validés. Sans cela, rester sur `review_required`.
