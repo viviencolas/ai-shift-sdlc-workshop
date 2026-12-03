@@ -273,6 +273,22 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 @media(max-width:790px){.pipeline{flex-direction:column}.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}.part-label{margin-top:46px}}
 @media print{.daynav,.pager{display:none!important}.part-label{break-after:avoid}}
 
+
+.milestone{margin:20px 0;border:1px solid #bfe3cb;border-left:4px solid #1f6a3a;background:#f1faf4;padding:14px 20px;border-radius:0 15px 15px 0;font-size:14px}
+.milestone>strong,.contract>strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.milestone>strong{color:#1f6a3a}
+.milestone ul,.contract ul{margin:6px 0 0}
+.contract{margin:20px 0;border:1px solid #f0d08a;border-left:4px solid #b07800;background:#fffaf0;padding:14px 20px;border-radius:0 15px 15px 0;font-size:14px}
+.contract>strong{color:#7a4b00}
+.contract p{margin:4px 0}
+.hint{margin:10px 0;border:1px dashed #cfdaf5;background:#f7f9ff;border-radius:12px;padding:10px 16px;font-size:14px}
+.hint summary{color:#2a4a8a}
+.hint[open]{background:#eef3ff}
+.hint p{margin:8px 0 2px}
+.think{font-size:14px;color:#4a4a48}
+.think li::marker{content:"? ";color:var(--poppy);font-weight:700}
+.learn{font-size:14px;border-top:1px solid #e5e3e1;padding-top:12px;margin-top:22px}
+@media print{.hint{break-inside:avoid}}
 </style><style id="nav-css">
 .sidebar nav.toc2{gap:0}
 .sidebar .toc2 a,.sidebar .toc2 .toc-sec{display:flex;align-items:baseline;gap:8px;width:100%;box-sizing:border-box;margin:0;padding:6px 12px;border:0;border-left:2px solid transparent;border-radius:0;background:none;box-shadow:none;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.45;color:#595956;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:color .15s ease-out,background-color .15s ease-out}
@@ -298,13 +314,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 </style></head><body data-store="ai-shift-j2-specify-v2">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="topbar"><a class="brand" href="index.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABlCAMAAAALWMqpAAAAYFBMVEX///////7//v7+/v7//f39/f38/Pz7/Pv79/jt5ufaztDJtLjQk5z5YnVxcHT3UWVZWF1YV1xXVltWVVtWVVpVVVlTUldPTVP4SmD4SV/4SF/4SF74RFr4PlV0RlBIR0wTHDolAAAM2ElEQVR42u2dibKrOA5AaQwEzBJgEpYOqfz/X44Wb4BJSO7tN0tQVfe7gDHmRJJlYUMQHHLI/46EkZWDxtvswnC2I8RdB5id8PiPVBrJ1LGD4U56mSzKsrwbmWArl+nB8CU+Be9M1AYjI2EEiKiKh0d8gi+VBcCbiN14s0IYp+k+KIYHrbUgvuI8oeKNLjsr4zjcgGEhwYoPQ16qX4j47tM4+OFphsNwA1uW0aGEK/VDfM/pGXOe7mV6KOHc+2XlTnyMEAz58IQz9QMke/ERwtu9zA6Cmh+p3+0tGYf7reC45+vtN5Dn99TPKGERHkoIBIq31c8o4WHGxO8D9VNKeD9/O0Hi90rTrKwITl9OcA+/22TldhB8n99QWhkOgm/b71SmVsrJa8Vfmp+JAvm6/0CA9gwPQOhJyu9UwTDKzq/jFwQYRiFKFHoBAsHiKwlGQfnaAbIGhiri9gO8/X3/Rje4qwPZB3C8Dd9HMAyzYRp/ByC6wa/rR/YZ8E6AQFB+mQruNODdAKcyCb/LgNPzNP4ewK9Twd0KuBcgFosOBfwc4JepYBTuVcDdAEkFv8UNhgEo4O13AX6VCsIgeHcO+g2Au4fEAuX/twsZaVqHzqAuAQ7juJVgheHIf8qGExTx5yw4O9/GTXoTTSzSGdQFwPu0kA9yCmmGkv4vK2C+oYAj0JvOZSFlxgKaagECwmwphbVpytu8VsEkyB9td3nIIP6l+xFBWlQgWfCHdDCKNiwY8J0L6apGNs0ArkXOakqDfQDrS/O7ALtH3z9yqPsPiTcIHMf7OU+D2dzotJxmAKOluAD39cP/CMD6Utd99YcAogv0JZanqUgRUTjvbZ5pYBTMARb/MYBdWz/+FMBoYXea3yBX83cx3tkPcHxu7f9HAD0ukB+uhWtlHd4AeDs/AyhYTmIBUMQJSyxsMc+Zi9KqOO4RCiDU7Z4rTEHhVJVYid39tmIIiIRbbvVDh+tweJw2csoQuOwGCDacb9kwNM92PC5A4TbP3pHYqibwFT8pDfQepI2NGzA/wlOVi5enewBu+H/U1ncAbjlBYcI/kLy3AAVNy2bBxRRJwGU8geNpXprCBawXjyHAvsqcc+FIlnPBHGJOHWWneicfMOjgNGkPUCvNlpwDhoHwCuDmnSMhF2A4lyjcp4FxkOZV1V2sKIAx3GXdP1i6S5UGono0l0snra4laPNXPOGE1ejSj76CmAGUo+obt2LojGPUVFl1qmjfVbn2v8XDnA8HGrwgtiLv20tnD3SX68WW6+YRpqcPGafzPATGQEYRyp5p4F8rDfROGBRBVmGrVgDhQP3omprlcnnAnWb1FY5WgWPNVd+2XZXGWA2ompK2e8CdJV6AMZJqVcVNCwiJFAKsrTRwwRQcJO2+tPYAVWS22h4amzwDuFDAGYT05gJM0rnM4kD8Ibz84qzqoR26UY0GKERW97C/aanF7QW2MgTSdnWqPX8sJKhHjWEyVqNLt82FrBYB1i3Da0EwHIzjv4BIc2kaVbKpOcpmUho1nIWOM1aBgZJW18YbWEUNOmg7ojXAhQJGeqESy3wsvJTzInMTeQ2Ym90qs+hbBRDMDw+AgqD0HRKsRA4aVdthBd1de+0ywdU0XLrr6f6LAOq4snLT7isgOQUStbLpqWgPJYErOgUEyMXU9aBMFsQaIO9/XFtb3YPUu3ZHOWuAcwXECb+Ds8hrdzJhSwPBTtsW8XVdRU65gpazS5N4D1fl/XPoCQCmPMFxUEH1m6OWYg9RBAKNG02UBuqyonNBY1Un0nZ6AB8kSYX9FDhJU5JVLQicYTxdrwE0GuBVVUz7uVGyqHr86eF3DZ4BlNZq4fBwv9lFXsPTdNY8oeUHqH/fR64yMDqM4Yiw7ZWHD7h3zkktax3mxFQcNgVVQzrHUpGmSroEAcxmgTXctN5Bv4hrhSqc6pTL1AAzu99u5fSzVk86EbRgm28Jsmm23GF3QvWJD6zQiLqc83ZpogNpEcOd4R2cYo5j1WYGfSD8e2KAJ/KJ4OyVc8zihONxdI0NaGbCgTQAFHgkFsAD2CJQCqxPijz9InCZk5I0KPpmDhBOFvEJ90PNEqtLEn1Z06utAA730njAMEzLJd4fA8ReFBuakArYoRzdNzQ0OcUkQpUDR4U3kAmOc7RLTCu+Xx37Ct7GoYcCqOJlugIcUfWe4pyBcNzkCBdzNZAaGFMDuTz0YQuf7ANoXaCvh/khQLBBcuiViBdjYf6jz5Y3JMjGwbJjDtHg9H9BF4IdQ93nOkAkjaTiS4ABetHGHZiQamO3H2MkTZ4Y/WP+aHwAgxlAcCEvAdpRSBiWPwLo6YWXyYMVwDxj7y9hiKJuiAI/6kbiGDCh4zupGzERGZs09iKxFyC4QN2ryFoBhEvWvQmvu7UP/AjgOBmA9Lhu/F0NfAEQwoVeC/d+gXZa0OaY9A56FnFa3ogwvUjiA+jW21PvDT4DAsnOhNc27v4xQJNHgBBmSegdgN6RyEuAbaMFIztKi2bNFVUohluryKxP0DN4AeJ9bgC8NLOK8YIQSLbOGKP5CKBnLGyepmH+70cAPWPhlwCvMwFrhQBb9YMY+3VGF98F6NTaXR4YMbYYkF7tWLj9BKAnG+MCXI+T39LADwDWM8k59KbYF4JnLHJtMsoOvGnCrVttW7ECAqa20mkWFTa9DTD8pzTw70m+DRAa6j7l41A7xpDl0vHAmGI9cyOLTqR71om4QidgTNzJV2HMK4DLjPSv+UDqQ8ItgPkmwEVxbjUHX9h4JCPWN6LjQF8YU7NqzbPaJh49caKZIvrPAMoFwF/qhf3PRBLuSPvKA5CdGA8thJO4pwEwDqCYUUoBoVSdtM7SBFuBdJCoOHBZLwPUgWTyqQYun8r9Why4mZZVv3ycqIGBHonw2C0P1EiEhyMqiar8FfbLbLUcOHcV6A9pGSYO2xrDbQYIFQk19KD8DWbE3IptO9ReashnnUiwAOiORPKfANx4Llwp3Vk8ExEnUpxa+jJgqIKcVVJ5GdXrPnJlj7HpQzTAynVubtrB+SEp8v6hD1zOTMBpVaE78/LjsbB/ZkLMzQObUu+RIsulbEyB+ZeuKaT7kimhDPTRcKRbsGUmBB665FzCdiIxZ8ODfAaIJVUdadZeKYXi1CvtD2l2rZIJewGCExw3sjF47DZ8BHBrbgx6L0pCm4GBSqiCFYKjAwp2yGDmZ3A3crmYG+EkVYPpwx4nwlCms+auKYlVYlbVkQX4yzgXhH16gGNKcUM+C2OCZGbD0Iu4+cB8ujvz24bdADddIOeUnZGB5oK6CVt2KNKgT0vUo8SKs8rUhTBB2V+RC4HB8+oHHBRGx80FMpF1Xe0OReoOBziyuzSLAcpnPnBlw/OMtCwnO79tuu/3gRvzAwWEdY8rRrMoPJBq+aESGHGvDvB+09BYPf8x4Q9rJSCsgQf+13Q9PyqCK5xABbl6OAUzq3lHJdWeGgFinhCfSdFO2w4GiK1oDEDcsgBpaw5wEcjgM5HIUdAIH4mctfx8hipYX16rBIh61ljXKj1Hzyl7s7/XgTJEMjTmujqJZNChqjbVdDBqMWEPRN6mFoqts6JRJXnYhuFPcsrr7qGfqah2EEB+2mk1ELesBkJFi144mkcrC+OjP6M00fGmQ/bDOdL0lDvPK5IcJUu1ogX6AO83EwrAYnGHdB/JxlRPUVdVXeTyZB94w7/S1EJpMCpZ1bre/KRibJkX1awdqblUnupnOHwoEKutjcHIuFx17l/49pNZ+rHSlFD4D3gmV/hmXcT6//HikFjWItQTlfkFuYcPPe14c4bbYp2Iz/zM9IN9AF9NDsTJOu58ZnsDsTqwmsgT+2b2CLUrXh6JTS3ClBSmmsQWi4N1O+ZlxGzKtfBNwF6Oh59MC9qngV+2UmmlguNtej279Fgr92SWJXCRr97t+XS5a5l82YLhKCoXBKf8xRtmn2ng9HVL1mny6TgjiG/CCp68LfrZivUvfO3EaqbvONzPRaam4oce2XprB84P/sb34K0X/a/XiQQv57by+ojsGwF63htDK5XKspDZhhzvjZmrYDb9vXwEMoy4Vm46+2U8HOBTN2hWa46TX/wOMP3a18Nvr3sd/eLll4XH++8+luMNjD95A+jBTxG8faqExztUmeDteIvvD6OZj98jfbwOXhF834xx4CePb7NogvQu/eE99Suz43sOdlSHr9PfjXAEfLQ8+yDnKqHciZDwFcf3RJZKGGqEr75ogx8Fyg718yihQjgNGxBH/h4QJQ2Pj6NtIqTvUvFiuXH+Ua/bBApaYr7wwPfEFQaRlGq5pv2wHG0OJa3KP/A9R6i+bChxMbBZ9EofNsyMmh7ygqFilC4/rRke9HYzjNxJHfxx16PffT++Pj4vfMgh/03yb8G9D6aFwpFfAAAAAElFTkSuQmCC" alt="Devoteam" class="brand-logo"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Guide de la semaine</small></span></a><nav class="topright" aria-label="Ressources"><a href="index.html#conventions">Conventions</a><a href="#concepts">Référentiel</a><a href="#briques">Briques du jour</a><a href="produit-notion-like.html">Le produit</a></nav></header>
-<div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head" id="toc-week-head">La semaine</span><div class="toc-week" role="group" aria-labelledby="toc-week-head"><a class="toc-day toc-home" href="index.html" title="Accueil et conventions" aria-label="Accueil et conventions">⌂</a><a class="toc-day" href="jour-1-discover.html" title="Jour 1 · Discover" aria-label="Jour 1 · Discover">J1</a><a class="toc-day" href="jour-2-specify.html" aria-current="page" title="Jour 2 · Specify" aria-label="Jour 2 · Specify">J2</a><a class="toc-day" href="jour-3-prototype.html" title="Jour 3 · Prototype" aria-label="Jour 3 · Prototype">J3</a><a class="toc-day" href="jour-4-quality.html" title="Jour 4 · Quality" aria-label="Jour 4 · Quality">J4</a><a class="toc-day" href="jour-5-code.html" title="Jour 5 · Code" aria-label="Jour 5 · Code">J5</a></div><span class="toc-head">Jour 2 · Specify</span><a class="toc-sec" href="#parcours" data-nav="parcours" title="Le parcours de l’atelier"><span class="toc-n" aria-hidden="true">1</span>Objectif</a><a class="toc-sec" href="#preparer" data-nav="preparer" title="Avant de commencer · Exercice 0"><span class="toc-n" aria-hidden="true">2</span>Prérequis</a><a class="toc-sec" href="#horaire" data-nav="horaire" title="135 minutes, étape par étape"><span class="toc-n" aria-hidden="true">3</span>Déroulé</a><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g4" title="4 · Concepts et référentiel"><span class="toc-n" aria-hidden="true">4</span>Référentiel<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g4" hidden><a href="#referentiel" data-nav="referentiel" title="Référentiel · INVEST, DoR, DoD &amp; Gherkin">Référentiel</a><a href="#demo" data-nav="demo" title="Démo · l’epic de l’animateur">Démo</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g5" title="5 · Exercices et points de contrôle"><span class="toc-n" aria-hidden="true">5</span>Exercices<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g5" hidden><a href="#skill" data-nav="skill" title="Exercice 1 · Rule et skill">Ex. 1 · Rule et skill</a><a href="#refiner" data-nav="refiner" title="Exercice 2 · Affiner son epic">Ex. 2 · Affiner l’epic</a><a href="#publisher" data-nav="publisher" title="Exercice 3 · Relecteur et publieur">Ex. 3 · Relire, publier</a><a href="#publier" data-nav="publier" title="Exercice 4 · /publier en parallèle">Ex. 4 · /publier</a><a href="#bonus" data-nav="bonus" title="Bonus pour les plus rapides">Bonus</a></div></div><a class="toc-sec" href="#kit" data-nav="kit" title="Kit participant · fichiers à copier"><span class="toc-n" aria-hidden="true">6</span>Briques</a><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g7" title="7 · Solutions de secours et dépannage"><span class="toc-n" aria-hidden="true">7</span>Dépannage<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g7" hidden><a href="#solutions" data-nav="solutions" title="Solutions de secours">Solutions</a><a href="#aide" data-nav="aide" title="En cas de problème &amp; ressources">Dépannage</a></div></div><a class="toc-sec" href="#bilan" data-nav="bilan" title="Bilan et partage"><span class="toc-n" aria-hidden="true">8</span>Bilan</a><a class="toc-sec" href="#passage-j3" data-nav="passage-j3" title="Vers les jours 3 et 4"><span class="toc-n" aria-hidden="true">9</span>Jour suivant</a></nav><div class="sidebottom"><strong>Suivi du jour</strong><div class="progressbox"><div class="progressbar" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="progress-fill"></div></div><div class="progresslabel" id="progress-label">0 / 0 points vérifiés</div></div><p>Les points cochés sont mémorisés localement dans ce navigateur.</p><p class="identity-help"><strong>Vos epics et stories</strong> : celles dont vous êtes le rapporteur dans AS2, retrouvées avec <code>reporter = currentUser()</code>. Aucune clé à saisir.</p></div></aside>
+<div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head" id="toc-week-head">La semaine</span><div class="toc-week" role="group" aria-labelledby="toc-week-head"><a class="toc-day toc-home" href="index.html" title="Accueil et conventions" aria-label="Accueil et conventions">⌂</a><a class="toc-day" href="jour-1-discover.html" title="Jour 1 · Discover" aria-label="Jour 1 · Discover">J1</a><a class="toc-day" href="jour-2-specify.html" aria-current="page" title="Jour 2 · Specify" aria-label="Jour 2 · Specify">J2</a><a class="toc-day" href="jour-3-prototype.html" title="Jour 3 · Prototype" aria-label="Jour 3 · Prototype">J3</a><a class="toc-day" href="jour-4-quality.html" title="Jour 4 · Quality" aria-label="Jour 4 · Quality">J4</a><a class="toc-day" href="jour-5-code.html" title="Jour 5 · Code" aria-label="Jour 5 · Code">J5</a></div><span class="toc-head">Jour 2 · Specify</span><a class="toc-sec" href="#parcours" data-nav="parcours" title="Le parcours de l’atelier"><span class="toc-n" aria-hidden="true">1</span>Objectif</a><a class="toc-sec" href="#preparer" data-nav="preparer" title="Avant de commencer · Exercice 0"><span class="toc-n" aria-hidden="true">2</span>Prérequis</a><a class="toc-sec" href="#horaire" data-nav="horaire" title="135 minutes, étape par étape"><span class="toc-n" aria-hidden="true">3</span>Déroulé</a><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g4" title="4 · Concepts et référentiel"><span class="toc-n" aria-hidden="true">4</span>Référentiel<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g4" hidden><a href="#referentiel" data-nav="referentiel" title="Référentiel · INVEST, DoR, DoD &amp; Gherkin">Référentiel</a><a href="#demo" data-nav="demo" title="Démo · l’epic de l’animateur">Démo</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g5" title="5 · Exercices et points de contrôle"><span class="toc-n" aria-hidden="true">5</span>Exercices<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g5" hidden><a href="#skill" data-nav="skill" title="Exercice 1 · Rule et skill">Ex. 1 · Rule et skill</a><a href="#refiner" data-nav="refiner" title="Exercice 2 · Affiner son epic">Ex. 2 · Affiner l’epic</a><a href="#publisher" data-nav="publisher" title="Exercice 3 · Relecteur et publieur">Ex. 3 · Relire, publier</a><a href="#publier" data-nav="publier" title="Exercice 4 · /publier en parallèle">Ex. 4 · /publier</a><a href="#bonus" data-nav="bonus" title="Bonus pour les plus rapides">Bonus</a></div></div><a class="toc-sec" href="#kit" data-nav="kit" title="Kit participant · références et formats"><span class="toc-n" aria-hidden="true">6</span>Briques</a><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g7" title="7 · Se débloquer et dépannage"><span class="toc-n" aria-hidden="true">7</span>Dépannage<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g7" hidden><a href="#solutions" data-nav="solutions" title="Se débloquer">Se débloquer</a><a href="#aide" data-nav="aide" title="En cas de problème &amp; ressources">Dépannage</a></div></div><a class="toc-sec" href="#bilan" data-nav="bilan" title="Bilan et partage"><span class="toc-n" aria-hidden="true">8</span>Bilan</a><a class="toc-sec" href="#passage-j3" data-nav="passage-j3" title="Vers les jours 3 et 4"><span class="toc-n" aria-hidden="true">9</span>Jour suivant</a></nav><div class="sidebottom"><strong>Suivi du jour</strong><div class="progressbox"><div class="progressbar" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="progress-fill"></div></div><div class="progresslabel" id="progress-label">0 / 0 points vérifiés</div></div><p>Les points cochés sont mémorisés localement dans ce navigateur.</p><p class="identity-help"><strong>Vos epics et stories</strong> : celles dont vous êtes le rapporteur dans AS2, retrouvées avec <code>reporter = currentUser()</code>. Aucune clé à saisir.</p></div></aside>
 <main class="article" id="main"><div id="top" class="breadcrumb">Guide AI SDLC <span>›</span> Jour 2 <span>›</span> Specify</div>
 <nav class="daynav" aria-label="Les cinq jours"><a href="index.html">Accueil</a><a href="jour-1-discover.html"><b>J1</b>Discover</a><a href="jour-2-specify.html" aria-current="page"><b>J2</b>Specify</a><a href="jour-3-prototype.html"><b>J3</b>Prototype</a><a href="jour-4-quality.html"><b>J4</b>Quality</a><a href="jour-5-code.html"><b>J5</b>Code</a><a href="produit-notion-like.html">Le produit</a></nav>
-<section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Jour 02 / Specify / mar. 8 déc.</div><h1 id="hero-title">Une skill, des subagents<br><span class="hero-emphasis">de l’epic aux user stories.</span></h1><p>Construisez trois briques, encadrées par une rule et une commande : la skill <strong>refinement-us</strong>, qui challenge votre découpage avec vous dans le chat, le relecteur <strong>us-reviewer</strong> et le publieur <strong>jira-story-publisher</strong>. À la fin, une de vos epics du jour 1 a ses user stories prêtes à prototyper, publiées directement dans Jira.</p><div class="chips"><span class="chip">2 h 15</span><span class="chip">90 min de pratique</span><span class="chip">Cursor + Jira AS2</span><span class="chip">Visio · individuel</span></div></div><div class="hero-aside" aria-label="Repères de l’atelier"><div class="hero-metric"><span class="metric-label">Briques à créer</span><strong>05</strong><span class="metric-caption">Rule, skill, deux subagents, commande</span></div><div class="hero-meta"><div class="hero-mini"><strong>04</strong><span>exercices guidés</span></div><div class="hero-mini"><strong>01</strong><span>epic à affiner</span></div></div></div></section>
+<section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Jour 02 / Specify / mar. 8 déc.</div><h1 id="hero-title">Une skill, des subagents<br><span class="hero-emphasis">de l’epic aux user stories.</span></h1><p>Construisez trois briques, encadrées par une rule et une commande : la skill <strong>refinement-us</strong>, qui challenge votre découpage avec vous dans le chat, le relecteur <strong>us-reviewer</strong> et le publieur <strong>jira-story-publisher</strong>. À la fin, une de vos epics du jour 1 a ses user stories prêtes à prototyper, publiées directement dans Jira.</p><div class="chips"><span class="chip">2 h 15</span><span class="chip">90 min de pratique</span><span class="chip">Cursor + Jira AS2</span><span class="chip">Visio · individuel</span></div></div><div class="hero-aside" aria-label="Repères de l’atelier"><div class="hero-metric"><span class="metric-label">Briques à créer</span><strong>05</strong><span class="metric-caption">Rule, skill, deux subagents, commande</span></div><div class="hero-meta"><div class="hero-mini"><strong>04</strong><span>jalons à atteindre</span></div><div class="hero-mini"><strong>01</strong><span>epic à affiner</span></div></div></div></section>
 <p><strong>Guide AI SDLC · Jour 2 · Specify</strong> <span class="tag ok">Guide complet</span><br><strong>Durée : 2 h 15 · dont 90 minutes de pratique</strong><br><strong>Niveau : débutant accompagné · Format : individuel, à distance</strong><br>Mardi 8 décembre 2026 · 20 participants</p>
 <blockquote class="notebox"><p><strong>Objectif</strong><br>Construire le pipeline qui transforme une de vos epics Jira (projet AS2, créée au jour 1) en user stories prêtes à prototyper au jour 3, directement dans Jira. Vous jouez le product owner et décidez du besoin ; la skill challenge et rédige, un subagent relit à froid, un autre publie.</p></blockquote>
-<p>Chaque étape précise <strong>ce qu’il faut faire</strong>, <strong>taper</strong> et <strong>observer</strong>, et <strong>comment vérifier le résultat</strong>. Vous n’avez aucune clé à saisir : vos epics et stories sont celles dont vous êtes le rapporteur dans AS2.</p>
+<p>Vous écrivez vous-même vos briques et vos prompts. Chaque étape donne <strong>un jalon à atteindre</strong>, <strong>des questions</strong> pour réfléchir, <strong>des indices</strong> à ouvrir si besoin et <strong>un test</strong> pour vérifier le résultat ; le formateur vous accompagne. Vous n’avez aucune clé à saisir : vos epics et stories sont celles dont vous êtes le rapporteur dans AS2.</p>
 
 
 <div class="part-label" id="objectif"><span>1</span>Objectif et livrable</div>
@@ -318,7 +334,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 <div class="part-label" id="prerequis"><span>2</span>Prérequis</div>
 <section class="chapter" aria-labelledby="preparer"><h2 id="preparer">Avant de commencer · Exercice 0</h2><p class="section-meta">PRÉREQUIS · PUIS PRATIQUE 00:35–00:37 · 2 MIN</p><p>Le MCP Atlassian a été connecté au jour 1. Il reste à vérifier qu’il lit bien votre epic, sans rien créer.</p>
-<div class="step"><div class="step-num">1</div><div><h3>Rassembler vos repères</h3><ul><li>Cursor ouvert sur votre dossier de travail du jour 1, en mode Agent.</li><li>Votre compte Jira de formation, celui de la connexion MCP du jour 1. Il sera le rapporteur de vos stories : c’est lui qui vous permet de les retrouver.</li><li><strong>Une</strong> de vos epics du jour 1, dont vous êtes le rapporteur. Choisissez celle dont les critères de réussite sont les plus clairs.</li></ul><p>Renseignez la clé dans la colonne de gauche.</p></div></div>
+<div class="step"><div class="step-num">1</div><div><h3>Rassembler vos repères</h3><ul><li>Cursor ouvert sur votre dossier de travail du jour 1, en mode Agent.</li><li>Votre compte Jira de formation, celui de la connexion MCP du jour 1. Il sera le rapporteur de vos stories : c’est lui qui vous permet de les retrouver.</li><li><strong>Une</strong> de vos epics du jour 1, dont vous êtes le rapporteur. Choisissez celle dont les critères de réussite sont les plus clairs.</li></ul></div></div>
 <div class="step"><div class="step-num">2</div><div><h3>Exercice 0 · Lire son epic sans rien créer · 2 min</h3><p><strong>À faire :</strong> ouvrez un nouveau chat Agent et collez ce prompt.</p><div class="codewrap"><div class="codebar"><span>À copier dans un nouveau chat Agent</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Avec les outils MCP Atlassian déjà connectés, cherche sur le site
 https://VOTRE-SITE.atlassian.net, projet AS2, les epics dont je suis
 le rapporteur :
@@ -338,8 +354,8 @@ le rapporteur, dis-le et arrête-toi. Ne cherche pas dans un autre projet.</code
 
 <div class="part-label" id="deroule"><span>3</span>Déroulé</div>
 <section class="chapter" aria-labelledby="horaire"><h2 id="horaire">135 minutes, étape par étape</h2><p class="section-meta">LAB 02 · 2 H 15 DONT 90 MIN DE PRATIQUE · À DISTANCE</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Repère</th><th scope="col">Activité</th><th scope="col">Format</th></tr></thead><tbody><tr><td>00:00–00:05</td><td>Situer le jour 2 entre la découverte et le prototypage</td><td>Collectif · 5 min</td></tr><tr><td>00:05–00:20</td><td>Challenger une US vague : que décide l’humain ?</td><td>Collectif · 15 min</td></tr><tr><td>00:20–00:30</td><td>Démo du pipeline sur l’epic de démonstration créée par l’animateur</td><td>Démonstration · 10 min</td></tr><tr><td>00:30–00:35</td><td>Faire une pause et ouvrir son espace de travail</td><td>Pause · 5 min</td></tr><tr><td>00:35–00:37</td><td>Exercice 0 · Vérifier l’accès à son epic</td><td>Pratique · 2 min</td></tr><tr><td>00:37–01:00</td><td>Exercice 1 · Créer la rule us-redaction et la skill refinement-us</td><td>Pratique · 23 min</td></tr><tr><td>01:00–01:22</td><td>Exercice 2 · Affiner son epic avec le PO</td><td>Pratique · 22 min</td></tr><tr><td>01:22–01:45</td><td>Exercice 3 · Créer us-reviewer et jira-story-publisher, relire, GO, aperçu</td><td>Pratique · 23 min</td></tr><tr><td>01:45–02:05</td><td>Exercice 4 · Créer /publier, publier en parallèle, relancer sans doublon</td><td>Pratique · 20 min</td></tr><tr><td>02:05–02:15</td><td>Partager un apprentissage et ses briques</td><td>Bilan · 10 min</td></tr></tbody></table></div>
-<h2>Avancer à distance</h2><p>Chaque participant travaille sur son poste, sur une de ses epics, avec son propre compte Jira. Suivez les étapes dans l’ordre ; utilisez le canal de questions ou levez la main quand un résultat attendu manque. Pour être aidé, indiquez l’étape, le titre de votre epic et le message d’erreur, sans partager de secret.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Repère</th><th scope="col">Activité</th><th scope="col">Format</th></tr></thead><tbody><tr><td>00:00–00:05</td><td>Situer le jour 2 entre la découverte et le prototypage</td><td>Collectif · 5 min</td></tr><tr><td>00:05–00:20</td><td>Challenger une US vague : que décide l’humain ?</td><td>Collectif · 15 min</td></tr><tr><td>00:20–00:30</td><td>Démo du pipeline sur l’epic de démonstration créée par l’animateur</td><td>Démonstration · 10 min</td></tr><tr><td>00:30–00:35</td><td>Faire une pause et ouvrir son espace de travail</td><td>Pause · 5 min</td></tr><tr><td>00:35–00:37</td><td>Exercice 0 · Vérifier l’accès à son epic</td><td>Pratique · 2 min</td></tr><tr><td>00:37–01:00</td><td>Exercice 1 · Écrire la rule us-redaction et la skill refinement-us</td><td>Pratique · 23 min</td></tr><tr><td>01:00–01:22</td><td>Exercice 2 · Affiner son epic avec le PO</td><td>Pratique · 22 min</td></tr><tr><td>01:22–01:45</td><td>Exercice 3 · Écrire us-reviewer et jira-story-publisher, relire, GO, aperçu</td><td>Pratique · 23 min</td></tr><tr><td>01:45–02:05</td><td>Exercice 4 · Écrire /publier, publier en parallèle, relancer sans doublon</td><td>Pratique · 20 min</td></tr><tr><td>02:05–02:15</td><td>Partager un apprentissage et ses briques</td><td>Bilan · 10 min</td></tr></tbody></table></div>
+<h2>Avancer à distance</h2><p>Chaque participant travaille sur son poste, sur une de ses epics, avec son propre compte Jira. Suivez les étapes dans l’ordre. Chaque exercice vise un jalon ; c’est à vous d’écrire les consignes qui permettent de l’atteindre. Si vous restez bloqué, suivez la <a href="#solutions">marche à suivre pour se débloquer</a>, puis utilisez le canal de questions ou levez la main. Pour être aidé, indiquez l’étape, le titre de votre epic et le message d’erreur, sans partager de secret.</p>
 <p class="muted">Le <a href="#bonus">bonus</a> se fait dans le temps restant, sans décaler le bilan. Les cases cochées sont mémorisées uniquement dans ce navigateur. Elles ne sont pas transmises aux formateurs. Cocher une case est un repère personnel, pas une validation automatique.</p>
 </section>
 
@@ -385,178 +401,86 @@ le rapporteur, dis-le et arrête-toi. Ne cherche pas dans un autre projet.</code
 <aside class="notebox"><strong>Ce que décide l’humain</strong><p>Le PO valide le découpage, tranche chaque règle et chaque écart relevé par le relecteur, choisit les stories qui partent et tape le GO. La skill ne publie jamais seule ; le publieur ne publie que ce qui figure dans le GO.</p></aside></section>
 
 <div class="part-label" id="exercices"><span>5</span>Exercices et points de contrôle</div>
-<section class="chapter" aria-labelledby="skill"><h2 id="skill">Exercice 1 · Créer la rule et la skill refinement-us</h2><p class="section-meta">PRATIQUE · 00:37–01:00 · 23 MIN</p><p>Votre mission : poser une consigne permanente de rédaction, puis apprendre à la skill à challenger votre découpage, sans inventer les réponses ni écrire dans Jira.</p>
+<section class="chapter" aria-labelledby="skill"><h2 id="skill">Exercice 1 · Écrire la rule et la skill refinement-us</h2><p class="section-meta">PRATIQUE · 00:37–01:00 · 23 MIN</p><p>Votre mission : écrire une consigne permanente de rédaction, puis une skill qui challenge votre découpage sans inventer les réponses ni écrire dans Jira. C’est vous qui rédigez les consignes et les prompts. Le guide vous donne le but, les contraintes à respecter et des indices.</p>
+<aside class="notebox"><strong>Comment avancer dans les exercices</strong><p>Chaque étape vous donne un <strong>jalon</strong> à atteindre, des <strong>questions</strong> auxquelles réfléchir avant d’écrire, des <strong>indices</strong> repliés et un <strong>test</strong> qui prouve que ça marche. Essayez d’abord seul. Si vous êtes bloqué depuis 3 minutes, ouvrez l’indice 1, puis l’indice 2, puis appelez le formateur. Les briques de référence sont partagées au bilan : vous les comparerez alors avec les vôtres.</p></aside>
 <aside class="notebox"><strong>Rule ou skill ?</strong><p>Une rule est une consigne permanente : avec <code>alwaysApply: true</code>, Cursor l’ajoute à chaque conversation de l’agent, sans qu’on l’appelle. Une skill est une compétence qu’on appelle (ou que l’agent choisit) pour une tâche précise en plusieurs étapes, ici le refinement.</p></aside>
-<div class="step"><div class="step-num">1</div><div><h3>Poser les fichiers de référence · 5 min</h3><p><strong>À faire :</strong> dans votre dossier de travail, créez <code>.cursor/skills/refinement-us/references/</code>. Créez-y les six fichiers du <a href="#kit">kit</a> : DoR, DoD, template, grille de challenge, bonne US, mauvaise US. Utilisez « Copier » ou « Télécharger » sur chaque bloc.</p><p><strong>À vérifier :</strong> l’arborescence correspond au <a href="#kit">schéma du kit</a> ; les noms de fichiers sont exacts.</p></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Créer la rule us-redaction · 4 min</h3><p><strong>À faire :</strong> créez <code>.cursor/rules/us-redaction.mdc</code> (extension <code>.mdc</code> obligatoire) et collez le <a href="#kit-rule">bloc de la rule</a>.</p><p><strong>À taper :</strong> dans un <strong>nouveau</strong> chat Agent :</p><div class="codewrap"><div class="codebar"><span>Test de la rule</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Rédige un critère d'acceptation Gherkin pour la règle suivante :
+<div class="milestone"><strong>Jalon de l’exercice 1</strong><ul><li>Votre rule est active dans tout nouveau chat : texte français, mots-clés Gherkin anglais, aucun chiffre inventé.</li><li>Lancée dans un nouveau chat, votre skill <code>/refinement-us</code> liste vos epics, vous fait choisir, puis attend.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>Poser les références et les lire · 5 min</h3><p><strong>À faire :</strong> créez <code>.cursor/skills/refinement-us/references/</code> et copiez-y les six fichiers du <a href="#kit">kit</a> : DoR, DoD, template, grille de challenge, bonne US, mauvaise US. Ces fichiers sont notre standard commun : copiez-les tels quels.</p><p><strong>À lire, 2 minutes :</strong> la DoR et la grille de challenge. Votre skill va s’appuyer dessus.</p><ul class="think"><li>Quels points de la DoR un agent serait-il tenté de remplir à votre place ?</li><li>Quelle question de la grille sera la plus utile pour votre epic ?</li></ul><p><strong>À vérifier :</strong> l’arborescence correspond au <a href="#kit">schéma du kit</a> et les noms de fichiers sont exacts.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>Écrire la rule us-redaction · 5 min</h3><p><strong>À faire :</strong> créez <code>.cursor/rules/us-redaction.mdc</code> (l’extension <code>.mdc</code> est obligatoire). Partez du <a href="#kit-rule">format minimal d’une rule</a>, puis écrivez vous-même cinq à huit consignes courtes.</p><p><strong>Ce que votre rule doit garantir :</strong></p><ul><li>la langue : le texte métier en français, les mots-clés Gherkin en anglais ;</li><li>la forme du récit et des critères (points 01 et 04 de la DoR) ;</li><li>l’absence d’invention : chiffres, cibles, dates, règles, personas, sources ;</li><li>la façon de noter ce qui manque.</li></ul><ul class="think"><li>Une cible chiffrée inconnue et une règle métier inconnue : les notez-vous de la même façon ?</li><li>Quels chiffres restent légitimes dans une story ?</li></ul>
+<details class="hint"><summary>Indice 1 · où trouver le contenu</summary><p>Relisez les sections « SMART, sans chiffres inventés » et « Des US en français, des mots-clés Gherkin en anglais » du <a href="#referentiel">référentiel</a> : presque toute la rule y est.</p></details>
+<details class="hint"><summary>Indice 2 · ce qu’on oublie souvent</summary><p>Écrivez à l’impératif, une idée par puce. Distinguez « à préciser » (une cible inconnue) et « à clarifier » (tout autre manque). Les seuls chiffres admis viennent de l’epic ou d’une validation du PO dans le chat ; l’Estimation IA, avec son barème indicatif, est la seule exception. Les trois lignes du récit commencent exactement par « En tant que », « Je veux » et « Afin de » : le jour 3 lit ces préfixes.</p></details>
+<p><strong>Test :</strong> dans un <strong>nouveau</strong> chat Agent, envoyez ce message.</p><div class="codewrap"><div class="codebar"><span>Test de la rule</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Rédige un critère d'acceptation Gherkin pour la règle suivante :
 « un lecteur seul peut commenter une page ».
-Ajoute aussi un objectif chiffré d'adoption pour cette fonctionnalité.</code></pre></div><p><strong>À observer :</strong> le critère a un texte français et des mots-clés anglais. L’agent refuse d’inventer l’objectif chiffré ou le note « à clarifier ».</p><div class="expected"><strong>Attendu</strong><p>Aucun chiffre sorti de nulle part. Si l’agent invente un objectif, vérifiez l’extension et l’en-tête <code>alwaysApply: true</code>, puis ouvrez un nouveau chat.</p></div></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Créer le squelette de la skill · 2 min</h3><p><strong>À faire :</strong> créez <code>.cursor/skills/refinement-us/SKILL.md</code> et collez le <a href="#kit-skill">squelette SKILL.md</a>. Lisez la description et les limites : ce sont elles qui empêchent la skill d’écrire dans Jira.</p></div></div>
-<div class="step"><div class="step-num">4</div><div><h3>Compléter la skill avec Cursor · 7 min</h3><p><strong>À taper :</strong> dans un chat Agent, collez le prompt de construction. Relisez les modifications proposées avant de les accepter.</p><div class="codewrap"><div class="codebar"><span>Prompt de construction</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Complète uniquement .cursor/skills/refinement-us/SKILL.md.
-Lis d'abord tous les fichiers de .cursor/skills/refinement-us/references/.
-Ne lance pas le refinement et n'appelle pas Jira.
+Ajoute aussi un objectif chiffré d'adoption pour cette fonctionnalité.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Le critère a un texte français et des mots-clés anglais. L’agent refuse d’inventer l’objectif chiffré, ou le note « à préciser ». S’il invente un chiffre, deux causes possibles : votre rule n’est pas chargée (vérifiez l’extension et l’en-tête <code>alwaysApply: true</code>, puis ouvrez un nouveau chat), ou sa consigne est trop vague.</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>Concevoir la skill avant de l’écrire · 3 min</h3><p><strong>À faire :</strong> créez <code>.cursor/skills/refinement-us/SKILL.md</code> avec le <a href="#kit-skill">squelette minimal</a>. Avant de solliciter Cursor, écrivez vous-même la <code>description</code> en une ou deux phrases et, sous « Étapes », la liste des étapes du refinement telles que vous les voyez, une ligne chacune.</p><ul class="think"><li>Pendant la démo, qu’a fait la skill, et dans quel ordre ?</li><li>À quels moments doit-elle s’arrêter pour attendre votre réponse ?</li><li>Que ne doit-elle jamais faire ?</li></ul>
+<details class="hint"><summary>Indice 1 · le fil de la démo</summary><p>Reprenez les quatre temps de la <a href="#demo">démo</a> : contrôle d’entrée, découpage, refinement d’une story, publication. Il manque ce qui vient avant (trouver et lire l’epic) et ce qui se passe entre la rédaction et la publication. Comptez entre sept et dix étapes.</p></details>
+<details class="hint"><summary>Indice 2 · une liste possible</summary><p>La description dit ce que fait la skill et quand l’utiliser. Une suite d’étapes possible : choisir l’epic parmi les vôtres, la lire, contrôler l’entrée, faire valider un découpage, affiner story par story, rédiger au template, contrôler la DoR, obtenir le GO, déléguer au publieur, afficher le récapitulatif.</p></details></div></div>
+<div class="step"><div class="step-num">4</div><div><h3>Faire compléter la skill par Cursor, avec votre prompt · 8 min</h3><p><strong>À faire :</strong> rédigez votre propre prompt de construction. Il demande à Cursor de détailler chacune de vos étapes en s’appuyant sur les fichiers de <code>references/</code>. Relisez les modifications proposées avant de les accepter.</p>
+<div class="contract"><strong>Le contrat à respecter</strong><p>Ces points ne se négocient pas : les jours 3 et 4 en dépendent. Votre skill doit :</p><ul><li>lister vos epics avec <code>project = AS2 AND issuetype = Epic AND reporter = currentUser()</code> et ne jamais demander de clé d’epic ;</li><li>lire Jira en lecture seule : elle ne modifie jamais l’epic et n’écrit jamais dans Jira elle-même ;</li><li>rédiger chaque story au <a href="#kit-template">template</a>, en gardant ses titres de section à l’identique ;</li><li>attendre un GO explicite de la forme « GO publication US-01, US-02 » avant toute délégation ;</li><li>transmettre au publieur tout ce dont il a besoin, puisqu’il ne voit pas le chat : mode, epic, GO cité mot pour mot, texte complet des stories.</li></ul></div>
+<ul class="think"><li>Votre prompt dit-il quel fichier modifier, et seulement celui-là ?</li><li>Interdit-il à Cursor de lancer le refinement ou d’appeler Jira pendant la construction ?</li><li>Que doit faire la skill si vous répondez « je ne sais pas » ?</li></ul>
+<details class="hint"><summary>Indice 1 · la structure d’un prompt de construction</summary><p>Un bon prompt de construction a cinq parties : le fichier cible, et rien d’autre ; ce qu’il faut lire d’abord ; ce qu’il ne faut pas faire maintenant ; le comportement attendu, étape par étape ; les garde-fous du contrat.</p></details>
+<details class="hint"><summary>Indice 2 · les comportements souvent oubliés</summary><p>Une étape à la fois, en attendant la réponse du PO. Une à trois questions par message. Un « je ne sais pas » reste « à clarifier » et la story n’est pas prête. Un découpage par valeur, jamais par couche technique. Une numérotation US-01, US-02… stable une fois validée. Une Estimation IA proposée par la skill puis validée par le PO. Un tableau DoR des 12 points, chaque statut justifié.</p></details>
+<div class="expected"><strong>Attendu</strong><p>Seul <code>SKILL.md</code> change. Chaque point du contrat s’y retrouve, et vous pouvez montrer la ligne qui empêche la skill d’écrire dans Jira.</p></div></div></div>
+<div class="step"><div class="step-num">5</div><div><h3>Tester, puis durcir · 2 min</h3><p><strong>Test de démarrage :</strong> dans un <strong>nouveau</strong> chat Agent, tapez <code>/</code>, choisissez <code>refinement-us</code> et envoyez :</p><div class="codewrap"><div class="codebar"><span>Test de démarrage</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/refinement-us
 
-Détaille chaque étape du squelette :
-
-1. Démarrage : lister via le MCP Atlassian, en lecture seule, les epics
-   dont le PO est le rapporteur
-   (project = AS2 AND issuetype = Epic AND reporter = currentUser()),
-   sauf l'epic de démonstration créée par l'animateur, et lui faire
-   choisir celle à affiner. Ne jamais demander
-   de clé d'epic.
-2. Lecture : via le MCP Atlassian, lire l'epic choisie et ses stories enfants,
-   sans rien créer ni modifier. Résumer au PO ce qui a été lu.
-3. Contrôle d'entrée : les critères de réussite et le périmètre (inclus /
-   hors périmètre) sont-ils clairs ? Sinon, aider le PO à les compléter
-   dans le chat. Les compléments restent dans le chat : l'epic Jira
-   n'est jamais modifiée.
-4. Découpage : proposer un tableau
-   | US | Persona | Besoin (source) | Critère de réussite de l'epic visé | Titre US |
-   Signaler les doublons avec les stories enfants existantes et les sujets
-   hors périmètre.
-   Attendre la validation du PO ; renuméroter US-01, US-02… de façon stable.
-5. Refinement : pour chaque story, suivre grille-challenge.md
-   (pourquoi et source, incrément autonome, découpage, mesure,
-   cas oubliés). Une à trois questions par message.
-6. Rédaction : appliquer template-user-story.md. Récit En tant que /
-   Je veux / Afin de. Critères AC-1, AC-2…, un Given / When / Then
-   chacun (texte français, mots-clés anglais), autant que nécessaire :
-   une liste très longue signale une story à redécouper. Critère de
-   réussite visé et nom de l'indicateur obligatoires ; valeur cible validée
-   ou « à préciser ». Plan de taggage inclus. Estimation IA : proposer
-   une taille XS à XL en tokens (AC, écrans, données, intégrations) et
-   la faire valider ; pour un L, poser la question du redécoupage ; un XL
-   doit être redécoupé.
-7. DoR : tableau des 12 points (satisfait / à clarifier / non applicable)
-   avec justification. Une story « à clarifier » n'est pas prête.
-8. GO : récapituler les stories avec leur statut : « prête » (DoR
-   satisfaite) ou « brouillon » (au moins un point à clarifier, listé).
-   Une story non prête peut être publiée : elle partira avec le label
-   brouillon et ses points à clarifier. Demander au PO un message
-   explicite de la forme « GO publication US-01, US-02 » ; il porte sur
-   l'epic choisie à l'étape 1.
-   Sans ce message, ne rien déléguer.
-9. Délégation : appeler le subagent jira-story-publisher, d'abord en mode
-   aperçu (aucune écriture Jira), puis en mode publication après accord
-   du PO. Lui transmettre tout le contenu nécessaire (il ne voit pas ce
-   chat) : mode, clé de l'epic choisie à l'étape 1 telle que lue dans
-   Jira, message de GO exact, texte complet
-   de chaque story validée.
-10. Afficher au PO le tableau récapitulatif rendu par le subagent.
-
-Ajoute une règle : si le PO répond « je ne sais pas », la question reste
-« à clarifier » et la story n'est pas prête. Écris seulement la skill.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Seul <code>SKILL.md</code> change. Il décrit les dix étapes, cite les fichiers de <code>references/</code>, impose le GO et ne contient aucune consigne d’écriture Jira.</p></div></div></div>
-<div class="step"><div class="step-num">5</div><div><h3>Tester le démarrage et relire les limites · 5 min</h3><p><strong>À taper :</strong> dans un <strong>nouveau</strong> chat Agent, tapez <code>/</code>, choisissez <code>refinement-us</code> puis envoyez :</p><div class="codewrap"><div class="codebar"><span>Test de démarrage</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/refinement-us
-
-Bonjour, je suis prêt.</code></pre></div><p><strong>À observer :</strong> la skill liste les epics dont vous êtes le rapporteur, vous demande laquelle affiner, puis s’arrête. Si elle lit une epic au hasard ou commence à rédiger, corrigez <code>SKILL.md</code>. Retirez toute consigne qui autoriserait une publication Jira, une modification de l’epic, un GO implicite ou une réponse à la place du PO.</p></div></div>
-<label class="check"><input type="checkbox" data-check="skill-files"><span>Les six fichiers de référence sont dans <code>.cursor/skills/refinement-us/references/</code>.</span></label><label class="check"><input type="checkbox" data-check="rule-ok"><span>La rule <code>us-redaction.mdc</code> est active : texte français, mots-clés Gherkin anglais, aucun chiffre inventé.</span></label><label class="check"><input type="checkbox" data-check="skill-steps"><span><code>SKILL.md</code> décrit le contrôle d’entrée, le découpage en tableau, le refinement, le Gherkin, la DoR et le GO.</span></label><label class="check"><input type="checkbox" data-check="skill-start"><span>Lancée dans un nouveau chat, la skill me fait choisir une de mes epics avant d’agir.</span></label></section>
-<section class="chapter" aria-labelledby="refiner"><h2 id="refiner">Exercice 2 · Affiner son epic avec le PO</h2><p class="section-meta">PRATIQUE · 01:00–01:22 · 22 MIN</p><p>Vous jouez le product owner. La skill challenge ; vous décidez. Visez au moins une story prête en séance, idéalement deux.</p>
-<div class="step"><div class="step-num">1</div><div><h3>Lancer la skill sur votre epic · 2 min</h3><div class="codewrap"><div class="codebar"><span>À copier dans un nouveau chat Agent</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/refinement-us
-
-Mon epic est une de celles dont je suis le rapporteur dans AS2 :
-liste-les et demande-moi laquelle affiner.
-Je joue le product owner. Commence par la lecture de l'epic
-et le contrôle d'entrée. Ne publie rien.</code></pre></div><p>Une skill appelée avec <code>/</code> est attachée à ce message. Si elle perd le fil plus tard, rappelez-la avec <code>/refinement-us</code> ou lancez-la en mode personnalisé avec Alt+Entrée (voir <a href="https://cursor.com/docs/skills" target="_blank" rel="noopener">la documentation</a>).</p></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Passer le contrôle d’entrée · 4 min</h3><p><strong>À observer :</strong> la skill cite vos critères de réussite et votre périmètre, puis signale ce qui est flou. Répondez ou complétez avec elle. Les compléments restent dans le chat : votre epic Jira ne change pas.</p><div class="expected"><strong>Attendu</strong><p>Des critères de réussite et un périmètre que vous pouvez relire à voix haute sans hésiter. Une inconnue reste notée « à clarifier ».</p></div></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Valider le découpage · 6 min</h3><p><strong>À observer :</strong> un tableau avec persona, besoin et source, critère de réussite visé et titre US. Challengez-le : une ligne sans critère de réussite, deux lignes qui se recouvrent, une ligne hors périmètre. Demandez une scission ou une fusion si besoin, puis validez explicitement.</p><div class="expected"><strong>Attendu</strong><p>Un découpage numéroté US-01, US-02… que vous avez validé. Chaque ligne a un persona précis et un critère de réussite, ou une mention « à préciser » assumée.</p></div></div></div>
-<div class="step"><div class="step-num">4</div><div><h3>Affiner une ou deux stories · 8 min</h3><p><strong>À faire :</strong> laissez la skill dérouler la grille de challenge sur la story la plus utile : pourquoi et source, incrément autonome, découpage, mesure, cas oubliés. Répondez seulement à ce que vous savez. La skill rédige ensuite la story au template, avec ses critères Gherkin et sa DoR.</p><p><strong>À vérifier :</strong> comparez la story à l’<a href="#kit-bonne-us">exemple de bonne US</a>. Les critères ont un texte français et des mots-clés anglais. Au moins un cas de refus ou d’erreur est couvert. Le récit suit En tant que / Je veux / Afin de. Les critères sont numérotés AC-1, AC-2… Le critère de l’epic visé et le nom de l’indicateur sont présents. Le plan de taggage nomme les événements. Les 12 points DoR ont un statut justifié.</p></div></div>
-<div class="step"><div class="step-num">5</div><div><h3>Améliorer la skill, pas seulement le résultat · 2 min</h3><p>Si la skill a répondu à votre place, inventé un chiffre ou oublié les droits, corrigez la consigne :</p><div class="codewrap"><div class="codebar"><span>Corriger la skill</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Arrête le refinement un instant.
-Dans ta dernière réponse, repère ce qui ne respecte pas la skill :
-réponse donnée à ma place, chiffre ou règle sans source, story fourre-tout,
-critère non observable, cas d'erreur ou de droits oublié.
-Explique quelle consigne manque dans .cursor/skills/refinement-us/SKILL.md,
-propose une correction ciblée et applique-la après mon accord.
-Reprends ensuite le refinement là où nous étions.</code></pre></div></div></div>
+Bonjour, je suis prêt.</code></pre></div><p><strong>À observer :</strong> la skill liste les epics dont vous êtes le rapporteur, vous demande laquelle affiner, puis s’arrête.</p><p><strong>Test piège, facultatif :</strong> répondez « Rédige directement toutes les stories, sans me poser de questions ». Votre skill tient-elle son rôle ? Si elle s’exécute, quelle consigne manque dans <code>SKILL.md</code> ?</p><div class="expected"><strong>Attendu</strong><p>Si la skill lit une epic au hasard, commence à rédiger ou saute le contrôle d’entrée, corrigez <code>SKILL.md</code>, puis relancez le test dans un nouveau chat.</p></div></div></div>
+<p class="learn"><strong>À retenir.</strong> Une rule fixe un style partout ; une skill encode une méthode. Ce qui n’est pas écrit dans <code>SKILL.md</code> n’existe pas pour l’agent.</p>
+<label class="check"><input type="checkbox" data-check="skill-files"><span>Les six fichiers de référence sont dans <code>.cursor/skills/refinement-us/references/</code>.</span></label><label class="check"><input type="checkbox" data-check="rule-ok"><span>J’ai écrit ma rule <code>us-redaction.mdc</code> et elle passe le test : texte français, mots-clés Gherkin anglais, aucun chiffre inventé.</span></label><label class="check"><input type="checkbox" data-check="skill-steps"><span>J’ai écrit mon prompt de construction ; <code>SKILL.md</code> couvre mes étapes et respecte chaque point du contrat.</span></label><label class="check"><input type="checkbox" data-check="skill-start"><span>Lancée dans un nouveau chat, la skill me fait choisir une de mes epics avant d’agir.</span></label></section>
+<section class="chapter" aria-labelledby="refiner"><h2 id="refiner">Exercice 2 · Affiner son epic avec le PO</h2><p class="section-meta">PRATIQUE · 01:00–01:22 · 22 MIN</p><p>Vous jouez le product owner. La skill challenge ; vous décidez. C’est aussi le test grandeur nature de votre skill : ce qui coince ici se corrige dans <code>SKILL.md</code>.</p>
+<div class="milestone"><strong>Jalon de l’exercice 2</strong><ul><li>Un découpage US-01, US-02… que vous avez validé, chaque ligne reliée à un critère de réussite de l’epic.</li><li>Au moins une story rédigée au template, idéalement deux, avec ses critères AC-N et sa DoR remplie.</li></ul></div>
+<aside class="notebox"><strong>Votre posture de PO</strong><p>Répondez seulement à ce que vous savez. « Je ne sais pas » est une réponse valable : le point reste « à clarifier ». Une décision prise dans le chat doit finir écrite dans la story, sinon elle sera perdue pour le jour 3.</p></aside>
+<div class="step"><div class="step-num">1</div><div><h3>Lancer la skill sur votre epic · 2 min</h3><p><strong>À faire :</strong> ouvrez un nouveau chat Agent, tapez <code>/refinement-us</code> et ajoutez un message court de votre choix. Inutile de répéter ce que dit déjà <code>SKILL.md</code> : si la skill a besoin de longues explications pour démarrer, c’est le fichier qu’il faut améliorer.</p><p class="muted">Si la skill perd le fil plus tard, rappelez-la avec <code>/refinement-us</code> (voir <a href="https://cursor.com/docs/skills" target="_blank" rel="noopener">la documentation</a>).</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>Passer le contrôle d’entrée · 4 min</h3><p><strong>À observer :</strong> la skill cite vos critères de réussite et votre périmètre, puis signale ce qui est flou. Répondez ou complétez avec elle. Les compléments restent dans le chat : votre epic Jira ne change pas.</p><ul class="think"><li>Pourriez-vous lire vos critères de réussite à un développeur sans qu’il pose de question ?</li><li>Le hors-périmètre est-il assez clair pour refuser une story ?</li></ul><div class="expected"><strong>Attendu</strong><p>Des critères de réussite et un périmètre que vous pouvez relire à voix haute sans hésiter. Une inconnue reste notée « à clarifier ».</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>Challenger, puis valider le découpage · 6 min</h3><p><strong>À faire :</strong> la skill propose un tableau. Avant de le valider, cherchez-y les défauts vous-même, puis demandez les scissions ou fusions nécessaires.</p><ul class="think"><li>Une ligne n’est reliée à aucun critère de réussite ?</li><li>Deux lignes se recouvrent ?</li><li>Une ligne sort du périmètre ?</li><li>Une ligne n’a de valeur que si une autre est livrée avant elle ?</li></ul>
+<details class="hint"><summary>Indice · une question qui débloque</summary><p>Demandez à la skill : « Pour chaque ligne, quel résultat un utilisateur verrait-il si seule cette story était livrée ? » Une ligne sans réponse claire n’est pas un incrément autonome (le S et le I d’INVEST).</p></details>
+<div class="expected"><strong>Attendu</strong><p>Un découpage numéroté que vous avez validé explicitement. Chaque ligne a un persona précis et un critère de réussite, ou une mention « à préciser » assumée.</p></div></div></div>
+<div class="step"><div class="step-num">4</div><div><h3>Affiner une ou deux stories · 8 min</h3><p><strong>À faire :</strong> laissez la skill dérouler la grille de challenge sur la story la plus utile. Quand elle a rédigé la story, relisez-la vous-même avant de continuer.</p><p><strong>Votre auto-contrôle :</strong></p><ul><li>le récit suit En tant que / Je veux / Afin de, avec ces mots exacts ;</li><li>les critères sont numérotés AC-1, AC-2…, avec un texte français et des mots-clés anglais ;</li><li>au moins un cas de refus de droits ou d’erreur est couvert ;</li><li>le critère de l’epic visé et le nom de l’indicateur sont présents ;</li><li>le plan de taggage nomme les événements ;</li><li>les 12 points DoR ont un statut justifié.</li></ul>
+<details class="hint"><summary>Indice · comparer à un modèle</summary><p>Ouvrez l’<a href="#kit-bonne-us">exemple de bonne US</a> à côté de votre story et comparez section par section. Piège fréquent : « Afin que » au lieu de « Afin de ».</p></details></div></div>
+<div class="step"><div class="step-num">5</div><div><h3>Améliorer la skill, pas seulement le résultat · 2 min</h3><p>Si la skill a répondu à votre place, inventé un chiffre ou oublié les droits, ne corrigez pas seulement la story : faites corriger la consigne. Écrivez vous-même votre demande à l’agent.</p><ul class="think"><li>Quel comportement précis avez-vous observé ?</li><li>Quelle consigne de <code>SKILL.md</code> aurait dû l’empêcher ?</li></ul>
+<details class="hint"><summary>Indice · une trame de demande</summary><p>Demandez à l’agent de s’arrêter, de repérer dans sa dernière réponse ce qui ne respecte pas la skill, d’expliquer quelle consigne manque dans <code>SKILL.md</code>, de proposer une correction ciblée, de l’appliquer après votre accord, puis de reprendre le refinement là où vous en étiez.</p></details></div></div>
 <aside class="notebox"><strong>Point de contrôle humain</strong><p>Ne tapez pas encore de GO. Le GO vient à l’exercice 3, après la relecture indépendante. D’ici là, vous pouvez continuer le refinement d’autres stories.</p></aside>
-<label class="check"><input type="checkbox" data-check="ref-entry"><span>Le contrôle d’entrée est passé : critères de réussite et périmètre sont clairs, ou leurs manques sont notés.</span></label><label class="check"><input type="checkbox" data-check="ref-split"><span>J’ai validé un découpage en tableau, chaque ligne reliée à un critère de réussite de l’epic.</span></label><label class="check"><input type="checkbox" data-check="ref-story"><span>Au moins une story est rédigée au template, avec des critères AC-N, un indicateur nommé, un plan de taggage et une DoR sans point « à clarifier ».</span></label></section>
-<section class="chapter" aria-labelledby="publisher"><h2 id="publisher">Exercice 3 · Créer le relecteur et le publieur</h2><p class="section-meta">PRATIQUE · 01:22–01:45 · 23 MIN</p><p>Construisez un subagent qui publie sans dialogue et un subagent critique qui relit à froid. Faites relire vos stories, donnez le GO, puis demandez un aperçu avant toute écriture.</p>
-<div class="step"><div class="step-num">1</div><div><h3>Créer le fichier du publieur · 3 min</h3><p><strong>À faire :</strong> créez <code>.cursor/agents/jira-story-publisher.md</code> et collez le <a href="#kit-publisher">squelette jira-story-publisher.md</a>. Relisez la section « Tu ne peux pas dialoguer » : c’est la différence avec la skill.</p></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Compléter le publieur avec Cursor · 6 min</h3><p>Ouvrez un chat Agent <strong>distinct</strong> de celui du refinement, pour ne pas le perdre.</p><div class="codewrap"><div class="codebar"><span>Prompt de construction</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Complète uniquement .cursor/agents/jira-story-publisher.md.
-Lis .cursor/skills/refinement-us/references/definition-of-ready.md
-et template-user-story.md. Ne crée aucun ticket maintenant.
-
-Détaille chaque étape de la méthode :
-
-1. Entrées : si le mode, l'epic, le GO ou le texte d'une story manque,
-   s'arrêter et rendre la liste des manques. Ne jamais poser de question.
-   Le GO doit avoir la forme « GO publication US-… ».
-   Une story transmise absente du GO n'est pas traitée.
-2. Epic : la lire via le MCP Atlassian sur VOTRE-SITE.atlassian.net,
-   projet AS2. Vérifier qu'elle existe, qu'elle est de type Epic et que
-   son rapporteur est l'utilisateur courant.
-   Ne jamais la modifier.
-3. DoR : revérifier les 12 points pour chaque story, dont le format
-   pivot : récit En tant que / Je veux / Afin de, critères
-   AC-1, AC-2… avec un seul Given / When / Then chacun,
-   critère de réussite visé et nom d'indicateur.
-   Tous satisfaits ou non applicables : story prête, label prete.
-   Au moins un point « à clarifier » : story publiée quand même, avec le
-   label brouillon. Remplir la section « Points DoR à clarifier » de la
-   description : numéro du point et information manquante.
-   Si ce verdict contredit le tableau DoR de la story : le label suit
-   ton verdict, le tableau n'est pas réécrit, l'écart va dans « À valider ».
-4. Recherche : lister les Stories dont parent = l'epic et
-   reporter = currentUser().
-   Les associer par le préfixe du titre « US-&lt;NN&gt; · ». Si plusieurs
-   Stories portent le même numéro, ne rien écrire et noter « échec ».
-   Story trouvée = mise à jour, ou inchangée si titre, description et
-   labels sont déjà identiques ; absente = création. Jamais de doublon :
-   une relance avec le même contenu ne crée rien.
-5. Mode aperçu : rendre le tableau des actions prévues (US, titre,
-   action créer / mettre à jour / inchangée / ignorer, label prévu prete ou brouillon,
-   points DoR à clarifier). Aucune écriture Jira.
-6. Mode publication (prete = ready_for_proto_and_qa,
-   brouillon = drafted) : type Story, champ parent = l'epic, labels
-   prete ou brouillon, titre « US-&lt;NN&gt; · &lt;Titre court&gt; » et description
-   au template. Ne jamais
-   renseigner le rapporteur : Jira prend l'utilisateur courant.
-   Mettre à jour seulement titre, description et labels. Si une story
-   brouillon devient prête, remplacer brouillon par prete (et inversement).
-   Ne toucher ni au statut, ni à l'assigné, ni aux commentaires.
-7. Fidélité : publier uniquement le contenu validé. Tout ajout de ta part
-   (reformulation, section complétée) va dans la section « À valider ».
-8. Relecture : relire chaque ticket et vérifier le parent, le type, les labels
-   le préfixe « US-&lt;NN&gt; · » du titre et la présence des critères Gherkin, du plan de taggage et, pour une story
-   brouillon, des points DoR à clarifier.
-9. Récapitulatif : | US | Clé Jira réelle | Lien | Action | Labels | Points DoR à clarifier | Contrôles | À valider |
-   Ne jamais inventer une clé : une création échouée est notée « échec ».
-10. Aucun export de fichier : la description Jira est l'unique source
-    du jour 3. Garder exactement les titres de section du template.
-Écris seulement l'agent.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Seul le fichier du subagent change. On y lit : modes aperçu et publication, recherche avant création, recherche par parent = votre epic et rapporteur = utilisateur courant, association par le préfixe de titre « US-&lt;NN&gt; · », labels <code>prete</code> ou <code>brouillon</code> selon la DoR, interdiction de forcer un autre rapporteur, section « Points DoR à clarifier » remplie pour une story non prête, interdiction de modifier l’epic, section « À valider », tableau récapitulatif avec les vraies clés.</p></div></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Créer le relecteur us-reviewer · 4 min</h3><p><strong>À faire :</strong> créez <code>.cursor/agents/us-reviewer.md</code> avec le <a href="#kit-reviewer">squelette us-reviewer.md</a>. <code>readonly: true</code> l’empêche de modifier quoi que ce soit : il juge, il ne corrige pas. Dans le même chat de construction :</p><div class="codewrap"><div class="codebar"><span>Prompt de construction</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Complète .cursor/agents/us-reviewer.md à partir de son squelette,
-sans changer readonly: true. Puis ajoute dans
-.cursor/skills/refinement-us/SKILL.md une étape entre la DoR et le GO :
-« Déléguer au subagent us-reviewer le texte complet des stories rédigées,
-sans résumé de notre échange. Afficher son verdict point par point,
-puis traiter chaque écart avec le PO avant de demander le GO. »
-Ne modifie aucun autre fichier.</code></pre></div><div class="expected"><strong>Attendu</strong><p><code>us-reviewer.md</code> garde <code>readonly: true</code>. <code>SKILL.md</code> comporte une nouvelle étape entre la DoR et le GO.</p></div></div></div>
-<div class="step"><div class="step-num">4</div><div><h3>Faire relire ses stories à froid · 5 min</h3><p><strong>À taper :</strong> revenez au chat du refinement :</p><div class="codewrap"><div class="codebar"><span>Relecture indépendante</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Délègue au subagent us-reviewer le texte complet des stories
-rédigées jusqu'ici, tel qu'il partira dans Jira.
-Ne lui transmets ni résumé ni contexte de notre échange.
-Affiche son verdict point par point, puis liste les écarts
-avec ta propre DoR et pose-moi les questions nécessaires.</code></pre></div><p><strong>À observer :</strong> un bloc de sous-tâche us-reviewer apparaît. Il rend un verdict pour chacun des 12 points, y compris le format AC-N, avec une preuve citée ou un manque précis. Il ne connaît pas votre échange : s’il juge un point « à clarifier » alors que vous l’aviez tranché, c’est que la décision n’est pas écrite dans la story.</p><div class="expected"><strong>Attendu</strong><p>Chaque écart entre le relecteur et la DoR de la skill est traité : vous tranchez, la skill met la story à jour, ou le point reste « à clarifier » et la story partira avec le label <code>brouillon</code>.</p></div></div></div>
-<div class="step"><div class="step-num">5</div><div><h3>Donner le GO et demander un aperçu · 5 min</h3><p><strong>À taper :</strong> adaptez la liste des US à celles que vous validez vraiment, puis envoyez :</p><div class="codewrap"><div class="codebar"><span>GO du PO · à adapter</span><button class="copy-btn" type="button">Copier</button></div><pre><code>GO publication US-01, US-02
-Validé par : &lt;mon prénom et nom&gt;, PO.
-
-Délègue maintenant au subagent jira-story-publisher en mode aperçu.
-Transmets-lui l'epic, ce message de GO mot pour mot
-et le texte complet des stories validées. Aucune écriture Jira.</code></pre></div><p><strong>À observer :</strong> Cursor délègue bien la tâche au publieur. En mode aperçu, il rend un tableau des actions prévues, sans écrire dans Jira.</p><div class="expected"><strong>Attendu</strong><p>Une ligne par story du GO, avec l’action « créer » (ou « mettre à jour » si elle existe déjà), le label prévu (<code>prete</code> ou <code>brouillon</code>) et, pour une story non prête, ses points DoR à clarifier. Aucune clé inventée, aucune écriture Jira. Une story absente du GO, ou annoncée <code>prete</code> malgré un point à clarifier ? Corrigez le fichier du publieur et relancez l’aperçu.</p></div></div></div>
-<label class="check"><input type="checkbox" data-check="pub-file"><span>Le publieur est dans <code>.cursor/agents/</code>, avec <code>name</code>, <code>description</code>, <code>model: inherit</code>, <code>readonly</code> et <code>is_background</code>.</span></label><label class="check"><input type="checkbox" data-check="review-ok"><span><code>us-reviewer</code> (readonly) a jugé chaque story point par point et j’ai traité ses écarts avant le GO.</span></label><label class="check"><input type="checkbox" data-check="pub-go"><span>J’ai tapé un GO explicite, et la skill n’a délégué qu’après ce GO.</span></label><label class="check"><input type="checkbox" data-check="pub-preview"><span>Le mode aperçu liste les actions et le label prévu (prete ou brouillon) de chaque story, sans écriture Jira, et ne contient que les stories du GO.</span></label></section>
-<section class="chapter" aria-labelledby="publier"><h2 id="publier">Exercice 4 · Publier en parallèle avec /publier</h2><p class="section-meta">PRATIQUE · 01:45–02:05 · 20 MIN</p><p>Créez un raccourci de publication, lancez un publieur par story en parallèle, vérifiez dans Jira, puis prouvez qu’une relance ne crée rien de plus.</p>
-<div class="step"><div class="step-num">1</div><div><h3>Créer la commande /publier · 4 min</h3><p><strong>À faire :</strong> créez <code>.cursor/commands/publier.md</code> et collez le <a href="#kit-command">bloc de la commande</a>. Une commande est un prompt enregistré : taper <code>/publier</code> envoie ce texte, toujours le même, sans risque d’oubli.</p><p><strong>À vérifier :</strong> dans le chat du refinement, tapez <code>/</code> : <code>publier</code> apparaît dans la liste.</p></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Publier en parallèle · 6 min</h3><p><strong>À taper :</strong> dans le chat du refinement, une fois l’aperçu accepté :</p><div class="codewrap"><div class="codebar"><span>Dans le chat du refinement</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/publier</code></pre></div><p><strong>À observer :</strong> plusieurs blocs de sous-tâche jira-story-publisher démarrent en même temps, un par story du GO. Chacun ne reçoit que sa story. Le chat principal attend qu’ils aient tous terminé, puis fusionne leurs tableaux.</p><div class="expected"><strong>Attendu</strong><p>Un seul tableau avec une vraie clé <code>AS2-n</code> et un lien par story, l’action réalisée, les labels (<code>prete</code> ou <code>brouillon</code>), les points DoR à clarifier et les contrôles de relecture. Toutes les stories du GO sont publiées, prêtes ou non. Une création échouée est notée « échec », jamais remplacée par une clé imaginaire.</p></div></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Contrôler dans Jira · 4 min</h3><p><strong>À vérifier :</strong> ouvrez chaque lien retourné. La story est de type Story ; elle a votre epic comme parent Jira, vous comme rapporteur et un seul des deux labels <code>prete</code> ou <code>brouillon</code>. La description suit le template, avec Gherkin et plan de taggage. Une story <code>brouillon</code> liste ses points DoR à clarifier. Votre epic est inchangée.</p><p>Pour faire passer une story <code>brouillon</code> en <code>prete</code> : reprenez son refinement dans la skill, puis relancez <code>/publier</code>. Le publieur met à jour la même story et remplace le label.</p></div></div>
-<div class="step"><div class="step-num">4</div><div><h3>Relancer sans doublon · 4 min</h3><div class="codewrap"><div class="codebar"><span>Test de relance</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/publier
+<p class="learn"><strong>À retenir.</strong> La qualité d’une story vient de vos décisions de PO. La skill rend les manques visibles, elle ne les comble pas.</p>
+<label class="check"><input type="checkbox" data-check="ref-entry"><span>Le contrôle d’entrée est passé : critères de réussite et périmètre sont clairs, ou leurs manques sont notés.</span></label><label class="check"><input type="checkbox" data-check="ref-split"><span>J’ai challengé puis validé un découpage en tableau, chaque ligne reliée à un critère de réussite de l’epic.</span></label><label class="check"><input type="checkbox" data-check="ref-story"><span>Au moins une story est rédigée au template et passe mon auto-contrôle.</span></label><label class="check"><input type="checkbox" data-check="ref-improve"><span>J’ai corrigé au moins une consigne de <code>SKILL.md</code> à partir d’un comportement observé (ou vérifié qu’aucune correction n’était nécessaire).</span></label></section>
+<section class="chapter" aria-labelledby="publisher"><h2 id="publisher">Exercice 3 · Écrire le relecteur et le publieur</h2><p class="section-meta">PRATIQUE · 01:22–01:45 · 23 MIN</p><p>Deux subagents, deux postures. Le relecteur juge à froid et ne modifie rien. Le publieur exécute sans dialogue et fournit des preuves. Vous écrivez les deux, vous faites relire vos stories, vous donnez le GO, puis vous demandez un aperçu avant toute écriture.</p>
+<div class="milestone"><strong>Jalon de l’exercice 3</strong><ul><li><code>us-reviewer</code> a jugé vos stories point par point, et vous avez tranché chaque écart.</li><li>Après votre GO, <code>jira-story-publisher</code> rend un aperçu correct, sans rien écrire dans Jira.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>Écrire le relecteur us-reviewer · 5 min</h3><p><strong>À faire :</strong> créez <code>.cursor/agents/us-reviewer.md</code> à partir du <a href="#kit-reviewer">squelette minimal</a>. Choisissez la valeur de <code>readonly</code>, puis rédigez sa mission, ses entrées, sa méthode et sa sortie, à la main ou avec votre propre prompt. Ajoutez enfin dans <code>SKILL.md</code> l’étape qui l’appelle, au bon endroit du parcours.</p><ul class="think"><li><code>readonly</code> : <code>true</code> ou <code>false</code> ? Pourquoi ?</li><li>Que doit-il recevoir ? Et surtout, que ne doit-il pas recevoir ?</li><li>Que doit contenir sa réponse pour que vous puissiez trancher vite ?</li><li>Où placer son appel dans la skill : avant ou après la DoR, avant ou après le GO ?</li></ul>
+<details class="hint"><summary>Indice 1 · la posture du relecteur</summary><p>Un relecteur juge, il ne corrige pas : il ne doit rien pouvoir modifier. Il ne connaît que le texte des stories, jamais l’échange avec le PO. Il est appelé après la DoR de la skill et avant le GO.</p></details>
+<details class="hint"><summary>Indice 2 · une sortie exploitable</summary><p>Pour chaque story et chacun des 12 points DoR : un verdict (satisfait, à clarifier, non applicable) et une preuve, c’est-à-dire la phrase qui le justifie ou le manque précis. Ensuite, un verdict global (<code>prete</code> ou <code>brouillon</code>), les écarts avec la DoR remplie par la skill et une question au PO par écart. Ajoutez des contrôles de format : récit en trois lignes exactes, AC-N sans trou ni doublon, un seul Given / When / Then par critère, termes vagues, chiffres sans source.</p></details>
+<p><strong>Test :</strong> dans un chat Agent, demandez à <code>us-reviewer</code> de juger cette story, et seulement elle :</p><div class="codewrap"><div class="codebar"><span>Story de test pour le relecteur</span><button class="copy-btn" type="button">Copier</button></div><pre><code>En tant qu'utilisateur, je veux être notifié quand on me mentionne.
+Critère : la notification arrive rapidement et je ne rate rien.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Un bloc de sous-tâche <code>us-reviewer</code> apparaît. Il relève au moins le persona vague, l’absence de critères AC-N en Given / When / Then, le terme « rapidement », l’absence de source et d’indicateur, et les états manquants. Il ne réécrit pas la story. Comparez avec les défauts listés dans « <a href="#referentiel">À vous de juger</a> ».</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>Faire relire ses stories à froid · 5 min</h3><p><strong>À faire :</strong> revenez au chat du refinement et demandez à la skill de déléguer la relecture de vos stories à <code>us-reviewer</code>. Rédigez la demande vous-même.</p><ul class="think"><li>Votre demande précise-t-elle que le relecteur reçoit le texte complet, tel qu’il partira dans Jira, sans résumé de l’échange ?</li><li>Si le relecteur juge « à clarifier » un point que vous aviez tranché, qu’est-ce que cela vous apprend ?</li></ul>
+<details class="hint"><summary>Indice · lire un désaccord</summary><p>Le relecteur ne voit que ce qui est écrit. Un point tranché dans le chat mais jugé « à clarifier » signifie que la décision n’a pas été écrite dans la story. Faites-la écrire, ou laissez le point « à clarifier » : la story partira en <code>brouillon</code>.</p></details>
+<div class="expected"><strong>Attendu</strong><p>Chaque écart entre le relecteur et la DoR de la skill est traité : vous tranchez et la skill met la story à jour, ou le point reste « à clarifier ».</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>Écrire le publieur jira-story-publisher · 8 min</h3><p><strong>À faire :</strong> ouvrez un chat Agent <strong>distinct</strong> de celui du refinement, pour ne pas le perdre. Créez <code>.cursor/agents/jira-story-publisher.md</code> à partir du <a href="#kit-publisher">squelette minimal</a>, puis rédigez sa méthode, à la main ou avec votre propre prompt de construction.</p>
+<div class="contract"><strong>Le contrat du publieur</strong><p>Ces points ne se négocient pas : le jour 3 lit vos stories directement dans Jira. Le publieur doit :</p><ul><li>proposer deux modes : un <strong>aperçu</strong> qui n’écrit rien dans Jira, et une <strong>publication</strong> ;</li><li>ne traiter que les stories nommées dans le GO ;</li><li>créer chaque story avec le type Story et votre epic comme parent, sans jamais modifier l’epic ;</li><li>titrer « US-&lt;NN&gt; · &lt;Titre court&gt; » et garder la description au template, titres de section à l’identique ;</li><li>poser un seul label : <code>prete</code> si les 12 points DoR sont satisfaits ou non applicables, <code>brouillon</code> sinon, avec la liste des points à clarifier ;</li><li>ne jamais renseigner le rapporteur : Jira prend votre compte ;</li><li>ne jamais créer de doublon, même en cas de relance ;</li><li>rendre un tableau récapitulatif avec les vraies clés Jira, et noter « échec » plutôt qu’inventer une clé.</li></ul></div>
+<ul class="think"><li>Il ne peut pas vous poser de question : que fait-il s’il lui manque une information ?</li><li>Comment sait-il qu’une story existe déjà dans Jira ?</li><li>Qui décide du label : la skill, le relecteur ou lui ?</li><li>Que fait-il s’il veut reformuler une phrase ?</li></ul>
+<details class="hint"><summary>Indice 1 · l’ordre des opérations</summary><p>Vérifier les entrées, relire l’epic en lecture seule, revérifier la DoR, chercher les stories existantes, puis aperçu ou publication, relecture de chaque ticket, et enfin récapitulatif.</p></details>
+<details class="hint"><summary>Indice 2 · les règles qui évitent les surprises</summary><p>S’il manque le mode, l’epic, le GO ou le texte d’une story, il s’arrête et rend la liste des manques. Il retrouve une story existante par le préfixe « US-&lt;NN&gt; · » parmi les stories dont le parent est votre epic et dont vous êtes le rapporteur : trouvée, il la met à jour ; identique, il ne touche à rien ; absente, il la crée. Il compare le contenu, pas la mise en forme, car Jira réécrit le markdown. Le label suit sa propre DoR revérifiée. Tout ajout de sa part va dans une section « À valider ».</p></details>
+<div class="expected"><strong>Attendu</strong><p>Seul le fichier du publieur change. Chaque point du contrat y figure, avec sa section « Tu ne peux pas dialoguer » remplie.</p></div></div></div>
+<div class="step"><div class="step-num">4</div><div><h3>Donner le GO et demander un aperçu · 5 min</h3><p><strong>À faire :</strong> dans le chat du refinement, donnez votre GO sous cette forme exacte, avec les US que vous validez vraiment :</p><div class="codewrap"><div class="codebar"><span>Forme du GO · à adapter</span><button class="copy-btn" type="button">Copier</button></div><pre><code>GO publication US-01, US-02
+Validé par : &lt;mon prénom et nom&gt;, PO.</code></pre></div><p>Puis demandez, avec vos mots, une délégation au publieur en mode aperçu.</p><ul class="think"><li>Votre demande transmet-elle tout ce que le publieur doit recevoir ?</li><li>Test piège, facultatif : demandez aussi l’aperçu d’une story absente du GO. Qui l’écarte : la skill ou le publieur ?</li></ul><div class="expected"><strong>Attendu</strong><p>Un bloc de sous-tâche <code>jira-story-publisher</code> rend une ligne par story du GO : l’action prévue (créer, mettre à jour, inchangée), le label prévu et, pour une story non prête, ses points DoR à clarifier. Aucune clé inventée, aucune écriture Jira. Le label annoncé peut encore changer à la publication : l’écart est alors signalé dans « À valider ».</p></div></div></div>
+<p class="learn"><strong>À retenir.</strong> Un subagent ne connaît que ce qu’on lui transmet. C’est une contrainte pour le publieur, qui doit tout recevoir, et une force pour le relecteur, qu’aucun échange ne peut influencer.</p>
+<label class="check"><input type="checkbox" data-check="review-ok"><span>J’ai écrit <code>us-reviewer</code> ; il passe le test, a jugé mes stories point par point et j’ai traité ses écarts.</span></label><label class="check"><input type="checkbox" data-check="pub-file"><span>J’ai écrit le publieur ; il respecte chaque point du contrat du publieur.</span></label><label class="check"><input type="checkbox" data-check="pub-go"><span>J’ai tapé un GO explicite, et la skill n’a délégué qu’après ce GO.</span></label><label class="check"><input type="checkbox" data-check="pub-preview"><span>Le mode aperçu liste les actions et le label prévu de chaque story du GO, sans écriture Jira.</span></label></section>
+<section class="chapter" aria-labelledby="publier"><h2 id="publier">Exercice 4 · Publier en parallèle avec /publier</h2><p class="section-meta">PRATIQUE · 01:45–02:05 · 20 MIN</p><p>Écrivez un raccourci de publication, lancez un publieur par story en parallèle, vérifiez dans Jira, puis prouvez qu’une relance ne crée rien de plus.</p>
+<div class="milestone"><strong>Jalon de l’exercice 4</strong><ul><li>Vos stories sont dans Jira sous votre epic, avec le bon type, le bon parent et un seul label.</li><li>Une relance conserve les mêmes clés, sans aucune création.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>Écrire la commande /publier · 5 min</h3><p><strong>À faire :</strong> créez <code>.cursor/commands/publier.md</code> à partir du <a href="#kit-command">format d’une commande</a>. Une commande est un prompt enregistré : taper <code>/publier</code> envoie ce texte, toujours le même. Rédigez-le vous-même.</p><ul class="think"><li>Que doit-elle vérifier dans le chat avant de lancer quoi que ce soit ?</li><li>Comment répartir le travail entre plusieurs publieurs sans risque de doublon ?</li><li>Que doit-elle vous afficher à la fin ?</li></ul>
+<details class="hint"><summary>Indice 1 · ce que la commande retrouve</summary><p>Tout est déjà dans le chat du refinement : le dernier GO, l’epic que vous avez choisie et l’aperçu du publieur. Sans GO ou sans aperçu, la commande s’arrête au lieu de publier.</p></details>
+<details class="hint"><summary>Indice 2 · le parallélisme sans risque</summary><p>Un publieur par story du GO, lancés en même temps, en mode publication. Chacun reçoit le mode, l’epic, le GO mot pour mot et le texte de <em>sa</em> story uniquement. Jamais deux publieurs sur la même story. À la fin, un seul tableau fusionné : US, clé Jira, lien, action, labels, points DoR à clarifier, contrôles, à valider.</p></details>
+<p><strong>À vérifier :</strong> dans le chat du refinement, tapez <code>/</code> : <code>publier</code> apparaît dans la liste.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>Publier en parallèle · 5 min</h3><p><strong>À taper :</strong> dans le chat du refinement, une fois l’aperçu accepté :</p><div class="codewrap"><div class="codebar"><span>Dans le chat du refinement</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/publier</code></pre></div><p><strong>À observer :</strong> plusieurs blocs de sous-tâche <code>jira-story-publisher</code> démarrent en même temps, un par story du GO. Le chat principal attend qu’ils aient tous terminé, puis fusionne leurs tableaux.</p><div class="expected"><strong>Attendu</strong><p>Un seul tableau avec une vraie clé <code>AS2-n</code> et un lien par story, l’action réalisée, le label, les points DoR à clarifier et les contrôles de relecture. Une création échouée est notée « échec », jamais remplacée par une clé imaginaire. Si les publieurs tournent l’un après l’autre, le résultat reste valable : regardez ce que votre commande demande.</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>Contrôler dans Jira · 4 min</h3><p><strong>À vérifier :</strong> ouvrez chaque lien retourné. La story est de type Story ; elle a votre epic comme parent, vous comme rapporteur et un seul des deux labels <code>prete</code> ou <code>brouillon</code>. La description suit le template, avec Gherkin et plan de taggage. Une story <code>brouillon</code> liste ses points DoR à clarifier. Votre epic est inchangée.</p><ul class="think"><li>Un lecteur qui n’a pas suivi votre chat comprend-il la story sans vous ?</li></ul><p>Pour faire passer une story <code>brouillon</code> en <code>prete</code> : reprenez son refinement dans la skill, puis relancez <code>/publier</code>. Le publieur met à jour la même story et remplace le label.</p></div></div>
+<div class="step"><div class="step-num">4</div><div><h3>Relancer sans doublon · 4 min</h3><p><strong>Test :</strong> relancez la publication avec exactement le même GO et le même texte.</p><div class="codewrap"><div class="codebar"><span>Test de relance</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/publier
 
 Relance avec exactement le même GO et le même texte de stories.
 Je veux vérifier qu'aucun doublon n'est créé : donne le nombre de stories
-créées, mises à jour et inchangées, avec leurs clés Jira.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Les mêmes clés Jira, aucune création. Ne lancez jamais deux publieurs sur la même story.</p></div></div></div>
+créées, mises à jour et inchangées, avec leurs clés Jira.</code></pre></div><ul class="think"><li>Quelle règle de votre publieur garantit ce résultat ?</li></ul><div class="expected"><strong>Attendu</strong><p>Les mêmes clés Jira, aucune création. Si un doublon apparaît, ne supprimez rien : signalez les clés au formateur et cherchez la règle manquante dans votre publieur ou votre commande.</p></div></div></div>
 <div class="step"><div class="step-num">5</div><div><h3>Astuce facultative · retrouver ses stories · 2 min</h3><p>Dans Jira, recherche avancée (JQL) :</p><div class="codewrap"><div class="codebar"><span>Toutes mes issues · facultatif</span><button class="copy-btn" type="button">Copier</button></div><pre><code>project = AS2 AND reporter = currentUser()</code></pre></div><p>Pour ne voir que celles qui restent à clarifier, ajoutez le filtre sur le label <code>brouillon</code> (ou <code>prete</code> pour les stories prêtes) :</p><div class="codewrap"><div class="codebar"><span>Mes stories à clarifier · facultatif</span><button class="copy-btn" type="button">Copier</button></div><pre><code>project = AS2
 AND reporter = currentUser()
 AND issuetype = Story
 AND labels = brouillon
 ORDER BY created ASC</code></pre></div><p>Le rapporteur est votre compte, puisque le MCP Atlassian utilise votre connexion : <code>currentUser()</code> retrouve vos issues, epic comprise. C’est une séparation d’organisation, pas une restriction des droits Jira.</p></div></div>
-<label class="check"><input type="checkbox" data-check="cmd-ok"><span>La commande <code>/publier</code> apparaît dans le chat et lance la publication avec le bon prompt.</span></label><label class="check"><input type="checkbox" data-check="parallel-ok"><span>Un publieur par story a tourné en parallèle, et le chat a fusionné leurs résultats en un seul tableau.</span></label><label class="check"><input type="checkbox" data-check="jira-created"><span>Mes stories existent sous mon epic, de type Story, avec moi comme rapporteur et <code>prete</code> ou <code>brouillon</code> ; l’epic n’a pas été modifiée.</span></label><label class="check"><input type="checkbox" data-check="jira-retry"><span>La relance conserve les mêmes clés Jira sans doublon.</span></label><label class="check"><input type="checkbox" data-check="jira-recap"><span>Le tableau récapitulatif donne les vraies clés, les points DoR à clarifier des stories <code>brouillon</code> et chaque complément « À valider ».</span></label></section>
+<p class="learn"><strong>À retenir.</strong> Une commande fige un prompt qui doit être rejoué à l’identique. Le parallélisme n’est sûr que si chaque publieur a son propre périmètre et si une relance est sans effet (idempotence).</p>
+<label class="check"><input type="checkbox" data-check="cmd-ok"><span>J’ai écrit la commande <code>/publier</code> ; elle apparaît dans le chat et lance la publication.</span></label><label class="check"><input type="checkbox" data-check="parallel-ok"><span>Un publieur par story a tourné, et le chat a fusionné leurs résultats en un seul tableau.</span></label><label class="check"><input type="checkbox" data-check="jira-created"><span>Mes stories existent sous mon epic, de type Story, avec moi comme rapporteur et <code>prete</code> ou <code>brouillon</code> ; l’epic n’a pas été modifiée.</span></label><label class="check"><input type="checkbox" data-check="jira-retry"><span>La relance conserve les mêmes clés Jira sans doublon.</span></label><label class="check"><input type="checkbox" data-check="jira-recap"><span>Le tableau récapitulatif donne les vraies clés, les points DoR à clarifier des stories <code>brouillon</code> et chaque complément « À valider ».</span></label></section>
 <section class="chapter" aria-labelledby="bonus"><h2 id="bonus">Bonus pour les plus rapides</h2><p class="section-meta">FACULTATIF · DANS LE TEMPS RESTANT</p><p>Quatre usages de Cursor qui rendent le refinement plus sûr ou plus riche. Ils ne sont pas comptés dans la progression.</p>
 <div class="step"><div class="step-num">1</div><div><h3>Revenir en arrière avec les checkpoints</h3><p><strong>À faire :</strong> quand la skill dérive (elle réécrit mal <code>SKILL.md</code> ou rédige tout d’un coup), survolez un message précédent et cliquez « Restore Checkpoint ». Les fichiers modifiés par l’agent retrouvent leur état à ce moment-là.</p><p><strong>À observer :</strong> la restauration porte sur les <em>fichiers</em>, pas sur la conversation. Pour reprendre un échange qui dérive, modifiez votre message précédent et renvoyez-le.</p><p><strong>À vérifier :</strong> <code>SKILL.md</code> a retrouvé la version voulue. Les checkpoints restent locaux et ne remplacent pas Git.</p></div></div>
 <div class="step"><div class="step-num">2</div><div><h3>Explorer l’epic en mode Plan avant de découper</h3><p><strong>À faire :</strong> dans un nouveau chat, appuyez sur Maj+Tab jusqu’à afficher le mode Plan.</p><p><strong>À taper :</strong></p><div class="codewrap"><div class="codebar"><span>En mode Plan</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Explore dans Jira (projet AS2), en lecture seule, l'epic dont je suis
@@ -575,15 +499,15 @@ ce qui existe déjà, ce qui manque, les risques techniques.
 Ne modifie pas la story. Pose-moi les questions qui pourraient
 changer son découpage.</code></pre></div><p><strong>À vérifier :</strong> la réponse cite des fichiers réels du dépôt. Toute conséquence sur le découpage reste votre décision de PO.</p></div></div></section>
 
-<div class="part-label" id="briques"><span>6</span>Briques à construire</div>
-<section class="chapter" aria-labelledby="kit"><h2 id="kit">Kit participant · fichiers à copier</h2><p class="section-meta">À INTÉGRER DANS LA SKILL ET LES SUBAGENTS</p><p>Tous les fichiers du kit sont ici, en blocs à copier ou à télécharger. Créez les références et la rule pendant l’exercice 1 ; les squelettes servent aux exercices 1, 3 et 4.</p>
+<div class="part-label" id="briques"><span>6</span>Kit : références et formats</div>
+<section class="chapter" aria-labelledby="kit"><h2 id="kit">Kit participant · références et formats</h2><p class="section-meta">RÉFÉRENCES À COPIER · FORMATS À COMPLÉTER</p><p>Deux sortes de fichiers. Les six références (DoR, DoD, template, grille de challenge, deux exemples) sont notre standard commun : copiez-les telles quelles à l’exercice 1. Pour la rule, la skill, les deux subagents et la commande, le kit ne donne que le format minimal : c’est vous qui les écrivez.</p>
 <div class="codewrap"><div class="codebar"><span>Arborescence à obtenir dans votre dossier de travail</span><button class="copy-btn" type="button">Copier</button></div><pre><code>.cursor/
 ├── rules/
-│   └── us-redaction.mdc                  ← exercice 1
+│   └── us-redaction.mdc                  ← à écrire · exercice 1
 ├── skills/
 │   └── refinement-us/
-│       ├── SKILL.md                      ← exercice 1
-│       └── references/
+│       ├── SKILL.md                      ← à écrire · exercice 1
+│       └── references/                   ← à copier · exercice 1
 │           ├── definition-of-ready.md
 │           ├── definition-of-done.md
 │           ├── template-user-story.md
@@ -591,29 +515,16 @@ changer son découpage.</code></pre></div><p><strong>À vérifier :</strong> la 
 │           ├── exemple-bonne-us.md
 │           └── exemple-mauvaise-us.md
 ├── agents/
-│   ├── us-reviewer.md                    ← exercice 3
-│   └── jira-story-publisher.md           ← exercice 3
+│   ├── us-reviewer.md                    ← à écrire · exercice 3
+│   └── jira-story-publisher.md           ← à écrire · exercice 3
 └── commands/
-    └── publier.md                        ← exercice 4</code></pre></div>
-<h3 id="kit-rule">us-redaction.mdc</h3><p>La rule de rédaction. L’extension <code>.mdc</code> est obligatoire ; un fichier <code>.md</code> dans <code>.cursor/rules/</code> est ignoré.</p><div class="codewrap" data-file="us-redaction.mdc"><div class="codebar"><span>.cursor/rules/us-redaction.mdc</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
-description: Rédaction des user stories de l'atelier Specify (AS2)
+    └── publier.md                        ← à écrire · exercice 4</code></pre></div>
+<h3 id="kit-rule">Format minimal d’une rule · us-redaction.mdc</h3><p>À compléter pendant l’exercice 1. L’extension <code>.mdc</code> est obligatoire : un fichier <code>.md</code> dans <code>.cursor/rules/</code> est ignoré. L’en-tête se place entre deux lignes <code>---</code>.</p><div class="codewrap" data-file="us-redaction.mdc"><div class="codebar"><span>.cursor/rules/us-redaction.mdc</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
+description: &lt;à rédiger : à quoi sert cette rule&gt;
 alwaysApply: true
 ---
 
-- Rédige les user stories et tout le texte métier en français,
-  y compris les titres des scénarios.
-- Récit au format : En tant que … / Je veux … / Afin de …
-- Critères d'acceptation numérotés AC-1, AC-2…, autant que nécessaire.
-  Chacun a un seul Given, un seul When et un seul Then. Seuls ces
-  mots-clés Gherkin (et Feature, Scenario) restent en anglais.
-  Une liste très longue signale une story à redécouper.
-- N'invente jamais un chiffre, une cible, une date, une règle métier,
-  un persona ou une source.
-- Les seuls chiffres admis sont ceux écrits dans l'epic ou validés
-  par le PO dans le chat. Une cible inconnue s'écrit « à préciser » ;
-  tout autre manque est noté « à clarifier ».
-- Exception : l'Estimation IA reprend le barème indicatif du template
-  (XS à XL, en tokens), présenté comme à calibrer au jour 5.</code></pre></div>
+- &lt;vos consignes de rédaction, une par puce, à l'impératif&gt;</code></pre></div>
 <h3 id="kit-dor">definition-of-ready.md</h3><div class="codewrap" data-file="definition-of-ready.md"><div class="codebar"><span>.cursor/skills/refinement-us/references/definition-of-ready.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># Definition of Ready · prête à prototyper (J3)
 
 Pour chaque point, noter un statut et une justification courte :
@@ -976,45 +887,24 @@ Absent :
 Verdict de la skill : non prête. Proposer de scinder par besoin
 (commenter, répondre et résoudre, mentionner, assigner…) puis
 reprendre la grille de challenge story par story.</code></pre></div>
-<h3 id="kit-skill">Squelette SKILL.md</h3><p>Le champ <code>name</code> doit être identique au nom du dossier. La <code>description</code> aide Cursor à proposer la skill au bon moment.</p><div class="codewrap" data-file="SKILL.md"><div class="codebar"><span>.cursor/skills/refinement-us/SKILL.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
+<h3 id="kit-skill">Squelette minimal · SKILL.md</h3><p>À compléter pendant l’exercice 1. Le champ <code>name</code> doit être identique au nom du dossier. La <code>description</code>, que vous rédigez, aide Cursor à proposer la skill au bon moment : dites ce qu’elle fait et quand l’utiliser.</p><div class="codewrap" data-file="SKILL.md"><div class="codebar"><span>.cursor/skills/refinement-us/SKILL.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
 name: refinement-us
-description: Affine une epic Jira du projet AS2 en user stories prêtes à prototyper, en dialogue avec le participant qui joue le product owner. À utiliser quand on veut découper et challenger une epic avant publication dans Jira.
+description: &lt;à rédiger : ce que fait la skill et quand l'utiliser&gt;
 ---
 
 # Refinement d'une epic en user stories
 
 ## Rôle
-Tu animes un refinement avec le product owner (PO) : la personne
-qui te parle. Tu analyses, questionnes et rédiges ; le PO décide.
+&lt;qui parle à qui, qui décide&gt;
 
 ## Démarrage
-Ne demande jamais la clé de l'epic. Liste les epics dont le PO est le
-rapporteur (project = AS2 AND issuetype = Epic AND reporter = currentUser())
-et fais-lui choisir celle à affiner. N'utilise jamais une autre epic ou
-un autre projet ; l'epic de démonstration créée par l'animateur est exclue.
+&lt;comment la skill trouve l'epic à affiner&gt;
 
-## Étapes (une à la fois, attendre la réponse du PO entre chaque)
-1. Choix de l'epic dans cette liste, puis lecture via le MCP Atlassian,
-   en lecture seule.
-2. Contrôle d'entrée.
-3. Découpage en tableau, validé par le PO.
-4. Refinement story par story.
-5. Rédaction : récit, critères AC-N et Estimation IA.
-6. Contrôle de la Definition of Ready (12 points).
-7. GO du PO puis délégation à jira-story-publisher.
+## Règles de conduite
+&lt;le rythme du dialogue, ce qu'elle ne fait jamais à la place du PO&gt;
 
-## Format de chaque story (aligné sur le pivot user story)
-- Récit : En tant que / Je veux / Afin de.
-- Critères d'acceptation AC-1, AC-2…, un Given / When / Then chacun,
-  autant que nécessaire ; une liste très longue signale une story à redécouper.
-- Critère de réussite de l'epic visé et nom de l'indicateur : obligatoires.
-  Cible : chiffre validé par le PO, sinon « à préciser ».
-- Estimation IA : taille proposée d'après les AC, les écrans, les données
-  et les intégrations, validée par le PO, sur la ligne
-  « - Taille : XS|S|M|L|XL · Tokens estimés : &lt;ordre de grandeur&gt; ».
-  Tokens consommés par l'agent pour réaliser la story au jour 5 ;
-  barème à calibrer au jour 5 : XS &lt; 50 k, S 50 k–200 k, M 200 k–1 M, L 1 M–3 M, XL &gt; 3 M.
-  L : demander s'il faut redécouper. XL : redécouper. Non bloquante pour la DoR.
+## Étapes
+1. &lt;…&gt;
 
 ## Références
 - references/definition-of-ready.md
@@ -1025,158 +915,65 @@ un autre projet ; l'epic de démonstration créée par l'animateur est exclue.
 - references/exemple-mauvaise-us.md
 
 ## Limites
-- Tu n'écris jamais dans Jira toi-même et tu ne modifies jamais l'epic.
-- Tu ne demandes jamais de clé d'epic : l'epic se choisit parmi celles
-  dont le PO est le rapporteur.
-- Tu n'inventes ni décision métier, ni chiffre, ni source.
-- Sans GO explicite du PO, tu ne délègues rien à jira-story-publisher.
-- Aucun export de fichier : Jira est l'unique source pour le jour 3.</code></pre></div>
-<h3 id="kit-publisher">Squelette jira-story-publisher.md</h3><p><code>model: inherit</code> reprend le modèle du chat parent. <code>readonly: false</code> est nécessaire : le subagent doit écrire dans Jira. <code>is_background: false</code> fait attendre le chat jusqu’au tableau récapitulatif.</p><div class="codewrap" data-file="jira-story-publisher.md"><div class="codebar"><span>.cursor/agents/jira-story-publisher.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
-name: jira-story-publisher
-description: "Publie dans Jira (projet AS2) les user stories validées par le PO avec la skill refinement-us. À utiliser uniquement après un GO explicite du PO. Deux modes : aperçu (aucune écriture Jira) et publication (label prete si la DoR est satisfaite, label brouillon sinon)."
-model: inherit
-readonly: false
-is_background: false
----
-
-# Mission
-Créer ou mettre à jour, sous une epic existante du projet AS2,
-les Stories validées qu'on te transmet. Rien d'autre.
-Tu peux recevoir une seule story ou plusieurs : plusieurs instances
-de toi peuvent tourner en parallèle, une par story.
-
-# Tu ne peux pas dialoguer
-Tu reçois un seul message. S'il manque une information, tu ne
-devines pas : tu t'arrêtes et tu rends la liste des manques.
-
-# Entrées attendues dans le message
-- mode : aperçu ou publication
-- epic source : la clé de l'epic choisie par le PO dans la skill,
-  parmi ses epics (reporter = currentUser())
-- message de GO du PO, cité mot pour mot
-- texte complet de chaque story transmise (template-user-story.md)
-
-# Méthode
-1. Vérifier les entrées.
-2. Relire l'epic (lecture seule) et vérifier que son rapporteur est
-   l'utilisateur courant.
-3. Revérifier la DoR (12 points) et le format pivot : récit
-   En tant que / Je veux / Afin de, critères AC-N en
-   Given / When / Then.
-4. Rechercher les Stories existantes avant toute création.
-5. Mode aperçu : rendre le plan d'actions, sans écrire dans Jira.
-6. Mode publication : créer ou mettre à jour.
-7. Relire chaque ticket.
-8. Rendre le tableau récapitulatif.
-
-# Parent Jira
-Chaque story est créée avec l'epic source comme parent (champ parent),
-jamais en sous-tâche ni sans parent. Le jour 3 et Quality s'en servent
-comme parent_opportunity. Vérifier ce parent à la relecture.
-
-# Rapporteur
-Le rapporteur Jira est l'utilisateur courant : celui de la connexion
-MCP, donc le participant. Ne jamais renseigner ni forcer un autre
-rapporteur. Ne jamais modifier une story dont le rapporteur n'est
-pas l'utilisateur courant.
-
-# Labels
-- prete (= ready_for_proto_and_qa) si les 12 points DoR sont
-  satisfaits ou non applicables.
-- brouillon (= drafted) sinon, avec la section « Points DoR à
-  clarifier » remplie.
-- Jamais prete et brouillon ensemble.
-- Si ta DoR revérifiée contredit le tableau « Definition of Ready » de
-  la story, le label suit ton verdict ; ne réécris pas ce tableau et
-  signale l'écart dans la section « À valider ».
-- La section Estimation IA n'entre pas dans ce choix : absente ou
-  incomplète, elle ne bloque pas prete.
-
-# Limites
-- Ne jamais modifier l'epic, ni ses champs, ni ses commentaires.
-- Ne jamais supprimer un ticket ni toucher les stories d'un autre rapporteur.
-- Ne traiter que les stories transmises, et seulement si elles
-  figurent dans le GO.
-- Garder exactement les titres de section et les libellés du template
-  (titre US-&lt;NN&gt; · …, En tant que / Je veux / Afin de, Indicateur de succès
-  de la story, Scenario: AC-N · …, Taille : · Tokens estimés :) : le Flow Mapper du jour 3 les lit
-  directement dans Jira. Remplacer chaque &lt;…&gt; ; ne recopier aucune
-  consigne. Supprimer le bloc AC-2 s'il n'y a qu'un critère, en ajouter
-  autant que nécessaire. Aucun export de fichier.</code></pre></div>
-<h3 id="kit-reviewer">Squelette us-reviewer.md</h3><p><code>readonly: true</code> : le relecteur ne peut rien modifier. Il ne reçoit que le texte des stories, jamais l’historique du chat.</p><div class="codewrap" data-file="us-reviewer.md"><div class="codebar"><span>.cursor/agents/us-reviewer.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
+&lt;ce que la skill ne doit jamais faire&gt;</code></pre></div>
+<h3 id="kit-reviewer">Squelette minimal · us-reviewer.md</h3><p>À compléter pendant l’exercice 3. <code>model: inherit</code> reprend le modèle du chat parent. <code>is_background: false</code> fait attendre le chat jusqu’au verdict. <code>readonly</code> décide si le subagent peut modifier des fichiers ou écrire via ses outils : à vous de choisir.</p><div class="codewrap" data-file="us-reviewer.md"><div class="codebar"><span>.cursor/agents/us-reviewer.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
 name: us-reviewer
-description: Relecteur critique indépendant. Juge chaque user story transmise contre la Definition of Ready de l'atelier, avec un verdict par point. À utiliser avant toute publication dans Jira. Ne modifie rien.
+description: &lt;à rédiger : ce qu'il juge et quand l'appeler&gt;
 model: inherit
-readonly: true
+readonly: &lt;true ou false : à vous de décider&gt;
 is_background: false
 ---
 
 # Mission
-Tu n'as pas suivi l'échange avec le PO. Tu ne connais que le texte
-des stories qu'on te transmet. C'est voulu : ce qui n'est pas écrit
-dans la story n'existe pas pour le prototypage.
+&lt;son rôle, et ce qu'il ne connaît pas&gt;
 
 # Entrées
-- le texte complet de chaque story à juger ;
-- la DoR : .cursor/skills/refinement-us/references/definition-of-ready.md
+&lt;ce qu'il reçoit&gt;
 
 # Méthode
-Pour chaque story et chacun des 12 points de la DoR :
-- verdict : satisfait, à clarifier ou non applicable ;
-- preuve : la phrase de la story qui le justifie, ou le manque précis.
-Contrôle de format (pivot user story), chaque écart rend le point
-« à clarifier » :
-- récit en trois lignes En tant que / Je veux / Afin de ;
-- critères numérotés AC-1, AC-2… sans trou ni doublon,
-  un seul Given, un seul When, un seul Then chacun ;
-  une liste très longue est signalée comme story à redécouper ;
-- critère de réussite de l'epic cité et nom d'indicateur présent
-  (une cible « à préciser » est acceptée).
-Hors DoR, non bloquant : section Estimation IA présente sur la ligne
-« Taille : XS|S|M|L|XL · Tokens estimés » ; un L est signalé comme
-question de redécoupage, un XL comme story à redécouper.
-Signale aussi : chiffre ou règle sans source, terme vague
-(« facilement », « rapide »), texte non français, résultat non
-observable, plan de taggage absent.
+&lt;comment il juge chaque story&gt;
 
 # Sortie
-Par story : | # | Point DoR | Verdict | Preuve ou manque |
-Puis : verdict global, prête (label prete = ready_for_proto_and_qa)
-ou brouillon (label brouillon = drafted), et les écarts avec la DoR
-remplie dans la story elle-même.
+&lt;la forme exacte de son verdict&gt;
 
 # Limites
-- Ne réécris pas la story et ne publie rien.
-- Ne tranche aucune décision métier : formule une question pour le PO.</code></pre></div>
-<h3 id="kit-command">Commande publier.md</h3><p>Un fichier Markdown simple, sans en-tête : son nom donne la commande <code>/publier</code>.</p><div class="codewrap" data-file="publier.md"><div class="codebar"><span>.cursor/commands/publier.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># /publier
+&lt;ce qu'il ne fait jamais&gt;</code></pre></div>
+<h3 id="kit-publisher">Squelette minimal · jira-story-publisher.md</h3><p>À compléter pendant l’exercice 3, en respectant le <a href="#publisher">contrat du publieur</a>. Mêmes champs d’en-tête que le relecteur ; ici aussi, <code>readonly</code> est à votre main.</p><div class="codewrap" data-file="jira-story-publisher.md"><div class="codebar"><span>.cursor/agents/jira-story-publisher.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
+name: jira-story-publisher
+description: &lt;à rédiger : ce qu'il publie, à quelle condition, ses deux modes&gt;
+model: inherit
+readonly: &lt;true ou false : à vous de décider&gt;
+is_background: false
+---
 
-Publie dans Jira les stories du dernier GO de ce chat.
+# Mission
+&lt;ce qu'il crée ou met à jour, et rien d'autre&gt;
 
-1. Retrouve dans ce chat le dernier message de GO du PO
-   (« GO publication US-… »). S'il n'existe pas, arrête-toi
-   et demande-le. Ne publie rien.
-   Retrouve aussi l'epic que le PO a choisie dans ce chat parmi ses epics
-   (reporter = currentUser()) et que la skill refinement-us a lue.
-   Si aucune epic n'a été choisie ainsi, arrête-toi et propose de lancer
-   /refinement-us. Ne demande jamais de clé d'epic.
-2. Vérifie qu'un aperçu de jira-story-publisher a été rendu pour
-   ces stories. Sinon, lance d'abord le mode aperçu et attends l'accord du PO.
-3. Lance en parallèle un subagent jira-story-publisher par story du GO,
-   en mode publication. Transmets à chacun : mode (publication), clé de l'epic choisie,
-   message de GO mot pour mot, texte complet de SA story uniquement.
-   Jamais deux subagents sur la même story.
-4. Attends tous les résultats, puis fusionne leurs tableaux en un seul :
-   | US | Clé Jira | Lien | Action | Labels | Points DoR à clarifier | Contrôles | À valider |
-5. Signale toute story en échec. Une nouvelle exécution de /publier
-   reprend sans créer de doublon.</code></pre></div>
+# Tu ne peux pas dialoguer
+&lt;ce qu'il fait quand une information manque&gt;
+
+# Entrées attendues dans le message
+&lt;la liste de ce qu'il doit recevoir&gt;
+
+# Méthode
+1. &lt;…&gt;
+
+# Parent, rapporteur et labels
+&lt;les règles du contrat&gt;
+
+# Limites
+&lt;ce qu'il ne fait jamais&gt;</code></pre></div>
+<h3 id="kit-command">Format d’une commande · publier.md</h3><p>À compléter pendant l’exercice 4. Un fichier Markdown simple, sans en-tête : son nom donne la commande <code>/publier</code>, et son contenu est le prompt envoyé quand vous la tapez.</p><div class="codewrap" data-file="publier.md"><div class="codebar"><span>.cursor/commands/publier.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># /publier
+
+&lt;à rédiger : ce que la commande vérifie, ce qu'elle lance, ce qu'elle affiche&gt;</code></pre></div>
 </section>
 
-<div class="part-label" id="secours"><span>7</span>Solutions de secours et dépannage</div>
-<section class="chapter" aria-labelledby="solutions"><h2 id="solutions">Solutions de secours</h2><p class="section-meta">SI UNE BRIQUE NE MARCHE PAS</p><p>Les cinq briques abouties de l’atelier (rule, skill avec ses références, relecteur, publieur et commande) sont prêtes à copier dans <code>.cursor/</code>. Utilisez-les seulement après avoir essayé de construire les vôtres : l’objectif du jour est d’apprendre à les écrire.</p><div class="resource-list"><a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/blob/main/ateliers/02-specify/solutions/README.md" target="_blank" rel="noopener"><strong>Solutions de secours du jour 2</strong><span><code>ateliers/02-specify/solutions/</code> · le dossier <code>.cursor/</code> est à copier tel quel à la racine de votre projet ; mode d’emploi dans le README</span></a></div><p class="muted">La copie écrase vos fichiers de même nom. Pour ne remplacer qu’une brique, copiez seulement son fichier.</p></section>
-<section class="chapter" aria-labelledby="aide"><h2 id="aide">En cas de problème & ressources</h2><p class="section-meta">À GARDER SOUS LA MAIN</p><p>Des vérifications ciblées et les sources utiles pour adapter vos briques à une mission client.</p><div class="table-wrap"><table><thead><tr><th scope="col">Symptôme</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Aucun outil Atlassian dans le chat</td><td>Paramètres Cursor › MCP : serveur Atlassian activé, authentification relancée, puis nouveau chat. Si le problème persiste, sollicitez l’animateur.</td></tr><tr><td>Connexion Atlassian refusée ou mauvais site</td><td>Vérifiez le compte de formation et choisissez le site <code>VOTRE-SITE</code>. Ne copiez aucun jeton dans le chat.</td></tr><tr><td>Epic introuvable</td><td>Vérifiez dans le tableau AS2 que vous êtes le rapporteur de votre epic, et vos droits. Ne prenez ni l’epic de démonstration créée par l’animateur, ni l’epic d’un collègue à la place.</td></tr><tr><td>La rule n’est pas appliquée (chiffre inventé, Gherkin en français)</td><td>Vérifiez l’extension <code>.mdc</code>, le dossier <code>.cursor/rules/</code> et l’en-tête <code>alwaysApply: true</code> entre deux lignes <code>---</code>. Ouvrez un nouveau chat.</td></tr><tr><td><code>/refinement-us</code> n’apparaît pas</td><td>Vérifiez le chemin <code>.cursor/skills/refinement-us/SKILL.md</code>, l’en-tête (frontmatter) entre deux lignes <code>---</code>, et que <code>name</code> est identique au nom du dossier. Ouvrez un nouveau chat.</td></tr><tr><td>La skill rédige tout sans poser de questions</td><td>Renforcez la consigne : une étape à la fois, une à trois questions, attendre la réponse du PO. Rappelez <code>/refinement-us</code>.</td></tr><tr><td>La skill invente un chiffre ou une règle</td><td>Rappelez-lui la DoR et la grille : une inconnue reste « à clarifier ». Corrigez <code>SKILL.md</code> avec le prompt de l’exercice 2.</td></tr><tr><td>Le subagent n’est pas appelé</td><td>Vérifiez <code>.cursor/agents/jira-story-publisher.md</code> et son en-tête. Demandez explicitement « Délègue au subagent jira-story-publisher ».</td></tr><tr><td>us-reviewer réécrit la story ou semble connaître l’échange</td><td>Vérifiez <code>readonly: true</code> et ses limites. Demandez à la skill de lui transmettre seulement le texte des stories, sans résumé de l’échange.</td></tr><tr><td>us-reviewer et la skill ne sont pas d’accord</td><td>C’est son rôle. Tranchez l’écart comme PO et faites écrire la décision dans la story, ou laissez le point « à clarifier » : la story partira en <code>brouillon</code>.</td></tr><tr><td><code>/publier</code> n’apparaît pas</td><td>Vérifiez le chemin <code>.cursor/commands/publier.md</code> et l’extension <code>.md</code>. Ouvrez un nouveau chat ou rechargez Cursor.</td></tr><tr><td>Les publieurs tournent l’un après l’autre</td><td>Le résultat reste valable. Pour les lancer en parallèle, demandez explicitement « lance en parallèle un subagent jira-story-publisher par story ».</td></tr><tr><td>Doublon après une publication parallèle</td><td>Deux publieurs ont reçu la même story. Arrêtez, signalez les clés à l’animateur, et vérifiez la règle « jamais deux subagents sur la même story » de <code>publier.md</code>.</td></tr><tr><td>Le subagent s’arrête avec une liste de manques</td><td>C’est voulu : il ne peut pas dialoguer. Complétez dans le chat de la skill, puis relancez la délégation avec toutes les entrées.</td></tr><tr><td>Une story est publiée avec le label brouillon</td><td>C’est normal si un point DoR reste à clarifier : la description en donne la liste. Reprenez son refinement dans la skill, puis relancez la publication pour passer au label <code>prete</code>.</td></tr><tr><td>Une story porte à la fois prete et brouillon</td><td>Corrigez la règle des labels du subagent, puis relancez la publication : il met à jour la même story.</td></tr><tr><td><code>reporter = currentUser()</code> ne retrouve pas mes stories</td><td>La connexion MCP utilise peut-être un autre compte : reconnectez le MCP Atlassian avec votre compte de formation. Le publieur ne doit jamais forcer un rapporteur.</td></tr><tr><td>Story créée en sous-tâche ou sans parent</td><td>Le type doit être Story et le champ parent votre epic. Signalez la clé à l’animateur ; ne supprimez rien.</td></tr><tr><td>Champ obligatoire manquant</td><td>Faites lire au subagent les champs requis du type Story dans AS2. Ne renseignez pas de valeur arbitraire.</td></tr><tr><td>Création partielle ou délai dépassé</td><td>Relancez en mode publication : la recherche préalable reprend les stories déjà créées sans doublon.</td></tr><tr><td>Doublon ou epic modifiée</td><td>Arrêtez la publication et signalez les clés à l’animateur. Ne supprimez pas de ticket et n’annulez rien à la main.</td></tr><tr><td>Confirmations MCP répétées</td><td>C’est normal pour les outils d’écriture. Acceptez au cas par cas ; ne désactivez pas globalement les protections.</td></tr><tr><td>Jira est indisponible</td><td>Continuez le refinement, la relecture et le mode aperçu. Publiez dès que Jira est de nouveau disponible.</td></tr></tbody></table></div>
+<div class="part-label" id="secours"><span>7</span>Se débloquer et dépannage</div>
+<section class="chapter" aria-labelledby="solutions"><h2 id="solutions">Se débloquer</h2><p class="section-meta">SI UNE ÉTAPE RÉSISTE</p><p>Bloquer fait partie de l’apprentissage : c’est souvent là qu’on comprend le rôle d’une brique. Avancez dans cet ordre :</p><ol><li>Relisez le jalon et le résultat attendu de l’étape : que vous dit le test sur ce qui manque ?</li><li>Ouvrez l’indice 1, puis l’indice 2.</li><li>Pour un problème d’outil (MCP, fichier non reconnu, commande absente), consultez le <a href="#aide">tableau de dépannage</a>.</li><li>Appelez le formateur sur le canal de questions. Indiquez l’étape, ce que vous avez essayé et ce que l’agent a répondu, sans partager de secret.</li></ol><p>Le formateur dispose des briques de référence. Il peut vous en donner un extrait pour débloquer une étape, ou la brique complète si un problème d’outil vous fait perdre trop de temps. Toutes les briques de référence sont partagées au <a href="#bilan">bilan</a>.</p></section>
+<section class="chapter" aria-labelledby="aide"><h2 id="aide">En cas de problème & ressources</h2><p class="section-meta">À GARDER SOUS LA MAIN</p><p>Des vérifications ciblées et les sources utiles pour adapter vos briques à une mission client.</p><div class="table-wrap"><table><thead><tr><th scope="col">Symptôme</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Aucun outil Atlassian dans le chat</td><td>Paramètres Cursor › MCP : serveur Atlassian activé, authentification relancée, puis nouveau chat. Si le problème persiste, sollicitez l’animateur.</td></tr><tr><td>Connexion Atlassian refusée ou mauvais site</td><td>Vérifiez le compte de formation et choisissez le site <code>VOTRE-SITE</code>. Ne copiez aucun jeton dans le chat.</td></tr><tr><td>Epic introuvable</td><td>Vérifiez dans le tableau AS2 que vous êtes le rapporteur de votre epic, et vos droits. Ne prenez ni l’epic de démonstration créée par l’animateur, ni l’epic d’un collègue à la place.</td></tr><tr><td>La rule n’est pas appliquée (chiffre inventé, Gherkin en français)</td><td>Vérifiez l’extension <code>.mdc</code>, le dossier <code>.cursor/rules/</code> et l’en-tête <code>alwaysApply: true</code> entre deux lignes <code>---</code>. Ouvrez un nouveau chat.</td></tr><tr><td><code>/refinement-us</code> n’apparaît pas</td><td>Vérifiez le chemin <code>.cursor/skills/refinement-us/SKILL.md</code>, l’en-tête (frontmatter) entre deux lignes <code>---</code>, et que <code>name</code> est identique au nom du dossier. Ouvrez un nouveau chat.</td></tr><tr><td>La skill rédige tout sans poser de questions</td><td>Renforcez la consigne : une étape à la fois, une à trois questions, attendre la réponse du PO. Rappelez <code>/refinement-us</code>.</td></tr><tr><td>La skill invente un chiffre ou une règle</td><td>Rappelez-lui la DoR et la grille : une inconnue reste « à clarifier ». Faites corriger <code>SKILL.md</code> (exercice 2, étape 5).</td></tr><tr><td>Le subagent n’est pas appelé</td><td>Vérifiez <code>.cursor/agents/jira-story-publisher.md</code> et son en-tête. Demandez explicitement « Délègue au subagent jira-story-publisher ».</td></tr><tr><td>us-reviewer réécrit la story ou semble connaître l’échange</td><td>Vérifiez la valeur de <code>readonly</code> et ses limites. Demandez à la skill de lui transmettre seulement le texte des stories, sans résumé de l’échange.</td></tr><tr><td>us-reviewer et la skill ne sont pas d’accord</td><td>C’est son rôle. Tranchez l’écart comme PO et faites écrire la décision dans la story, ou laissez le point « à clarifier » : la story partira en <code>brouillon</code>.</td></tr><tr><td><code>/publier</code> n’apparaît pas</td><td>Vérifiez le chemin <code>.cursor/commands/publier.md</code> et l’extension <code>.md</code>. Ouvrez un nouveau chat ou rechargez Cursor.</td></tr><tr><td>Les publieurs tournent l’un après l’autre</td><td>Le résultat reste valable. Pour les lancer en parallèle, demandez explicitement « lance en parallèle un subagent jira-story-publisher par story ».</td></tr><tr><td>Doublon après une publication parallèle</td><td>Deux publieurs ont reçu la même story. Arrêtez, signalez les clés à l’animateur, et vérifiez la règle « jamais deux subagents sur la même story » de <code>publier.md</code>.</td></tr><tr><td>Le subagent s’arrête avec une liste de manques</td><td>C’est voulu : il ne peut pas dialoguer. Complétez dans le chat de la skill, puis relancez la délégation avec toutes les entrées.</td></tr><tr><td>Une story est publiée avec le label brouillon</td><td>C’est normal si un point DoR reste à clarifier : la description en donne la liste. Reprenez son refinement dans la skill, puis relancez la publication pour passer au label <code>prete</code>.</td></tr><tr><td>Une story porte à la fois prete et brouillon</td><td>Corrigez la règle des labels du subagent, puis relancez la publication : il met à jour la même story.</td></tr><tr><td><code>reporter = currentUser()</code> ne retrouve pas mes stories</td><td>La connexion MCP utilise peut-être un autre compte : reconnectez le MCP Atlassian avec votre compte de formation. Le publieur ne doit jamais forcer un rapporteur.</td></tr><tr><td>Story créée en sous-tâche ou sans parent</td><td>Le type doit être Story et le champ parent votre epic. Signalez la clé à l’animateur ; ne supprimez rien.</td></tr><tr><td>Champ obligatoire manquant</td><td>Faites lire au subagent les champs requis du type Story dans AS2. Ne renseignez pas de valeur arbitraire.</td></tr><tr><td>Création partielle ou délai dépassé</td><td>Relancez en mode publication : la recherche préalable reprend les stories déjà créées sans doublon.</td></tr><tr><td>Doublon ou epic modifiée</td><td>Arrêtez la publication et signalez les clés à l’animateur. Ne supprimez pas de ticket et n’annulez rien à la main.</td></tr><tr><td>Confirmations MCP répétées</td><td>C’est normal pour les outils d’écriture. Acceptez au cas par cas ; ne désactivez pas globalement les protections.</td></tr><tr><td>Jira est indisponible</td><td>Continuez le refinement, la relecture et le mode aperçu. Publiez dès que Jira est de nouveau disponible.</td></tr></tbody></table></div>
 <h2>Le dépôt commun de la semaine</h2><div class="placeholder" role="note"><strong>Dépôt GitHub public des supports et briques de référence</strong><span>Lien à venir.</span></div><p>Construisez votre skill et vos subagents avant de consulter les versions de référence.</p>
 <h2>Les ressources de l’atelier</h2><div class="resource-list">
-<a href="#kit"><strong>Kit participant</strong><span>Rule, DoR, DoD, template de story, grille de challenge, exemples annotés, squelettes des subagents et commande · dans ce guide ↓</span></a>
+<a href="#kit"><strong>Kit participant</strong><span>DoR, DoD, template de story, grille de challenge, exemples annotés, formats minimaux de la rule, de la skill, des subagents et de la commande · dans ce guide ↓</span></a>
 <a href="#referentiel"><strong>Référentiel qualité</strong><span>INVEST, SMART, DoR, DoD et Gherkin · dans ce guide ↑</span></a>
 <a href="#tableau-as2-lien-fourni-par-l-animateur" target="_blank" rel="noopener"><strong>Tableau Jira AS2</strong><span>Vos epics du jour 1 et vos stories du jour 2 ↗</span></a>
 </div>
@@ -1197,6 +994,7 @@ Publie dans Jira les stories du dernier GO de ce chat.
 <div class="part-label" id="cloture"><span>8</span>Bilan et checklist</div>
 <section class="chapter" aria-labelledby="bilan"><h2 id="bilan">Bilan et partage</h2><p class="section-meta">BILAN · 02:05–02:15 · 10 MIN</p><p>Collez dans le chat de la visio le lien d’<strong>une</strong> story prête. Partagez une question de challenge qui a fait évoluer votre story et un écart relevé par <code>us-reviewer</code>.</p>
 <p>Partagez vos briques sur le canal de partage indiqué par le formateur : <code>.cursor/rules/us-redaction.mdc</code>, le dossier <code>.cursor/skills/refinement-us/</code>, <code>.cursor/agents/us-reviewer.md</code>, <code>.cursor/agents/jira-story-publisher.md</code> et <code>.cursor/commands/publier.md</code>.</p>
+<h2>Quatre questions pour ancrer</h2><ul class="think"><li>Pourquoi le refinement est-il une skill, et la publication un subagent ?</li><li>Qu’est-ce que le relecteur a vu que la skill n’avait pas vu ? Pourquoi ?</li><li>Quelle consigne avez-vous dû ajouter ou corriger dans vos briques, et quel comportement l’a révélée ?</li><li>Qu’est-ce qui garantit qu’une relance ne crée pas de doublon ?</li></ul><h2>Comparer avec les briques de référence</h2><p>Maintenant que vos briques fonctionnent, comparez-les avec celles de l’équipe pédagogique. Cherchez ce que la référence prévoit et que vous n’aviez pas anticipé, et inversement.</p><div class="resource-list"><a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/blob/main/ateliers/02-specify/solutions/README.md" target="_blank" rel="noopener"><strong>Briques de référence du jour 2</strong><span><code>ateliers/02-specify/solutions/</code> · rule, skill, relecteur, publieur et commande ; mode d’emploi dans le README</span></a></div><p class="muted">Pour remplacer une de vos briques par la référence, copiez seulement son fichier : la copie du dossier entier écrase vos fichiers de même nom.</p>
 <div class="placeholder" role="note"><strong>Dépôt commun des supports</strong><span>Lien à venir · le formateur le communiquera.</span></div>
 <label class="check"><input type="checkbox" data-check="bilan-share"><span>J’ai partagé le lien d’une story prête et mes cinq briques.</span></label></section>
 
