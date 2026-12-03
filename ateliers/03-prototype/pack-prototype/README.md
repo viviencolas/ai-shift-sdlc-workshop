@@ -1,102 +1,85 @@
-# Pack Atelier 3 — Prototype (agents téléchargeables)
+# Pack Atelier 3 — Prototype
 
-> Squad de **3 agents Cursor** pour l’atelier Prototype (Yassine AQEJJAJ).
-> Contient : **rules**, **custom modes**, **skills**, **MCP**, **schémas pivots**,
-> **exemple** et **guide facilitateur**.
+> Chaîne de **3 agents Cursor** pour l'atelier Prototype : Flow Mapper, Design Generator et Proto Builder.
+> Projet Jira : **Ai Shift 2026 (AS2)**, board AS2 (VOTRE-SITE.atlassian.net).
+> Livrable : un prototype **HTML + CSS + JavaScript local**, sans Figma.
 
-## Les 3 agents
+## Les agents
 
-| # | Agent | Rôle | Mode | Skill |
+| # | Agent | Rôle | Mode Cursor | Contrat / skill |
 |---|---|---|---|---|
-| 1 | **Flow Mapper** | Jira AS2 (`prete`) → pivot cache → user flows | `aisdlc.prototype.flow-mapper` | `aisdlc-prototype-flow-mapper` |
-| 2 | **UX Composer** | Flow → frames Figma (DS only) | `aisdlc.prototype.ux-composer` | `aisdlc-prototype-ux-composer` |
-| 3 | **Prototype Weaver** | Frames → prototype cliquable + `figma.yaml` | `aisdlc.prototype.prototype-weaver` | `aisdlc-prototype-weaver` |
+| 1 | **Flow Mapper** | US → flows, `requirements.md` | `aisdlc.prototype.flow-mapper` | `skills/aisdlc-prototype-flow-mapper` |
+| 2 | **Design Generator** | Requirements + design system → maquettes HTML statiques | `aisdlc.prototype.design-generator` | `agents/designgenerator.md` · `skills/aisdlc-prototype-design-generator` |
+| 3 | **Proto Builder** | Maquettes → prototype interactif + dossier de handoff | `aisdlc.prototype.proto-builder` | `agents/proto-builder.md` · `skills/aisdlc-prototype-proto-builder` |
 
-Enchaînement : Flow Mapper → UX Composer → Prototype Weaver.
+Enchaînement : Flow Mapper → (revue humaine) → Design Generator → (revue humaine des maquettes) → Proto Builder → handoff vers Quality et Code.
 
-## Installation (2 min)
+## Arborescence produite
 
-### Depuis un clone du dépôt
+```
+docs/specify/<story-key>/user-story.yaml          entrée (Specify)
+docs/prototype/<story-key>/
+  flow.yaml, flow.md, requirements.md             sortie Flow Mapper
+design-output/<story-key>/
+  screens/                                        maquettes HTML (Design Generator)
+  screens-manifest.json, requirements-mapping.md, ux-decisions.md, design-review.md
+  interactive/                                    prototype HTML/JS (Proto Builder)
+  prototype-flows.md, sponsor-demo.md, user-session-guide.md, ux-changes.md
+  handoff/                                        IMPLEMENTATION_BRIEF, ACCEPTANCE_CRITERIA, TRACEABILITY,
+                                                  handoff-manifest.json, PROMPT_FOR_DEV_AGENT.md
+```
+
+## Schémas
+
+| Fichier | Produit par | Valide |
+|---|---|---|
+| `pivots/user-story.schema.yaml` | Specify (entrée) | `user-story.yaml` |
+| `pivots/screens-manifest.schema.json` | Design Generator | `screens-manifest.json` |
+| `pivots/handoff-manifest.schema.json` | Proto Builder | `handoff/handoff-manifest.json` |
+
+## Design system
+
+`design-system/ai-sdlc-ds.md` est le `designSystemPath` de Design Generator. C'est un brouillon v0.1 extrait du mini DS construit pour AS2-3. La bibliothèque publiée n'est pas encore disponible.
+
+## Exemple
+
+`examples/user-story.yaml` : story d'exemple AS2-3 « Gestion des commentaires » (epic de démonstration, pas une story live).
+Le prototype HTML de référence de cette story n'est pas livré dans ce pack : il a été écrit à la main, et Proto Builder doit produire le sien.
+
+## Installation
 
 ```bash
-# Sur votre Mac, dans le projet cible (ex. ~/AI\ SDLC)
-cd ~/AI\ SDLC   # adaptez le chemin
-
+cd ~/AI\ SDLC   # le projet cible
+# depuis un clone du dépôt ai-shift-sdlc-workshop
 bash <chemin/vers/ai-shift-sdlc-workshop>/ateliers/03-prototype/pack-prototype/install.sh .
 ```
 
-### Depuis le ZIP téléchargé
+L'installateur copie :
+1. `.cursor/rules/`, `.cursor/modes/`, `.cursor/skills/`, `.cursor/mcp.json` ;
+2. `.cursor/agents/` : `designgenerator.md` et `proto-builder.md` ;
+3. `aisdlc/prototype/` : pivots, exemples, guide et design system.
+
+Si un `.cursor/mcp.json` existe déjà, l'installateur le remplace. Sauvegardez-le avant.
+
+## Variables d'environnement
 
 ```bash
-unzip pack-prototype.zip -d ~/Downloads
-cd ~/AI\ SDLC
-bash ~/Downloads/pack-prototype/install.sh .
-```
-
-L’installateur :
-
-1. copie `.cursor/` du pack (rules + modes + mcp.json) dans le projet cible ;
-2. copie les 3 skills dans `.cursor/skills/` ;
-3. copie `pivots/`, `examples/`, `guide/` sous `aisdlc/prototype/`.
-
-## Variables d’environnement MCP
-
-```bash
-export ATLASSIAN_SITE_URL="https://<instance>.atlassian.net"
+export ATLASSIAN_SITE_URL="https://VOTRE-SITE.atlassian.net"
 export ATLASSIAN_EMAIL="<votre@email>"
 export ATLASSIAN_API_TOKEN="<token>"
-export FIGMA_API_TOKEN="<token Figma>"
 ```
 
-## Alignement Specify (nov 2026)
-
-- **Pas d’export YAML** en sortie Specify. Entrée live = **Jira projet AS2**.
-- Labels : `prete` → `ready_for_proto_and_qa` ; `brouillon` → refusées.
-- Filtre : `reporter = currentUser()` (plus de `participant-pXX`). JQL :
-  `project = AS2 AND reporter = currentUser() AND labels = prete`
-- Epic propre par participant ; **AS2-3** = démo seulement.
-- AC-N **non plafonnés** ; `effort_estimate_days` **optionnel** (section Effort retirée).
-- Clés live **`AS2-*`** ; schéma accepte aussi `AISDLC-*` pour l’exemple kit.
-- Flow Mapper : Jira → cache `docs/prototype/<key>/user-story.yaml` → flow.
-- Critère epic / indicateur de succès = sidecar hors pivot.
+Aucune variable Figma n'est nécessaire.
 
 ## Utilisation dans Cursor
 
 1. `cursor .` sur le projet installé.
-2. Composer → mode `aisdlc.prototype.flow-mapper`.
-3. Lancer Flow Mapper avec la JQL `project = AS2 AND reporter = currentUser() AND labels = prete` — pas de clé d’epic à saisir, pas de YAML Specify.
-4. Enchaîner UX Composer puis Prototype Weaver.
-
-Les skills sont aussi disponibles côté Cursor Skills (dossier `.cursor/skills/`)
-pour rappel de workflow si vous ne passez pas par un custom mode.
-
-## Contenu du pack
-
-```
-pack-prototype/
-├── README.md
-├── install.sh
-├── .cursor/
-│   ├── rules/          # team.base + 3 rules Prototype
-│   ├── modes/          # 3 custom modes JSON
-│   └── mcp.json        # Atlassian + Figma
-├── skills/             # 3 skills Cursor (SKILL.md)
-│   ├── aisdlc-prototype-flow-mapper/
-│   ├── aisdlc-prototype-ux-composer/
-│   └── aisdlc-prototype-weaver/
-├── pivots/             # user-story + figma schemas
-├── examples/           # AISDLC-456 (fallback adresse)
-└── guide/              # facilitator-guide.md
-```
+2. Composer → mode `aisdlc.prototype.flow-mapper`, puis `aisdlc.prototype.design-generator`, puis `aisdlc.prototype.proto-builder`.
+3. Suivre le guide : `aisdlc/prototype/guide/facilitator-guide.md`.
 
 ## Pré-requis atelier
 
-- Cursor ≥ 1.8
-- Figma team `AI SDLC` : `Can edit` sur `AISDLC — Prototypes`, lecture `AI SDLC DS`
-- Jira projet **AS2** : lecture Story + commentaire (MCP Atlassian)
-- US d’entrée : label **`prete`** (équivalent `ready_for_proto_and_qa`)
-
-## Exemple kit vs live
-
-`examples/user-story.yaml` garde la clé démo `AISDLC-456` pour valider le schéma hors session.
-En atelier, les clés seront `AS2-*` lues depuis Jira.
+- Cursor récent, avec support des sous-agents et des modes personnalisés.
+- Jira projet `AS2` : lecture des Stories, commentaire `[Prototype]` sur invitation.
+- US d'entrée en statut `ready_for_proto_and_qa`.
+- Design system `design-system/ai-sdlc-ds.md` relu.

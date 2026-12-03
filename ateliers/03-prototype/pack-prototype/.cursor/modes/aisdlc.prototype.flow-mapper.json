@@ -1,6 +1,6 @@
 {
   "name": "aisdlc.prototype.flow-mapper",
-  "description": "Prototype · Flow Mapper — déduit les user flows (étapes, branches, erreurs) des US.",
+  "description": "Prototype · Flow Mapper — déduit les flows et requirements.md des user stories.",
   "model": "claude-sonnet-5-5-high",
   "rules": [
     "aisdlc.team.base",
@@ -16,20 +16,18 @@
     "web_search": false
   },
   "mcp": {
-    "allowed_servers": ["atlassian", "figma"],
+    "allowed_servers": ["atlassian"],
     "allowed_tools": [
-      "atlassian:get_issue",
-      "figma:get_file",
-      "figma:get_metadata"
+      "atlassian:get_issue"
     ]
   },
   "scope": {
     "write_paths": ["docs/prototype/**"],
+    "read_paths": ["docs/specify/**"],
     "forbidden_paths": [".github/**", "main", "**/secrets/**"],
-    "jira_project": "AISDLC",
+    "jira_project": "AS2",
     "jira_write_types": [],
     "github_write": false,
-    "figma_write": false,
     "chat_write": false
   },
   "auto_apply_edits": false,

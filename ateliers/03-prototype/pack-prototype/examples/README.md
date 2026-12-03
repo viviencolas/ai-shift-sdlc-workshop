@@ -1,7 +1,5 @@
 # Exemples
 
-`user-story.yaml` / `figma.yaml` utilisent la clé démo **`AISDLC-456`** pour
-valider les schémas hors session.
+- `user-story.yaml` : story d'exemple AS2-3 « Gestion des commentaires » (entrée du Flow Mapper, au format du pivot `pivots/user-story.schema.yaml`).
 
-En atelier live, Flow Mapper lit **Jira AS2** (`AS2-*`, label `prete`) et écrit
-le cache pivot local avant de produire le flow.
+Ce n'est pas une story live : en atelier, les stories sont lues depuis Jira (projet AS2, statut `prete`).

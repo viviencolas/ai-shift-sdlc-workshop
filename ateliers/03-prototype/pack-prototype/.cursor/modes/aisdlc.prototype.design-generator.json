@@ -1,0 +1,34 @@
+{
+  "name": "aisdlc.prototype.design-generator",
+  "description": "Prototype · Design Generator — maquettes HTML statiques (sous-agent design-generator).",
+  "model": "claude-sonnet-5-5-high",
+  "subagent": "design-generator",
+  "rules": [
+    "aisdlc.team.base",
+    "aisdlc.prototype.design-generator"
+  ],
+  "tools": {
+    "read_file": true,
+    "edit_file": true,
+    "list_dir": true,
+    "grep_search": true,
+    "codebase_search": true,
+    "run_terminal_cmd": true,
+    "web_search": false
+  },
+  "mcp": {
+    "allowed_servers": [],
+    "allowed_tools": []
+  },
+  "scope": {
+    "write_paths": ["design-output/**"],
+    "read_paths": ["docs/prototype/**", "design-system/**", "codebaseRoot"],
+    "forbidden_paths": [".github/**", "main", "**/secrets/**"],
+    "codebase_write": false,
+    "jira_write_types": [],
+    "github_write": false,
+    "chat_write": false
+  },
+  "auto_apply_edits": false,
+  "auto_run_commands": false
+}

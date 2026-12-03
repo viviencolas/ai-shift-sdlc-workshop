@@ -1,85 +1,72 @@
 # Guide facilitateur — Atelier 3 · Prototype
 
 > **Lead** : Yassine AQEJJAJ · **Mercredi 17 h – 19 h** · 20 participants, 4 sous-groupes de 5.
-> **Objectif** : chaque sous-groupe produit 1 à 3 prototypes Figma cliquables alimentés par des US Specify (Jira AS2), livre `figma.yaml` conforme.
+> **Objectif** : chaque sous-groupe fait passer 1 à 2 US du board AS2 (VOTRE-SITE.atlassian.net) dans la chaîne Flow Mapper → Design Generator → Proto Builder, et obtient un prototype HTML/JS cliquable avec son `handoff-manifest.json`.
 
-## Alignement Specify (nov 2026)
+## Checklist pré-session (J-1, 45 min max)
 
-- **Pas d'export YAML** en sortie du jour 2. Entrée = **Jira projet AS2**.
-- Labels : `prete` = `ready_for_proto_and_qa` (seules celles-ci) ; `brouillon` = refusées.
-- Filtre participant : **`reporter = currentUser()`** (plus de label `participant-pXX`).
-- JQL type : `project = AS2 AND reporter = currentUser() AND labels = prete`.
-- Chaque participant a sa propre epic ; **AS2-3** = démo uniquement.
-- AC-N : nombre **non plafonné** ; `effort_estimate_days` **optionnel** (section Effort retirée du gabarit).
-- Clés live : **`AS2-*`**. Flow Mapper normalise Jira → cache local.
-
-## Checklist pré-session (J-1, 45 min max — plus lourd côté Figma)
-
-- [ ] La bibliothèque Figma `AI SDLC DS` est **publiée** (version ≥ 1.3.0) et accessible en lecture.
-- [ ] Le fichier Figma `AISDLC — Prototypes` existe dans la team `AI SDLC`, droits `Can edit` pour tous.
-- [ ] Chaque participant voit ses stories via `reporter = currentUser()` + label **`prete`**.
-- [ ] MCP Atlassian authentifié ; lecture AS2 OK (compte = rapporteur).
-- [ ] Les 3 custom modes activés : `aisdlc.prototype.flow-mapper`, `aisdlc.prototype.ux-composer`, `aisdlc.prototype.prototype-weaver`.
-- [ ] Consigne lab : ne pas prendre AS2-3 (démo) ; viser ~2 US `prete` par participant / binôme.
-- [ ] Vérifier qu'aucun custom mode Prototype ne pointe la bibliothèque `AI SDLC DS` en écriture (lecture seule).
+- [ ] Les tickets du board AS2 à traiter sont en statut `ready_for_proto_and_qa`, et leur `user-story.yaml` est dans `docs/specify/<story-key>/`.
+- [ ] `design-system/ai-sdlc-ds.md` est relu et validé (version 0.1 ou plus récente).
+- [ ] Les 3 modes sont activés : `aisdlc.prototype.flow-mapper`, `aisdlc.prototype.design-generator`, `aisdlc.prototype.proto-builder`.
+- [ ] Les sous-agents `design-generator` et `proto-builder` sont présents dans `.cursor/agents/` (copiés par `install.sh`).
+- [ ] Les variables `ATLASSIAN_SITE_URL`, `ATLASSIAN_EMAIL` et `ATLASSIAN_API_TOKEN` sont exportées. Aucun token Figma n'est nécessaire.
+- [ ] Chaque sous-groupe sait quelles US il traite (2 maximum pour tenir 65 minutes).
 
 ## Timing détaillé (17 h – 19 h)
 
 | Heure | Durée | Phase | Détail |
 |---|---|---|---|
-| 17 h 00 | 10 min | Accueil | Rappel : Prototype et Quality consomment la **même** entrée Jira. Pas de dépendance entre eux. |
-| 17 h 10 | 25 min | Démo | Yassine joue le squad sur 1 US AS2 `prete`. Montrer : Jira → pivot cache → flow → frame → `figma.yaml` + commentaire Jira. |
-| 17 h 35 | 65 min | Lab | ~2 US `prete` par participant / binôme. Visé : prototypes cliquables. |
-| 18 h 40 | 20 min | Restitution | Démo croisée : chaque groupe teste le proto d'un autre et laisse 1 commentaire Figma constructif. |
+| 17 h 00 | 10 min | Accueil | Rappel : Prototype et Quality consomment la **même** entrée. Pas de dépendance entre eux. |
+| 17 h 10 | 25 min | Démo | Yassine joue la chaîne complète sur 1 US. Montrer : flow → maquettes → prototype HTML → `handoff-manifest.json`. |
+| 17 h 35 | 65 min | Lab | 4 sous-groupes × 2 US. Visé : 1 prototype interactif et 1 handoff par sous-groupe. |
+| 18 h 40 | 20 min | Restitution | Démo croisée : chaque groupe ouvre le `interactive/index.html` d'un autre et relève 1 point UX. |
 
-## Prompts de lancement (Composer)
+## Prompts de lancement
 
 **Flow Mapper**
 ```
 Mode: aisdlc.prototype.flow-mapper
-Entrée JQL : project = AS2 AND reporter = currentUser() AND labels = prete
-Étape 0 : normaliser → docs/prototype/AS2-<n>/user-story.yaml
-Sortie : docs/prototype/AS2-<n>/flow.yaml + flow.md (mermaid).
-Couvrir happy + edge/erreur. Pas de termes UI. Refuser brouillon. Effort non exigé.
+Entrée : docs/specify/<story-key>/user-story.yaml.
+Sorties : docs/prototype/<story-key>/flow.yaml, flow.md, requirements.md.
+Couvrir happy path + edge/erreur. Pas de termes UI.
 ```
 
-**UX Composer**
+**Design Generator**
 ```
-Mode: aisdlc.prototype.ux-composer
-Entrée : docs/prototype/AS2-<n>/flow.yaml.
-Sortie : frames Figma dans AISDLC — Prototypes, page = AS2-<n>.
-Utiliser uniquement AI SDLC DS. Libellés FR. Décrire chaque frame avec story_key + step_id.
+Mode: aisdlc.prototype.design-generator
+featureId : <story-key>
+Entrées : docs/prototype/<story-key>/requirements.md, design-system/ai-sdlc-ds.md.
+Sortie : design-output/<story-key>/ (screens/, screens-manifest.json, requirements-mapping.md, ux-decisions.md, design-review.md).
+Pas de JavaScript d'interaction. Revue humaine avant l'étape suivante.
 ```
 
-**Prototype Weaver** (après que UX Composer a imprimé la liste des node_ids)
+**Proto Builder** (après validation humaine des maquettes)
 ```
-Mode: aisdlc.prototype.prototype-weaver
-Entrée : liste node_ids de UX Composer + flow.yaml.
-Sortie : docs/prototype/AS2-<n>/figma.yaml conforme à pivots/figma.schema.yaml
-        + commentaire Jira [Prototype] <lien> sur la Story AS2-<n>.
-Interactions V1 : on_tap, 150 ms, pas d'animation custom.
-Statut ready_for_code uniquement si tous les AC de la story prete sont couverts.
+Mode: aisdlc.prototype.proto-builder
+featureId : <story-key>
+Entrées : design-output/<story-key>/screens-manifest.json, screens/, requirements-mapping.md, ux-decisions.md.
+Sorties : design-output/<story-key>/interactive/, prototype-flows.md, sponsor-demo.md, user-session-guide.md, ux-changes.md, handoff/.
+Données fictives, bouton de réinitialisation, statut handoff review_required.
 ```
 
 ## Moments-clés
 
-- **17 h 15** : Flow Mapper a écrit le cache `user-story.yaml` depuis Jira (vérifier AC-N présents).
-- **17 h 20** : UX Composer crée sa première frame. Vérifier qu'elle instancie un composant DS (pas détaché).
-- **18 h 15** : Prototype Weaver publie le premier lien. Vérifier qu'il est bien view-only et commenté sur Jira.
-- **18 h 35** : check `covers_acceptance_criteria[]` — union des AC du flow == AC de la story.
+- **17 h 20** : Flow Mapper a produit `requirements.md`. Vérifier qu'il y a un REQ par AC.
+- **17 h 45** : Design Generator a produit `screens-manifest.json`. Vérifier qu'il est valide contre `pivots/screens-manifest.schema.json`.
+- **18 h 15** : Proto Builder a produit `interactive/index.html`. Vérifier qu'il s'ouvre localement et que la réinitialisation fonctionne.
+- **18 h 35** : vérifier que `covers` (flow) et `requirements` (manifeste) couvrent tous les AC de la US.
 
-## Critères de clôture (go/no-go pour Code)
+## Critères de clôture (go/no-go pour Quality et Code)
 
-- [ ] 1 à 3 prototypes cliquables par sous-groupe, soit 4 à 12 au total.
-- [ ] Chaque `figma.yaml` : statut `ready_for_code`, `prototype_url` valide, tous les AC couverts.
-- [ ] Chaque Story Jira AS2 a reçu son commentaire `[Prototype] <lien>`.
-- [ ] Les fichiers `docs/prototype/<story-key>/figma.yaml` valident le schéma.
-- [ ] Pas de composant détaché de la bibliothèque DS (contrôle manuel en 1 min par groupe).
+- [ ] 1 prototype interactif par sous-groupe, soit 4 à 8 au total, qui s'ouvre sans serveur.
+- [ ] Chaque `handoff/handoff-manifest.json` valide `pivots/handoff-manifest.schema.json`, avec statut `review_required` tant que les validations ne sont pas faites.
+- [ ] Chaque `screens-manifest.json` valide `pivots/screens-manifest.schema.json`.
+- [ ] Tous les AC de la US sont couverts par un REQ, un écran et une action.
+- [ ] Aucun fichier de production modifié (contrôle `git status`).
 
 ## Pièges fréquents
 
-- **Attendre un YAML Specify** : il n'y en a pas. Lire Jira.
-- **Story `brouillon`** : ne pas prototyper ; remonter à Specify.
-- **Composant détaché** : UX Composer force une variation non prévue dans DS. Interdire ; ouvrir une `open_question`.
-- **AC non couvert cliquablement** : revenir à Flow Mapper plutôt que de bricoler dans Figma.
-- **Lien privé** : vérifier `prototype_url` **en navigation privée** avant restitution.
+- **Dérive vers Figma** : les agents ne produisent plus de fichier Figma. Si un groupe ouvre Figma, revenir à `design-output/`.
+- **Action non simulée** : un bouton affiché sans comportement dans `interactive/`. Le corriger ou le marquer comme non simulé dans `prototype-flows.md`.
+- **Maquette sans REQ** : Design Generator doit rattacher chaque écran à un REQ. Sinon, revenir à Flow Mapper.
+- **Handoff prématurément prêt** : le statut `ready_for_implementation` exige `sponsor` et `users` validés. Sans cela, rester sur `review_required`.
