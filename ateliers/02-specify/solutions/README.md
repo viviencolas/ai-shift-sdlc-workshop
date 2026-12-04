@@ -1,8 +1,10 @@
 # Solutions de secours · Atelier 2 « Specify » (8 décembre 2026)
 
-Jeu complet des cinq briques de l'atelier, pour un participant bloqué.
-Ce sont les versions abouties des squelettes du guide participant :
-à utiliser seulement après avoir essayé de construire les vôtres.
+Jeu complet des cinq briques de l'atelier, dans leur version de
+référence. Pendant la pratique, les participants écrivent leurs propres
+briques à partir des formats minimaux du guide ; le formateur peut
+donner un extrait d'une brique à un participant bloqué. Le jeu complet
+est partagé à tous au bilan, pour comparer avec les briques écrites.
 
 ## Contenu
 
