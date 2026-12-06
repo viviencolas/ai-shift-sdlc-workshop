@@ -1,79 +1,55 @@
-# Guide facilitateur — Atelier 2 · Specify
+# Guide animateur · Atelier 2 · Specify
 
-> **Lead** : Vivien COLAS · **Mardi 17 h – 19 h** · 20 participants, 4 sous-groupes de 5.
-> **Objectif** : chaque sous-groupe transforme 1 opportunité en 3 à 6 US « agent-ready » publiées dans Jira, prêtes pour Prototype **et** Quality en parallèle.
+Mardi 8 décembre 2026, 2 h 15 à distance · animateur : Vivien COLAS ·
+une vingtaine de participants, en individuel.
 
-## Checklist pré-session (J-1, 30 min max)
+Le guide formateur détaillé (échelle d'aide, réponses attendues,
+diagnostics, texte exact de l'epic de démonstration, briques de
+référence en annexe) est privé : il n'est pas dans ce dépôt public.
+Demandez-le à l'animateur.
 
-- [ ] Le top 5 des opportunités de lundi est bien `selected_for_specify` dans Jira.
-- [ ] Les 5 fichiers `docs/discover/<id>/opportunity.yaml` existent et valident le schéma.
-- [ ] Le repo `aisdlc-sandbox` est accessible en **lecture** par tous (droit `Read`), hub Figma `AI SDLC DS` accessible.
-- [ ] Les 4 custom modes du squad sont activés :
-      `aisdlc.specify.story-shaper`, `aisdlc.specify.context-enricher`, `aisdlc.specify.acceptance-architect`, `aisdlc.specify.jira-scribe`.
-- [ ] Le champ custom Jira `Acceptance Criteria` existe sur le type `Story` (sinon fallback section dédiée).
-- [ ] Le label `aisdlc:open-question` est créé (pour les sous-tâches de clarification).
+## Objectif
 
-## Timing détaillé (17 h – 19 h)
+Chaque participant découpe une de ses epics du jour 1 en user stories
+exploitables par un agent, avec trois briques qu'il écrit lui-même : la
+rule `us-redaction`, la skill `refinement-us` et le subagent
+`jira-story-publisher`, qui contrôle à froid chaque story, décide de
+son label (`prete` ou `brouillon`) et la publie dans Jira. Aucune
+estimation n'est produite. La commande `/publier` est le seul bonus.
 
-| Heure | Durée | Phase | Détail |
+## Déroulé
+
+| Repère | Durée | Activité | Support |
 |---|---|---|---|
-| 17 h 00 | 10 min | Accueil | Rappel : sortie Specify = entrée **commune** Prototype + Quality. Afficher `user-story.schema.yaml`. |
-| 17 h 10 | 20 min | Démo | Vivien joue le squad sur une 6ᵉ opportunité démo. Montrer le relais Story Shaper → Context Enricher. |
-| 17 h 30 | 70 min | Lab | 4 sous-groupes, 1 opportunité chacun. Objectif : 3 à 6 US publiées en Jira. |
-| 18 h 40 | 20 min | Restitution | Chaque groupe donne 1 US au groupe voisin qui joue Quality et traque 1 ambiguïté. Préfigure J4. |
+| 00:00 | 20 min | Exposé : de l'epic aux user stories, contrôles C1 à C10 | [Première partie](supports/support-premiere-partie.html) |
+| 00:20 | 10 min | Démonstration de la chaîne sur l'epic de démonstration | Première partie |
+| 00:30 | 5 min | Pause, puis exercice 0 : lire son epic | Première partie |
+| 00:35 | 10 min | Exercice 1 : la rule | [Deuxième partie](supports/support-deuxieme-partie.html) |
+| 00:45 | 25 min | Exercice 2 : la skill | Deuxième partie |
+| 01:10 | 25 min | Exercice 3 : affiner son epic en jouant le PO | Deuxième partie |
+| 01:35 | 25 min | Exercice 4 : le contrôleur-publieur | Deuxième partie |
+| 02:00 | 15 min | Bilan : requête du jour 3, tour de table, partage | Deuxième partie |
 
-## Prompts de lancement (Composer)
+Seuil de secours : un participant dont la skill ne passe pas encore le
+premier test à 01:10 reçoit la skill de référence
+([`solutions/`](solutions/README.md)), pour ne pas perdre l'affinage.
 
-**Story Shaper**
+## Liste de contrôle de la veille
+
+- [ ] Chaque participant est le rapporteur d'au moins une epic AS2 créée au jour 1.
+- [ ] L'epic de démonstration « Gestion des commentaires » existe dans AS2, avec le texte exact du guide formateur, et l'animateur en est le rapporteur.
+- [ ] Un chat de démonstration est prêt, avec US-02 déjà affinée.
+- [ ] Aucune story en double sous l'epic de démonstration ; les données de test `prete` et `brouillon` sont nettoyées.
+- [ ] La démo et la chaîne de référence ont été répétées sur une epic de test.
+- [ ] Le logigramme de Humanizing Work s'affiche dans le support de la première partie (il est chargé depuis le site de l'auteur).
+- [ ] Le canal de partage des briques est créé.
+- [ ] Le guide participant publié est la version à jour : [`../../guide-participant/jour-2-specify.html`](../../guide-participant/jour-2-specify.html).
+
+## Test de sortie
+
+Au bilan, chaque participant lance la requête du jour 3 et obtient au
+moins une story :
+
+```text
+project = AS2 AND reporter = currentUser() AND labels = prete
 ```
-Mode: aisdlc.specify.story-shaper
-Entrée : docs/discover/<id>/opportunity.yaml (statut selected_for_specify).
-Sortie : docs/specify/<opportunity-id>/stories-draft.yaml (3 à 6 stories INVEST, ≤ 3j).
-Pas d'écriture Jira à cette étape.
-```
-
-**Context Enricher**
-```
-Mode: aisdlc.specify.context-enricher
-Entrée : docs/specify/<opportunity-id>/stories-draft.yaml.
-Accès : lecture repo aisdlc-sandbox + Figma team AI SDLC.
-Sortie : docs/specify/<opportunity-id>/stories-enriched.yaml avec code_hints[] et design_hints[].
-Au moins un hint par story, sinon open_question + blocked_context: true.
-```
-
-**Acceptance Architect**
-```
-Mode: aisdlc.specify.acceptance-architect
-Entrée : stories-enriched.yaml.
-Sortie : docs/specify/<opportunity-id>/stories-final.yaml conforme à user-story.schema.yaml.
-Gherkin ≤ 5 scénarios/US, valeurs concrètes, 1 happy path + 1 edge case min.
-```
-
-**Jira Scribe** (lancer après validation humaine rapide)
-```
-Mode: aisdlc.specify.jira-scribe
-Entrée : stories-final.yaml.
-Sortie : tickets Jira Story + fichier user-story.yaml par story (une fois les keys connues).
-Labels : aisdlc:story, aisdlc:workshop-tue, aisdlc:squad-<n>.
-Lien obligatoire vers l'Opportunity parent.
-```
-
-## Moments-clés
-
-- **17 h 22** : relais Story Shaper → Context Enricher. Vérifier qu'au moins un `code_hints` ou `design_hints` existe par story.
-- **17 h 55** : premier Gherkin rédigé. Challenger : « cette valeur est-elle concrète ? »
-- **18 h 35** : check pré-publication Jira — tous les parents sont bien liés.
-
-## Critères de clôture (go/no-go pour Prototype + Quality)
-
-- [ ] 12 à 24 stories Jira ouvertes au total (3 à 6 par sous-groupe), toutes liées à leur Opportunity.
-- [ ] Chaque story : `acceptance_criteria[]` ≥ 1, `code_hints` **ou** `design_hints` ≥ 1, `effort_estimate_days` ≤ 3.
-- [ ] Statut `ready_for_proto_and_qa` pour celles qui n'ont pas d'`open_question` bloquante.
-- [ ] Les fichiers `docs/specify/<story-key>/user-story.yaml` existent et valident le schéma.
-- [ ] Récap posté manuellement dans `#aisdlc-standup`.
-
-## Pièges fréquents
-
-- **Story trop grosse** : si `effort_estimate_days` > 3, scinder immédiatement.
-- **Hint fantôme** : Context Enricher propose un chemin qui n'existe pas. Vérifier avec `github:get_file_contents`.
-- **AC flous** : « un utilisateur voit une erreur » n'est pas testable. Forcer valeurs concrètes.
