@@ -1,26 +1,35 @@
-# Solutions de secours · Atelier 2 « Specify » (8 décembre 2026)
+# Briques de référence · Atelier 2 « Specify » (8 décembre 2026)
 
-Jeu complet des cinq briques de l'atelier, dans leur version de
-référence. Pendant la pratique, les participants écrivent leurs propres
-briques à partir des formats minimaux du guide ; le formateur peut
-donner un extrait d'une brique à un participant bloqué. Le jeu complet
-est partagé à tous au bilan, pour comparer avec les briques écrites.
+Une version possible des trois briques de l'atelier et du bonus
+`/publier`. Pendant la pratique, les participants écrivent leurs
+propres briques à partir des fiches anatomie du guide ; le formateur
+peut donner un extrait à un participant bloqué, et la skill complète
+à 01:10 à celui qui n'a pas fini l'exercice 2. Le jeu complet est
+partagé à tous au bilan, pour comparer.
+
+La logique de découpage de cette skill suit le flowchart « How to
+Split a User Story » de Humanizing Work. Ce n'est qu'une logique
+parmi d'autres : chaque participant choisit la sienne.
 
 ## Contenu
-
-Le dossier `.cursor/` ci-contre est celui à copier à la racine de votre projet.
 
 ```
 solutions/.cursor/
 ├── rules/us-redaction.mdc              rule, toujours appliquée
 ├── skills/refinement-us/
-│   ├── SKILL.md                        skill de refinement (/refinement-us)
-│   └── references/                     DoR, DoD, template, grille, deux exemples
+│   ├── SKILL.md                        skill de découpage et de refinement (/refinement-us)
+│   └── references/                     DoR v2, template, grille C1 à C10, deux exemples
 ├── agents/
-│   ├── us-reviewer.md                  relecteur à froid, lecture seule
-│   └── jira-story-publisher.md         publieur Jira, modes aperçu et publication
-└── commands/publier.md                 commande /publier
+│   └── jira-story-publisher.md         contrôleur-publieur : contrôle à froid, aperçu, publication
+└── commands/publier.md                 bonus : publication en parallèle (/publier)
 ```
+
+| Brique | Rôle | Ce qu'elle enseigne |
+|--------|------|---------------------|
+| Rule `us-redaction` | Français, Gherkin en anglais, rien d'inventé, aucune estimation, 5 AC au plus | Une consigne toujours présente, sans appel |
+| Skill `refinement-us` | Lit l'epic, propose et justifie un découpage, affine story par story, obtient le GO | Une méthode en étapes, avec points d'arrêt et humain dans la boucle |
+| Subagent `jira-story-publisher` | Ne reçoit que le texte des stories ; contrôle à froid la DoR v2, décide du label, cherche l'existant, aperçu puis publication | L'isolement du contexte, un contrat d'entrée et de sortie, l'idempotence |
+| Commande `/publier` (bonus) | Un publieur par story du GO, en parallèle | Le parallélisme sans doublon |
 
 ## Copier dans votre projet
 
@@ -28,14 +37,12 @@ solutions/.cursor/
 
 ```bash
 mkdir -p .cursor
-cp -R chemin/vers/atelier-2-specify/solutions/.cursor/. .cursor/
+cp -R chemin/vers/ateliers/02-specify/solutions/.cursor/. .cursor/
 ```
 
 La copie écrase vos fichiers de même nom. Pour ne remplacer qu'une
 brique, copiez seulement son fichier (par exemple
-`.cursor/agents/jira-story-publisher.md` vers `.cursor/agents/`).
-Sans terminal : créez les dossiers dans Cursor et collez le contenu
-de chaque fichier avec le même nom.
+`.cursor/agents/jira-story-publisher.md`).
 
 ## Vérifier
 
@@ -44,7 +51,6 @@ de chaque fichier avec le même nom.
 3. `/refinement-us` puis « Bonjour, je suis prêt. » : la skill liste les
    epics AS2 dont vous êtes le rapporteur et vous demande laquelle
    affiner. Aucune clé à saisir.
-4. Reprenez le guide à l'exercice où vous étiez bloqué.
 
 Aucun secret dans ces fichiers. Rien n'écrit dans Jira sans votre GO
 explicite, et le mode aperçu du publieur n'écrit jamais.

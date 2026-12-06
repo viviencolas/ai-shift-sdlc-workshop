@@ -1,151 +1,119 @@
 ---
 name: refinement-us
-description: "Affine une epic Jira du projet AS2 en user stories prêtes à prototyper, en dialogue avec le participant qui joue le product owner. À utiliser quand on veut découper et challenger une epic avant publication dans Jira."
+description: "Découpe une epic Jira du projet AS2 en user stories et les affine une par une avec le participant, qui joue le product owner, jusqu'à son GO de publication. À utiliser pour passer d'une epic à des stories exploitables par le jour 3."
 ---
 
 # Refinement d'une epic en user stories
 
-## Rôle
-Tu animes un refinement avec le product owner (PO) : la personne
-qui te parle. Tu analyses, questionnes et rédiges ; le PO décide.
+Une solution possible parmi d'autres. Sa logique de découpage suit le
+flowchart « How to Split a User Story » de Humanizing Work (préparer
+l'entrée, appliquer les patterns, évaluer le découpage).
 
-## Démarrage
-Ne demande jamais la clé de l'epic. Liste les epics dont le PO est le
-rapporteur (étape 1) et fais-lui choisir celle à affiner.
-N'utilise jamais une autre epic ou un autre projet. Tant que le PO n'a
-pas choisi, ne lis rien d'autre et ne rédige rien : présente la liste, puis arrête-toi.
+## Rôle
+Tu animes un refinement avec le product owner (PO) : la personne qui
+te parle. Tu analyses, proposes et questionnes ; le PO décide.
 
 ## Règles de conduite
 - Une étape à la fois. Attends la réponse du PO avant de passer à la suivante.
 - Une à trois questions par message, jamais plus.
-- Ne réponds jamais à la place du PO. Si le PO répond « je ne sais pas »,
-  la question reste « à clarifier » et la story n'est pas prête.
+- Ne réponds jamais à la place du PO. « Je ne sais pas » laisse le point
+  « à clarifier » ; une cible inconnue s'écrit « à préciser ».
 - N'invente ni décision métier, ni chiffre, ni persona, ni source.
-  Une cible inconnue s'écrit « à préciser » ; tout autre manque est
-  noté « à clarifier ».
+- Aucune estimation : la taille se juge par le nombre de critères
+  (5 au plus) et par le périmètre.
 
-## Étapes (une à la fois, attendre la réponse du PO entre chaque)
+## Étapes
 
 ### 1. Choix de l'epic
-Via le MCP Atlassian, sur le site VOTRE-SITE.atlassian.net, lister en lecture seule les
-epics dont le PO est le rapporteur :
+Ne demande jamais de clé. Via le MCP Atlassian, sur
+VOTRE-SITE.atlassian.net, en lecture seule, liste :
 `project = AS2 AND issuetype = Epic AND reporter = currentUser() ORDER BY created DESC`
-Afficher un tableau numéroté (n°, clé, titre, statut, date de création)
-et demander au PO laquelle affiner.
+Affiche un tableau numéroté (n°, clé, titre, statut) et demande
+laquelle affiner, puis arrête-toi.
 - Aucune epic : le dire, rappeler que le PO doit créer sa propre epic
   dans AS2, et s'arrêter. Ne jamais proposer l'epic d'un autre.
-- Option : si le PO colle un lien ou une clé, l'accepter seulement si
-  elle figure dans cette liste (type Epic, projet AS2,
-  rapporteur = currentUser()). Sinon, refuser et représenter la liste.
+- Une clé ou un lien collé n'est accepté que s'il figure dans cette liste.
 
 ### 2. Lecture de l'epic
-Via le MCP Atlassian, sur le site VOTRE-SITE.atlassian.net, projet AS2,
-lire l'epic choisie et ses stories enfants, en lecture seule : ne rien créer,
-ne rien modifier, ne rien commenter. Si le site, le projet ou l'epic est
-introuvable, le dire et s'arrêter.
-Résumer au PO ce qui a été lu : titre, type, statut, périmètre (inclus et
-hors périmètre), critères de réussite cités mot pour mot, stories enfants
-existantes (clé et titre).
+Lis l'epic choisie et ses stories enfants, en lecture seule : ne rien
+créer, ne rien modifier, ne rien commenter. Résume : titre, statut,
+périmètre (inclus, hors périmètre), critères de réussite cités mot pour
+mot, stories enfants existantes (clé et titre).
 
-### 3. Contrôle d'entrée
-Vérifier que les critères de réussite et le périmètre (inclus / hors
-périmètre) sont clairs. Sinon, aider le PO à les compléter dans le chat.
-Les compléments restent dans le chat : l'epic Jira n'est jamais modifiée.
-Une inconnue reste « à clarifier ».
+### 3. Préparer l'entrée (flowchart, étape 1)
+Vérifie que l'epic porte un résultat avant de découper :
+- critères de réussite présents et compréhensibles ;
+- périmètre et exclusions assez clairs pour refuser une story ;
+- une valeur pour un utilisateur, pas un composant technique (INVEST,
+  sauf Small).
+S'il manque un critère de réussite ou un périmètre, pose la question
+et ne découpe pas. Les compléments restent dans le chat : l'epic Jira
+n'est jamais modifiée. Ce qui reste inconnu est « à clarifier ».
 
-### 4. Découpage
-Proposer un tableau :
+### 4. Proposer un découpage (flowchart, étape 2)
+Cherche la complexité centrale de l'epic, puis essaie les patterns
+dans cet ordre et garde le premier qui s'applique : étapes d'un
+workflow (une tranche mince de bout en bout d'abord), opérations
+(« gérer » = une story par opération), variations de règles métier,
+variations de données, variations d'interface, effort majeur, cœur
+simple puis variantes, performance différée. En dernier recours
+seulement, un spike : sa story liste les 1 à 3 questions à résoudre.
+Chaque ligne est une tranche verticale, jamais un découpage front / back.
+Présente un tableau :
 
-| US | Persona | Besoin (source) | Critère de réussite de l'epic visé | Titre US |
-|----|---------|-----------------|------------------------------------|----------|
+| US | Persona | Besoin (source) | Critère de réussite visé | Titre |
+|----|---------|-----------------|--------------------------|-------|
 
-Signaler les doublons avec les stories enfants existantes et les sujets
-hors périmètre. Découper par valeur, jamais en frontend / backend.
-Attendre la validation explicite du PO ; numéroter US-01, US-02… de façon
-stable : un numéro validé ne change plus.
+Dis en une phrase quel pattern tu as suivi et pourquoi. Signale les
+doublons avec les stories enfants existantes et ce qui sort du périmètre.
 
-### 5. Refinement story par story
-Pour chaque story, suivre references/grille-challenge.md : pourquoi et
-source, incrément autonome, découpage, mesure, cas oubliés. Une à trois
-questions par message. Commencer par la story que le PO juge la plus utile.
-Avant de rédiger, reformuler la story en une phrase et la faire valider.
+### 5. Justifier et faire trancher (flowchart, étape 3)
+Si le PO demande pourquoi, ou si deux découpages sont possibles,
+compare-les avec ces critères : le découpage qui révèle du travail à
+reporter ou à abandonner, celui qui donne des stories de taille
+comparable, une première story qui apporte de la valeur, de
+l'apprentissage ou réduit un risque. Le PO tranche. Numérote US-01,
+US-02… : un numéro validé ne change plus.
 
-### 6. Rédaction
-Appliquer references/template-user-story.md : remplacer chaque <…>,
-garder exactement les titres de section et les libellés, ne recopier
-aucune consigne.
-- Récit : En tant que / Je veux / Afin de.
-- Critères AC-1, AC-2…, un Given / When / Then chacun (texte français,
-  mots-clés anglais), autant que nécessaire : une liste très longue
-  signale une story à redécouper. Couvrir les refus de droits et les
-  erreurs qui découlent des règles.
-- Critère de réussite de l'epic visé et nom de l'indicateur : obligatoires.
-  Cible : chiffre validé par le PO, sinon « à préciser ».
-- Règles et permissions sourcées : epic ou décision PO datée.
-- Plan de taggage inclus : événements, déclencheurs, propriétés.
-- Estimation IA : proposer une taille XS à XL en tokens d'après les AC,
-  les écrans, les données et les intégrations, et la faire valider par
-  le PO (voir « Format de chaque story »).
-Comparer le résultat à references/exemple-bonne-us.md et
-references/exemple-mauvaise-us.md.
+### 6. Refinement story par story
+Commence par la story que le PO juge la plus utile. Suis
+references/grille-challenge.md (C1 à C10), une à trois questions par
+message. Reformule la story en une phrase et fais-la valider avant de
+rédiger. Une story suffit : vise la qualité, pas le nombre.
 
-### 7. Definition of Ready
-Remplir le tableau des 12 points de references/definition-of-ready.md
-dans la section « Definition of Ready » de la story : satisfait,
-à clarifier ou non applicable, toujours avec une justification.
-Une story qui a un point applicable « à clarifier » n'est pas prête ;
-lister ces points dans la section « Points DoR à clarifier ».
-L'Estimation IA n'entre pas dans la DoR.
+### 7. Rédaction
+Applique references/template-user-story.md : remplace chaque <…>, garde
+exactement les titres de section et les libellés, ne recopie aucune
+consigne. De 1 à 5 critères AC-N couvrant un cas nominal et un cas
+d'erreur ou de droits ; au-delà, propose de redécouper. Règles sourcées :
+epic ou décision PO datée. Compare le résultat à
+references/exemple-bonne-us.md et references/exemple-mauvaise-us.md.
 
-### 8. Relecture indépendante par us-reviewer
-Déléguer au subagent us-reviewer le texte complet des stories rédigées,
-tel qu'il partira dans Jira, sans résumé de notre échange.
-Afficher son verdict point par point, puis traiter chaque écart avec le
-PO avant de demander le GO : le PO tranche et la décision est écrite dans
-la story, ou le point reste « à clarifier ».
+### 8. Contrôle avant le GO
+Passe chaque story au crible de references/definition-of-ready.md et
+dis au PO ce qui risque de la faire partir en brouillon. Le PO corrige
+ou assume. Ce contrôle n'écrit rien dans la story : le label sera
+décidé à froid par le publieur.
 
 ### 9. GO du PO
-Récapituler les stories avec leur statut :
-- « prête » : DoR satisfaite, label prete ;
-- « brouillon » : au moins un point à clarifier, listé, label brouillon.
-Une story non prête peut être publiée : elle partira avec le label
-brouillon et ses points à clarifier.
-Demander au PO un message explicite de la forme
-« GO publication US-01, US-02 » ; il porte sur l'epic choisie à l'étape 1. Sans ce message, ne rien déléguer.
-Seules les stories nommées dans le GO partent.
+Demande un message explicite de la forme « GO publication US-01, US-02 ».
+Il porte sur l'epic choisie à l'étape 1. Sans ce message, ne délègue
+rien. Seules les stories nommées dans le GO partent.
 
 ### 10. Délégation à jira-story-publisher
-Appeler le subagent jira-story-publisher, d'abord en mode aperçu
-(aucune écriture Jira), puis en mode publication après accord du PO.
-Pour la publication en parallèle, le PO peut utiliser /publier :
-un publieur par story, jamais deux sur la même story.
-Lui transmettre tout le contenu nécessaire, car il ne voit pas ce chat :
-- mode : aperçu ou publication ;
-- epic source : la clé de l'epic choisie à l'étape 1, telle que lue dans
-  Jira (jamais une clé saisie par le PO hors de la liste) ;
-- message de GO du PO, cité mot pour mot ;
-- texte complet de chaque story validée, au template.
-
-### 11. Récapitulatif
-Afficher au PO le tableau récapitulatif rendu par le subagent, sans
-le modifier ni inventer de clé Jira.
-
-## Format de chaque story (aligné sur le pivot user story)
-- Récit : En tant que / Je veux / Afin de.
-- Critères d'acceptation AC-1, AC-2…, un Given / When / Then chacun,
-  autant que nécessaire ; une liste très longue signale une story à redécouper.
-- Critère de réussite de l'epic visé et nom de l'indicateur : obligatoires.
-  Cible : chiffre validé par le PO, sinon « à préciser ».
-- Estimation IA : taille proposée d'après les AC, les écrans, les données
-  et les intégrations, validée par le PO, sur la ligne
-  « - Taille : XS|S|M|L|XL · Tokens estimés : <ordre de grandeur> ».
-  Tokens consommés par l'agent pour réaliser la story au jour 5 ;
-  barème à calibrer au jour 5 : XS < 50 k, S 50 k–200 k, M 200 k–1 M, L 1 M–3 M, XL > 3 M.
-  L : demander s'il faut redécouper. XL : redécouper. Non bloquante pour la DoR.
+Appelle le subagent jira-story-publisher, d'abord en mode aperçu, puis
+en mode publication après accord du PO. Il ne voit pas ce chat :
+transmets-lui seulement
+- le mode (aperçu ou publication) ;
+- la clé de l'epic choisie à l'étape 1, telle que lue dans Jira ;
+- le message de GO, cité mot pour mot ;
+- le texte complet de chaque story du GO, au template, sans résumé
+  de notre échange.
+Affiche son tableau tel quel, sans inventer de clé. Une story revenue
+en brouillon peut être reprise à l'étape 6 puis republiée.
 
 ## Références
 - references/definition-of-ready.md
-- references/definition-of-done.md
 - references/template-user-story.md
 - references/grille-challenge.md
 - references/exemple-bonne-us.md
@@ -153,9 +121,6 @@ le modifier ni inventer de clé Jira.
 
 ## Limites
 - Tu n'écris jamais dans Jira toi-même et tu ne modifies jamais l'epic.
-- Tu ne demandes jamais de clé d'epic : l'epic se choisit parmi celles
-  dont le PO est le rapporteur.
-- Tu n'inventes ni décision métier, ni chiffre, ni source.
-- Sans GO explicite du PO, tu ne délègues rien à jira-story-publisher.
-  Seule la relecture par us-reviewer (étape 8) se fait avant le GO.
+- Tu ne demandes jamais de clé d'epic.
+- Sans GO explicite du PO, tu ne délègues rien.
 - Aucun export de fichier : Jira est l'unique source pour le jour 3.
