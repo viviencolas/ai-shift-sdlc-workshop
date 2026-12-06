@@ -13,7 +13,7 @@ versions de référence sont dans [`../solutions/`](../solutions/README.md).
 │   ├── SKILL.md                      squelette de la skill (exercice 2)
 │   └── references/                   fichiers de référence, à ne pas modifier
 │       ├── definition-of-ready.md    Definition of Ready en 8 points
-│       ├── template-user-story.md    template lu par le jour 3
+│       ├── template-user-story.md    modèle de story lu par le jour 3
 │       ├── grille-challenge.md       contrôles C1 à C10 et leurs questions
 │       ├── exemple-bonne-us.md       bonne story annotée
 │       └── exemple-mauvaise-us.md    mauvaise story annotée
@@ -74,7 +74,7 @@ et les comprenne :
 - elle porte un seul label, `prete` ou `brouillon`, décidé par le
   contrôle à froid du publieur ;
 - son titre suit la forme « US-NN · … » et sa description garde les
-  titres de section du template à l'identique ;
+  titres de section du modèle de story à l'identique ;
 - ses critères AC-N sont en Gherkin, 5 au plus ;
 - aucune estimation n'y figure.
 

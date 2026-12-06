@@ -37,8 +37,8 @@ Signalés, hors DoR (ne décident pas du label) :
 - C10 Dépendances et hypothèses écrites.
 
 Labels :
-- prete (= ready_for_proto_and_qa) : les 8 points sont satisfaits ou non applicables ;
-- brouillon (= drafted) : au moins un point « à clarifier », listé dans la
+- prete (correspond à ready_for_proto_and_qa) : les 8 points sont satisfaits ou non applicables ;
+- brouillon (correspond à drafted) : au moins un point « à clarifier », listé dans la
   section « Points DoR à clarifier » de la description.
 Jamais les deux ensemble. Le label est décidé par le contrôle à froid
 du publieur, qui ne lit que le texte de la story.

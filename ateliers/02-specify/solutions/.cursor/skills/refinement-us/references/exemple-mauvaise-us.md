@@ -17,8 +17,8 @@ pour mieux collaborer.
 Critères d'acceptation :
 - On peut commenter, répondre, mentionner et assigner.
   ✗ Quatre comportements, aucun incrément démontrable seul. (C3)
-- Les notifications arrivent en temps réel, par email si besoin.
-  ✗ L'email est hors périmètre de l'epic. (C3)
+- Les notifications arrivent en temps réel, par e-mail si besoin.
+  ✗ L'e-mail est hors périmètre de l'epic. (C3)
   ✗ « temps réel » sans définition observable. (C5)
 - L'interface est intuitive et rapide.
   ✗ Non vérifiable ; « rapide » sans valeur concrète. (C5)

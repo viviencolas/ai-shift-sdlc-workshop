@@ -1,6 +1,6 @@
 # Guide animateur · Atelier 2 · Specify
 
-Mardi 8 décembre 2026, 2 h 15 en visio · animateur : Vivien COLAS ·
+Mardi 8 décembre 2026, 2 h 15 à distance · animateur : Vivien COLAS ·
 une vingtaine de participants, en individuel.
 
 Le guide formateur détaillé (échelle d'aide, réponses attendues,
@@ -32,16 +32,16 @@ estimation n'est produite. La commande `/publier` est le seul bonus.
 
 Seuil de secours : un participant dont la skill ne passe pas encore le
 premier test à 01:10 reçoit la skill de référence
-([`solutions/`](solutions/README.md)), pour ne pas perdre le refinement.
+([`solutions/`](solutions/README.md)), pour ne pas perdre l'affinage.
 
-## Checklist de la veille
+## Liste de contrôle de la veille
 
 - [ ] Chaque participant est le rapporteur d'au moins une epic AS2 créée au jour 1.
 - [ ] L'epic de démonstration « Gestion des commentaires » existe dans AS2, avec le texte exact du guide formateur, et l'animateur en est le rapporteur.
 - [ ] Un chat de démonstration est prêt, avec US-02 déjà affinée.
 - [ ] Aucune story en double sous l'epic de démonstration ; les données de test `prete` et `brouillon` sont nettoyées.
 - [ ] La démo et la chaîne de référence ont été répétées sur une epic de test.
-- [ ] Le flowchart de Humanizing Work s'affiche dans le support de la première partie (il est chargé depuis le site de l'auteur).
+- [ ] Le logigramme de Humanizing Work s'affiche dans le support de la première partie (il est chargé depuis le site de l'auteur).
 - [ ] Le canal de partage des briques est créé.
 - [ ] Le guide participant publié est la version à jour : [`../../guide-participant/jour-2-specify.html`](../../guide-participant/jour-2-specify.html).
 

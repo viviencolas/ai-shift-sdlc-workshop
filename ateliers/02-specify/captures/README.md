@@ -9,4 +9,4 @@ Captures d'écran des supports de présentation et du guide participant, utilis�
 | `support2-exercice.png` | Slide des trois tests de la skill (exercice 2) |
 | `guide-participant.png` | Haut de la page du jour 2 du guide participant |
 
-Le flowchart de Humanizing Work n'est volontairement pas capturé : il est affiché depuis le site de son auteur et aucune copie n'est enregistrée dans ce dépôt.
+Le logigramme de Humanizing Work n'est volontairement pas capturé : il est affiché depuis le site de son auteur et aucune copie n'est enregistrée dans ce dépôt.

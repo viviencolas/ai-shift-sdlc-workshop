@@ -1,10 +1,10 @@
-# Grille de challenge · contrôles C1 à C10
+# Grille de questions · contrôles C1 à C10
 
 Une story à la fois. Une à trois questions par message, puis attendre
 la réponse du PO. Ne jamais répondre à sa place : une inconnue reste
 « à préciser » (une cible) ou « à clarifier » (tout autre manque).
 
-Les contrôles guident le refinement ; ils ne bloquent pas la
+Les contrôles guident l'affinage ; ils ne bloquent pas la
 publication. C1 à C8 décident du label prete, C9 et C10 sont signalés.
 
 ## C1 · Lien au résultat visé de l'epic (bloquant)

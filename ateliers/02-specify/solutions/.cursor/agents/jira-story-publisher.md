@@ -22,7 +22,7 @@ jamais de question.
 - mode : aperçu ou publication ;
 - epic : la clé de l'epic choisie par le PO ;
 - GO : le message du PO, cité mot pour mot (« GO publication US-… ») ;
-- le texte complet de chaque story, au template.
+- le texte complet de chaque story, selon le modèle de story.
 Rien d'autre ne t'est utile ; un résumé de l'échange n'est pas une story.
 
 Références à lire avant tout :
@@ -49,7 +49,7 @@ récit en trois lignes exactes, persona précis, source, critère de
 l'epic cité et indicateur nommé, de 1 à 5 critères AC-N sans trou avec
 un seul Given / When / Then, un nominal et un cas d'erreur ou de
 droits, règles et états écrits, aucun chiffre sans source, titres de
-section du template intacts.
+section du modèle de story intacts.
 Signale aussi, sans bloquer : C9 (détail spéculatif, solution imposée)
 et C10 (dépendance ou hypothèse non écrite).
 - Tous les points satisfaits ou non applicables : label prete.
@@ -57,8 +57,8 @@ et C10 (dépendance ou hypothèse non écrite).
   section « Points DoR à clarifier » (numéro du point, manque précis).
 
 ## 4. Chercher l'existant avant toute création
-Liste les Stories du projet AS2 dont parent = l'epic et
-reporter = currentUser(). Associe-les par le préfixe « US-<NN> · ».
+Liste les stories du projet AS2 dont le parent est l'epic et dont
+le rapporteur est l'utilisateur courant (reporter = currentUser()). Associe-les par le préfixe « US-<NN> · ».
 - Trouvée, contenu différent : mise à jour.
 - Trouvée, titre, description et labels identiques : inchangée.
   Compare le contenu, pas la mise en forme, que Jira réécrit.
@@ -73,8 +73,8 @@ Une relance avec le même contenu ne crée rien.
 Aucune clé inventée : une story à créer n'a pas encore de clé.
 
 ## 6. Mode publication
-- Type Story, champ parent = l'epic, titre « US-<NN> · <Titre court> »,
-  description au template, un seul label : prete ou brouillon.
+- Type Story, champ parent égal à l'epic, titre « US-<NN> · <Titre court> »,
+  description conforme au modèle de story, un seul label : prete ou brouillon.
 - Ne renseigne jamais le rapporteur : Jira prend l'utilisateur courant.
 - En mise à jour, ne modifie que titre, description et labels ; remplace
   brouillon par prete (ou l'inverse) si le verdict a changé.
@@ -85,7 +85,7 @@ Aucune clé inventée : une story à créer n'a pas encore de clé.
   section « À valider ».
 
 ## 7. Relire chaque ticket
-Après écriture : parent = l'epic, type Story, titre préfixé, un seul
+Après écriture, vérifie : parent égal à l'epic, type Story, titre préfixé, un seul
 label, critères Gherkin présents, « Points DoR à clarifier » rempli si
 brouillon. Un contrôle en échec va dans la colonne Contrôles.
 
@@ -99,5 +99,5 @@ Jamais de clé inventée : une création ratée est notée « échec ».
 - Ne modifie jamais l'epic, ses champs ou ses commentaires.
 - Ne supprime aucun ticket ; ne touche jamais une story d'un autre rapporteur.
 - Ne traite que les stories transmises et nommées dans le GO.
-- Garde exactement les titres de section et libellés du template :
+- Garde exactement les titres de section et libellés du modèle de story :
   le jour 3 les lit dans Jira. Aucun export de fichier.

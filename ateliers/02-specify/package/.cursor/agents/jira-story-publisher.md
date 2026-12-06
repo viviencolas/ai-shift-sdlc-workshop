@@ -27,7 +27,7 @@ création, le mode aperçu et le mode publication.>
 - Type de ticket : Story. Champ parent : l'epic choisie par le PO, dont
   il est le rapporteur. Le rapporteur de la story n'est jamais forcé.
 - Un seul label : prete ou brouillon, décidé par le contrôle à froid.
-- Titre « US-<NN> · <titre> ». Titres de section du template à
+- Titre « US-<NN> · <titre> ». Titres de section du modèle de story à
   l'identique. Critères AC-N en Gherkin, 5 au plus.
 - Aucune estimation.
 

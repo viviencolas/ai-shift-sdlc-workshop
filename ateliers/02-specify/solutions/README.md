@@ -7,7 +7,7 @@ peut donner un extrait à un participant bloqué, et la skill complète
 à 01:10 à celui qui n'a pas fini l'exercice 2. Le jeu complet est
 partagé à tous au bilan, pour comparer.
 
-La logique de découpage de cette skill suit le flowchart « How to
+La logique de découpage de cette skill suit le logigramme « How to
 Split a User Story » de Humanizing Work. Ce n'est qu'une logique
 parmi d'autres : chaque participant choisit la sienne.
 
@@ -17,8 +17,8 @@ parmi d'autres : chaque participant choisit la sienne.
 solutions/.cursor/
 ├── rules/us-redaction.mdc              rule, toujours appliquée
 ├── skills/refinement-us/
-│   ├── SKILL.md                        skill de découpage et de refinement (/refinement-us)
-│   └── references/                     DoR v2, template, grille C1 à C10, deux exemples
+│   ├── SKILL.md                        skill de découpage et d'affinage (/refinement-us)
+│   └── references/                     DoR v2, modèle de story, grille C1 à C10, deux exemples
 ├── agents/
 │   └── jira-story-publisher.md         contrôleur-publieur : contrôle à froid, aperçu, publication
 └── commands/publier.md                 bonus : publication en parallèle (/publier)
@@ -26,7 +26,7 @@ solutions/.cursor/
 
 | Brique | Rôle | Ce qu'elle enseigne |
 |--------|------|---------------------|
-| Rule `us-redaction` | Français, Gherkin en anglais, rien d'inventé, aucune estimation, 5 AC au plus | Une consigne toujours présente, sans appel |
+| Rule `us-redaction` | Français, Gherkin en anglais, rien d'inventé, aucune estimation, 5 AC au plus | Une consigne toujours présente, sans qu'on ait à l'appeler |
 | Skill `refinement-us` | Lit l'epic, propose et justifie un découpage, affine story par story, obtient le GO | Une méthode en étapes, avec points d'arrêt et humain dans la boucle |
 | Subagent `jira-story-publisher` | Ne reçoit que le texte des stories ; contrôle à froid la DoR v2, décide du label, cherche l'existant, aperçu puis publication | L'isolement du contexte, un contrat d'entrée et de sortie, l'idempotence |
 | Commande `/publier` (bonus) | Un publieur par story du GO, en parallèle | Le parallélisme sans doublon |

@@ -3,14 +3,14 @@ name: refinement-us
 description: "Découpe une epic Jira du projet AS2 en user stories et les affine une par une avec le participant, qui joue le product owner, jusqu'à son GO de publication. À utiliser pour passer d'une epic à des stories exploitables par le jour 3."
 ---
 
-# Refinement d'une epic en user stories
+# Affinage d'une epic en user stories
 
 Une solution possible parmi d'autres. Sa logique de découpage suit le
-flowchart « How to Split a User Story » de Humanizing Work (préparer
-l'entrée, appliquer les patterns, évaluer le découpage).
+logigramme « How to Split a User Story » de Humanizing Work : préparer
+l'entrée, appliquer les patterns de découpage, évaluer le découpage.
 
 ## Rôle
-Tu animes un refinement avec le product owner (PO) : la personne qui
+Tu animes une séance d'affinage avec le product owner (PO) : la personne qui
 te parle. Tu analyses, proposes et questionnes ; le PO décide.
 
 ## Règles de conduite
@@ -40,7 +40,7 @@ créer, ne rien modifier, ne rien commenter. Résume : titre, statut,
 périmètre (inclus, hors périmètre), critères de réussite cités mot pour
 mot, stories enfants existantes (clé et titre).
 
-### 3. Préparer l'entrée (flowchart, étape 1)
+### 3. Préparer l'entrée (logigramme, étape 1)
 Vérifie que l'epic porte un résultat avant de découper :
 - critères de réussite présents et compréhensibles ;
 - périmètre et exclusions assez clairs pour refuser une story ;
@@ -50,14 +50,14 @@ S'il manque un critère de réussite ou un périmètre, pose la question
 et ne découpe pas. Les compléments restent dans le chat : l'epic Jira
 n'est jamais modifiée. Ce qui reste inconnu est « à clarifier ».
 
-### 4. Proposer un découpage (flowchart, étape 2)
+### 4. Proposer un découpage (logigramme, étape 2)
 Cherche la complexité centrale de l'epic, puis essaie les patterns
 dans cet ordre et garde le premier qui s'applique : étapes d'un
-workflow (une tranche mince de bout en bout d'abord), opérations
-(« gérer » = une story par opération), variations de règles métier,
+parcours (une tranche mince de bout en bout d'abord), opérations
+(« gérer » donne une story par opération), variations de règles métier,
 variations de données, variations d'interface, effort majeur, cœur
 simple puis variantes, performance différée. En dernier recours
-seulement, un spike : sa story liste les 1 à 3 questions à résoudre.
+seulement, un spike (une story d'exploration) : elle liste les 1 à 3 questions à résoudre.
 Chaque ligne est une tranche verticale, jamais un découpage front / back.
 Présente un tableau :
 
@@ -67,7 +67,7 @@ Présente un tableau :
 Dis en une phrase quel pattern tu as suivi et pourquoi. Signale les
 doublons avec les stories enfants existantes et ce qui sort du périmètre.
 
-### 5. Justifier et faire trancher (flowchart, étape 3)
+### 5. Justifier et faire trancher (logigramme, étape 3)
 Si le PO demande pourquoi, ou si deux découpages sont possibles,
 compare-les avec ces critères : le découpage qui révèle du travail à
 reporter ou à abandonner, celui qui donne des stories de taille
@@ -75,7 +75,7 @@ comparable, une première story qui apporte de la valeur, de
 l'apprentissage ou réduit un risque. Le PO tranche. Numérote US-01,
 US-02… : un numéro validé ne change plus.
 
-### 6. Refinement story par story
+### 6. Affinage story par story
 Commence par la story que le PO juge la plus utile. Suis
 references/grille-challenge.md (C1 à C10), une à trois questions par
 message. Reformule la story en une phrase et fais-la valider avant de
@@ -107,7 +107,7 @@ transmets-lui seulement
 - le mode (aperçu ou publication) ;
 - la clé de l'epic choisie à l'étape 1, telle que lue dans Jira ;
 - le message de GO, cité mot pour mot ;
-- le texte complet de chaque story du GO, au template, sans résumé
+- le texte complet de chaque story du GO, selon le modèle de story, sans résumé
   de notre échange.
 Affiche son tableau tel quel, sans inventer de clé. Une story revenue
 en brouillon peut être reprise à l'étape 6 puis republiée.

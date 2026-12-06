@@ -12,7 +12,7 @@ Publie en parallèle les stories du dernier GO de ce chat.
    et attends son accord.
 3. Lance en parallèle un subagent jira-story-publisher par story du GO,
    en mode publication. Transmets à chacun : le mode, la clé de l'epic,
-   le GO mot pour mot et le texte complet de SA story uniquement.
+   le GO mot pour mot et le texte complet de sa seule story.
    Jamais deux subagents sur la même story.
 4. Attends tous les résultats, puis fusionne leurs tableaux en un seul :
    | US | Clé Jira | Lien | Action | Label | Points DoR à clarifier | Signalements C9 / C10 | Contrôles | À valider |

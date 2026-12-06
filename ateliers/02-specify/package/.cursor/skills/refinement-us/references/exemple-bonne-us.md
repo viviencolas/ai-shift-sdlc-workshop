@@ -1,8 +1,8 @@
 # Exemple annoté · une bonne US
 # Epic de démonstration de l'animateur : « Gestion des commentaires »
 # (produit de type Notion). Vous affinez une de vos propres epics.
-# Les décisions marquées « PO » sont supposées prises pendant le
-# refinement : ne les recopiez pas pour votre epic.
+# Les décisions marquées « PO » sont supposées prises pendant
+# l'affinage : ne les recopiez pas pour votre epic.
 # Les lignes « ▸ [...] » sont des annotations : elles ne vont pas dans Jira.
 
 # US-04 · Assigner un commentaire à un membre de l'espace

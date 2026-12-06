@@ -18,7 +18,7 @@ face au PO.>
 
 ## Étapes et points d'arrêt
 <à rédiger : les étapes de la logique de découpage que vous avez choisie,
-puis celles du refinement. Pour chaque étape, écrivez ce que la skill
+puis celles de l'affinage. Pour chaque étape, écrivez ce que la skill
 fait, puis le moment où elle s'arrête pour laisser le PO trancher.>
 
 ## Sortie
