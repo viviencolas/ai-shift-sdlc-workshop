@@ -326,7 +326,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 <tr><td>Qui l’utilise ?</td><td>Une seule catégorie d’utilisateur, anonyme. Il n’existe ni compte, ni rôle, ni droit d’accès : <strong>toute personne qui a l’adresse voit et modifie les mêmes pages</strong>.</td></tr>
 <tr><td>Où sont les données ?</td><td>Dans une base <strong>Postgres</strong> (Neon en ligne). Chaque page est une ligne, ses blocs sont enregistrés avec elle.</td></tr>
 <tr><td>Comment est-il construit ?</td><td>TypeScript de bout en bout, un serveur sans framework et un front sans framework. Aucune clé, aucune donnée personnelle.</td></tr>
-<tr><td>Où est le code ?</td><td>Dossier <code>application-notion-like/</code> du <a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/tree/main/application-notion-like" target="_blank" rel="noopener">dépôt de la semaine</a>. Son README détaille l’architecture ; l’animateur du jour 5 indique le dépôt de travail pour l’implémentation.</td></tr>
+<tr><td>Où est le code ?</td><td>Dépôt <a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener">AI-SDLC-Application-Notion-Like</a>. Son README détaille l’architecture ; l’animateur du jour 5 indique le dépôt de travail pour l’implémentation.</td></tr>
 <tr><td>Comment est-il publié ?</td><td>Sur Vercel : chaque modification fusionnée dans <code>main</code> met le site à jour, et chaque branche a son aperçu.</td></tr>
 </tbody></table></div></section>
 
@@ -458,9 +458,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 </tbody></table></div></section>
 
 <section class="chapter" aria-labelledby="technique"><h2 id="technique">Côté technique</h2><p class="section-meta">POUR LES PROFILS DÉVELOPPEURS</p>
-<p>Cette section s’adresse surtout au jour 5, mais elle aide aussi à écrire des stories réalistes. Le README du dossier fait foi : <a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/blob/main/application-notion-like/README.md" target="_blank" rel="noopener"><code>application-notion-like/README.md</code></a>.</p>
+<p>Cette section s’adresse surtout au jour 5, mais elle aide aussi à écrire des stories réalistes. Le README du dépôt fait foi : <a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like#readme" target="_blank" rel="noopener"><code>AI-SDLC-Application-Notion-Like</code></a>.</p>
 <h3>Lancer en local</h3>
-<div class="codewrap"><div class="codebar"><span>Terminal</span><button class="copy-btn" type="button">Copier</button></div><pre><code>cd application-notion-like
+<div class="codewrap"><div class="codebar"><span>Terminal</span><button class="copy-btn" type="button">Copier</button></div><pre><code>git clone https://github.com/viviencolas/AI-SDLC-Application-Notion-Like
+cd AI-SDLC-Application-Notion-Like
 npm install
 npm run dev        # http://localhost:3000, base locale créée au premier démarrage
 npm test           # tests, avec une base jetable en mémoire
@@ -493,7 +494,7 @@ npm run typecheck  # vérification des types, serveur et front</code></pre></div
 <section class="chapter" aria-labelledby="ressources"><h2 id="ressources">Ressources</h2><p class="section-meta">À GARDER SOUS LA MAIN</p>
 <div class="resource-list">
 <a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener"><strong>Le produit en ligne</strong><span>Notion like, sans compte · à ouvrir en parallèle ↗</span></a>
-<a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/tree/main/application-notion-like" target="_blank" rel="noopener"><strong>Le code du produit</strong><span>Dossier <code>application-notion-like/</code> et son README ↗</span></a>
+<a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener"><strong>Le code du produit</strong><span>Dépôt <code>AI-SDLC-Application-Notion-Like</code> et son README ↗</span></a>
 <a href="index.html#conventions"><strong>Conventions de la semaine</strong><span>Jira AS2, epics, stories et labels</span></a>
 <a href="jour-2-specify.html#concepts"><strong>Référentiel des stories</strong><span>INVEST, DoR, DoD, Gherkin et Estimation IA · jour 2</span></a>
 </div></section>
