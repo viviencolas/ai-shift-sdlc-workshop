@@ -7,10 +7,10 @@ la réponse du PO. Ne jamais répondre à sa place : une inconnue reste
 Les contrôles guident le refinement ; ils ne bloquent pas la
 publication. C1 à C8 décident du label prete, C9 et C10 sont signalés.
 
-## C1 · Lien à l'outcome (bloquant)
+## C1 · Lien au résultat visé de l'epic (bloquant)
 - Quel critère de réussite de l'epic cette story sert-elle ? Le citer mot pour mot.
 - Quel est le nom de l'indicateur propre à la story ?
-- Une cible chiffrée est-elle décidée ? Sinon : « à préciser ».
+- Une cible chiffrée est-elle décidée ? Sinon, écrire « à préciser ».
 
 ## C2 · Persona et source (bloquant)
 - Qui exactement vit ce problème ? Quel rôle, quels droits ?
