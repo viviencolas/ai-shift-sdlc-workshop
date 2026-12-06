@@ -25,56 +25,43 @@ Afin de <bénéfice>
 - <règle> (source : <epic / décision PO du JJ/MM>)
 
 ## Écrans, données et états (pour le prototype)
-- Écrans ou zones : 
-- Données affichées ou saisies : 
-- États : nominal · vide · chargement · erreur · droits insuffisants
+- Écrans ou zones :
+- Données affichées ou saisies :
+- États : nominal · vide · erreur · droits insuffisants
 
 ## Critères d'acceptation
 ```gherkin
 Feature: <capacité, en français>
 
   Scenario: AC-1 · <cas nominal, en français>
-    Given <contexte>
+    Given <contexte, avec des valeurs concrètes>
     When <événement>
     Then <résultat observable>
 
-  Scenario: AC-2 · <titre, en français>
+  Scenario: AC-2 · <cas d'erreur ou de droits, en français>
     Given <contexte>
     When <événement>
     Then <résultat observable>
-
-  (AC-3, AC-4… : autant que nécessaire, même forme)
 ```
+<Consigne : de 1 à 5 critères, même forme. Plus de 5 : redécouper la story.>
 
 ## Plan de taggage
-| Événement | Déclencheur | Propriétés |
-|-----------|-------------|------------|
-
-## Estimation IA
-- Taille : XS|S|M|L|XL · Tokens estimés : <ordre de grandeur>
-<Consigne : ordre de grandeur des tokens consommés par l'agent pour
-réaliser la story en développement (jour 5), pas le prototype du jour 3.
-Barème indicatif, à calibrer au jour 5 : XS < 50 k, S 50 k–200 k, M 200 k–1 M, L 1 M–3 M, XL > 3 M.
-Proposée par la skill, validée par le PO. XL : à redécouper.
-Non bloquante pour la DoR.>
+<Consigne : facultatif. Événements à tracer pour calculer l'indicateur,
+seulement s'ils sont décidés. Sinon, écrire « aucun pour l'instant ».>
 
 ## Non fonctionnel (si pertinent)
 - <accessibilité, performance, sécurité, RGPD… seulement si établi>
 
 ## Dépendances et hypothèses
-- 
+-
 
 ## Questions ouvertes (non bloquantes)
-- 
-
-## Definition of Ready
-| # | Point | Statut | Justification |
-|---|-------|--------|---------------|
+-
 
 ## Points DoR à clarifier
-<Seulement si la story part avec le label « brouillon » :
-un point par ligne, avec la décision ou l'information manquante.
-Vide si la story est prête.>
+<Rempli par le contrôle à froid du publieur si la story part avec le
+label « brouillon » : un point par ligne, avec la décision ou
+l'information manquante. Vide si la story est prête.>
 
 ## À valider
 <Tout complément ajouté par un agent sans validation du PO.
