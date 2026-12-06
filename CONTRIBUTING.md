@@ -14,7 +14,7 @@ Ce dépôt rassemble les supports de la semaine AI SDLC. Chaque animateur dépos
 | Captures d'écran | `ateliers/0N-<nom>/captures/` ou `guide-participant/captures/` |
 | Agents, rules, modes, skills partagés par toute la semaine | `kit-cursor/` |
 | Documents transverses (catalogue, cadrage) | `reference/` |
-| Code de l'application « notion like » | `application-notion-like/` (voir son README) |
+| Code de l'application « notion like » | <https://github.com/viviencolas/AI-SDLC-Application-Notion-Like> (voir son README) |
 
 Chaque dossier d'atelier a un `README.md` qui liste son contenu : mettez-le à jour quand vous ajoutez un fichier, ainsi que le sommaire du README racine si vous créez un dossier.
 
