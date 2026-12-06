@@ -15,7 +15,7 @@ DISCOVER → SPECIFY → PROTOTYPE ∥ QUALITY → CODE
 | [`guide-participant/`](guide-participant/README.md) | Le guide des cinq jours, publié en site web (GitHub Pages) |
 | [`ateliers/`](ateliers/README.md) | Un dossier par atelier, numéroté : guide animateur, supports, solutions, package |
 | &nbsp;&nbsp;[`ateliers/01-discover/`](ateliers/01-discover/README.md) | Lundi · Discover |
-| &nbsp;&nbsp;[`ateliers/02-specify/`](ateliers/02-specify/README.md) | Mardi · Specify (supports, solutions de secours, package participant) |
+| &nbsp;&nbsp;[`ateliers/02-specify/`](ateliers/02-specify/README.md) | Mardi · Specify (supports, briques de référence, package participant) |
 | &nbsp;&nbsp;[`ateliers/03-prototype/`](ateliers/03-prototype/README.md) | Mercredi · Prototype (pack installable) |
 | &nbsp;&nbsp;[`ateliers/04-quality/`](ateliers/04-quality/README.md) | Jeudi · Quality |
 | &nbsp;&nbsp;[`ateliers/05-code/`](ateliers/05-code/README.md) | Vendredi · Code |
@@ -54,7 +54,7 @@ Fichiers à la racine : [`CONTRIBUTING.md`](CONTRIBUTING.md) (où chaque animate
 │   ├── 01-discover/              guide-animateur.md
 │   ├── 02-specify/               guide-animateur.md, guide-participant.html (redirection)
 │   │   ├── supports/             2 présentations HTML
-│   │   ├── solutions/            .cursor/ de secours + README
+│   │   ├── solutions/            .cursor/ de référence + README
 │   │   ├── package/              .cursor/ + README + specify-cursor-kit.zip
 │   │   └── captures/
 │   ├── 03-prototype/             guide-animateur.md, pack-prototype.zip
