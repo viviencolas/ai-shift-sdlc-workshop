@@ -37,7 +37,7 @@ premier test à 01:10 reçoit la skill de référence
 ## Liste de contrôle de la veille
 
 - [ ] Chaque participant est le rapporteur d'au moins une epic AS2 créée au jour 1.
-- [ ] L'epic de démonstration « Gestion des commentaires » existe dans AS2, avec le texte exact du guide formateur, et l'animateur en est le rapporteur.
+- [ ] L'epic de démonstration est la copie d'AS2-3 « Gestion des commentaires » décrite dans le guide formateur : elle existe dans AS2, l'animateur en est le rapporteur, et elle ne porte ni l'étiquette `prete` ni l'étiquette `brouillon`.
 - [ ] Un chat de démonstration est prêt, avec US-02 déjà affinée.
 - [ ] Aucune story en double sous l'epic de démonstration ; les données de test `prete` et `brouillon` sont nettoyées.
 - [ ] La démo et la chaîne de référence ont été répétées sur une epic de test.
