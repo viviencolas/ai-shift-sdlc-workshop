@@ -255,6 +255,7 @@ body.fs #bar:hover{opacity:1}
 .chain .reader b{color:var(--dark)}
 .encart{border:2px solid var(--dark);border-radius:15px;padding:12px 18px;background:#fff;font-size:14px}
 .encart strong:first-child{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.s-body a.jira,#notes-panel a.jira,.notes a.jira{color:#9f2a3b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}#notes-panel a.jira{color:#ffb3bd}.slide.dark a.jira,.chip a.jira{color:inherit}
 </style></head><body>
 
 <div id="viewport"><div id="scaler"><div id="deck" role="region" aria-roledescription="présentation" aria-label="Atelier 02 · Specify · Support de la première partie (00:00 à 00:35) | Agentic SDLC">
@@ -266,7 +267,7 @@ body.fs #bar:hover{opacity:1}
 <div class="eyebrow">Atelier 02 / Specify / Cursor + Jira</div>
 <h1>Une story est un contrat<br><span class="hero-emphasis">entre agents.</span></h1>
 <p>L’agent du jour 3 ne voit ni votre conversation ni le Product Owner (PO) : il ne voit que le texte publié dans Jira. La journée se déroule en deux temps. D’abord, comment découper une epic en user stories propres. Ensuite, construire soi-même une chaîne courte qui applique ces contrôles et publie dans Jira.</p>
-<div class="chips" style="margin-top:26px"><span class="chip">Mardi 8 décembre 2026</span><span class="chip">2 h 15 · en ligne</span><span class="chip">Une vingtaine de participants, en individuel</span><span class="chip">Cursor + Jira AS2</span></div>
+<div class="chips" style="margin-top:26px"><span class="chip">Mardi 8 décembre 2026</span><span class="chip">2 h 15 · en ligne</span><span class="chip">Une vingtaine de participants, en individuel</span><span class="chip"><a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">Cursor + Jira AS2</a></span></div>
 </div>
 <div class="hero-aside">
 <div class="hero-metric"><span class="metric-label">Animateur</span><strong>Vivien COLAS</strong><span class="metric-caption">Jour 2 de la semaine AI SDLC</span></div>
@@ -651,7 +652,7 @@ AND labels = prete</pre></div>
 <div class="stepl"><span class="n">4</span><span><strong>Contrôle avant le GO</strong>, puis GO explicite</span><span class="t">1 min</span></div>
 <div class="stepl"><span class="n">5</span><span><strong>Aperçu</strong> du contrôleur-publieur, sans écriture</span><span class="t">1 min</span></div>
 <div class="stepl"><span class="n">6</span><span><strong>Publication</strong>, puis relance sans doublon</span><span class="t">1 min</span></div>
-<div class="stepl"><span class="n">7</span><span><strong>Requête du jour 3</strong> dans Jira</span><span class="t">30 s</span></div>
+<div class="stepl"><span class="n">7</span><span><strong>Requête du jour 3</strong> dans <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">Jira AS2</a></span><span class="t">30 s</span></div>
 </div>
 <div class="grid" style="gap:12px">
 <div class="codewrap"><div class="codebar">Le seul déclencheur de publication</div><pre><span class="kw">GO publication</span> US-02, US-04</pre></div>
@@ -661,7 +662,7 @@ AND labels = prete</pre></div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li><strong>Préparation la veille</strong> : epic de démo créée dans AS2 avec le texte exact du guide formateur ; répétition complète ; chat de démo où US-02 est déjà affinée pour publier deux stories sans dépasser 8 min ; aucune story en double sous l’epic.</li>
+<li><strong>Préparation la veille</strong> : epic de démo créée dans <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">AS2</a> avec le texte exact du guide formateur ; répétition complète ; chat de démo où US-02 est déjà affinée pour publier deux stories sans dépasser 8 min ; aucune story en double sous l’epic.</li>
 <li>Étape 2 : demander « pourquoi ce découpage ? » pour montrer la justification (valeur, travail reportable, tailles comparables).</li>
 <li>Étape 5 : montrer une story qui part en <code>brouillon</code> si possible : c’est le contrôle à froid qui décide, pas la skill.</li>
 <li><strong>Plan B</strong> si Jira ou le MCP ne répondent pas : aller jusqu’à l’aperçu, qui n’écrit rien, puis montrer la requête du jour 3 sur une capture.</li>
@@ -687,7 +688,7 @@ AND labels = prete</pre></div>
 <footer class="s-foot"><span>Ensuite, l’exercice 0, jusqu’à 00:35</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
 <li>Lancer le minuteur (T).</li>
-<li>Recoller dans le chat le lien du guide et celui du tableau Jira AS2.</li>
+<li>Recoller dans le chat le lien du guide et celui du <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">tableau Jira AS2</a> (https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2).</li>
 <li>Un participant sans epic du jour 1 : plan B du guide formateur (epic minimale créée à la main). Jamais l’epic de démo ni celle d’un collègue.</li>
 </ul></aside>
 </section>
@@ -701,8 +702,9 @@ AND labels = prete</pre></div>
 <p class="lead" style="margin-bottom:14px">C’est le seul prompt fourni de la journée : collez-le tel quel dans un nouveau chat Agent.</p>
 <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:18px;align-items:start">
 <div class="codewrap"><div class="codebar">À copier dans un nouveau chat Agent<button class="copy" type="button">Copier</button></div><pre>Avec les outils MCP Atlassian déjà connectés, cherche sur le site
-https://VOTRE-SITE.atlassian.net, projet AS2, les epics dont je suis
-le rapporteur :
+https://one-atlas-jghm.atlassian.net, projet AS2
+(https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2),
+les epics dont je suis le rapporteur :
 project = AS2 AND issuetype = Epic AND reporter = currentUser()
 Ne crée rien, ne modifie rien, ne commente rien.
 
@@ -717,7 +719,7 @@ dis-le et arrête-toi.</pre></div>
 <div class="expected"><strong>Attendu</strong><p>Vos epics, avec leurs critères de réussite cités depuis Jira. Aucun ticket créé. Cursor demande de confirmer un outil MCP de lecture : acceptez, sans désactiver les protections.</p></div>
 <table><thead><tr><th>Si…</th><th>Alors</th></tr></thead><tbody>
 <tr><td>Aucun outil Atlassian</td><td>Dans les paramètres de Cursor, section MCP, activez le serveur, relancez l’authentification et ouvrez un nouveau chat.</td></tr>
-<tr><td>Aucune epic</td><td>Vérifiez dans le tableau AS2 que vous en êtes le rapporteur, puis levez la main.</td></tr>
+<tr><td>Aucune epic</td><td>Vérifiez dans le <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">tableau AS2</a> que vous en êtes le rapporteur, puis levez la main.</td></tr>
 </tbody></table>
 <div style="display:flex;align-items:center;gap:14px"><div class="timer small-t" data-timer="120" role="timer" aria-live="off" title="Cliquer ou appuyer sur T"><span class="tv">02:00</span></div><p class="small">Ensuite : exercice 1, la rule (00:35–00:45).</p></div>
 </div>
