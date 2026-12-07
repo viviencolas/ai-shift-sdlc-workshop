@@ -8,7 +8,7 @@ De l'epic aux user stories exploitables par un agent : découpage et affinage av
 |--------------------|------|
 | [`guide-animateur.md`](guide-animateur.md) | Déroulé et liste de contrôle de l'animateur |
 | [`supports/`](supports/) | Deux supports de présentation (HTML) |
-| [`solutions/`](solutions/README.md) | Briques de référence : la rule, la skill, le contrôleur-publieur et la commande bonus `/publier`, à copier dans `.cursor/` |
+| [`solutions/`](solutions/README.md) | Briques de référence : la rule, la skill et le contrôleur-publieur, à copier dans `.cursor/` |
 | [`package/`](package/README.md) | Kit participant : références, squelettes des briques, notice et `specify-cursor-kit.zip` |
 | [`captures/`](captures/) | Captures d'écran des supports et du guide |
 | [`guide-participant.html`](guide-participant.html) | Redirection vers la page du jour 2 du guide participant |
