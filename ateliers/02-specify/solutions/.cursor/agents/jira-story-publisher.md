@@ -38,7 +38,7 @@ Une story transmise absente du GO n'est pas traitée : action « ignorer ».
 
 ## 2. Relire l'epic (lecture seule)
 Via le MCP Atlassian, sur https://one-atlas-jghm.atlassian.net, projet AS2
-(https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2).
+(https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC).
 Vérifie qu'elle existe, qu'elle est de type Epic et que son rapporteur
 est l'utilisateur courant. Sinon, arrête-toi et dis-le. Ne la modifie jamais.
 

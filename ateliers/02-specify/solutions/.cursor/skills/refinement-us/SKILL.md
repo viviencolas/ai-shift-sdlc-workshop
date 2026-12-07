@@ -27,7 +27,7 @@ te parle. Tu analyses, proposes et questionnes ; le PO décide.
 ### 1. Choix de l'epic
 Ne demande jamais de clé. Via le MCP Atlassian, sur
 https://one-atlas-jghm.atlassian.net, projet AS2
-(https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2), en lecture seule, liste :
+(https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC), en lecture seule, liste :
 `project = AS2 AND issuetype = Epic AND reporter = currentUser() ORDER BY created DESC`
 Affiche un tableau numéroté (n°, clé, titre, statut) et demande
 laquelle affiner, puis arrête-toi.
