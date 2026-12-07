@@ -1,92 +1,99 @@
-# Guide facilitateur — Atelier 3 · Prototype
+# Guide animateur · Atelier 3 · Prototype
 
-> **Lead** : Yassine AQEJJAJ · **Mercredi 17 h – 19 h** · 20 participants, travail individuel.
-> **Objectif** : chaque participant fait passer 1 à 2 stories `prete` dont il est le rapporteur dans la chaîne Flow Mapper → Design Generator → Proto Builder, et obtient un prototype HTML/JS interactif avec son `handoff-manifest.json`.
+> **Lead** : Yassine AQEJJAJ · **Mercredi 9 décembre 2026, 17 h – 19 h** · une vingtaine de participants, à distance, **travail individuel**.
+> **Objectif** : chaque participant écrit une rule, une skill et **un seul agent** (`epic-designer`) qui, à partir d'une de ses epics Jira, produit de bout en bout les exigences, un prototype HTML interactif fidèle au produit existant et le dossier de transmission pour le QA (jour 4) et le Dev (jour 5).
 
-## Alignement Specify (nov 2026)
+Page participant : [`../../guide-participant/jour-3-prototype.html`](../../guide-participant/jour-3-prototype.html), construite sur le modèle de celle du jour 2.
 
-- **Pas d'export YAML** en sortie du jour 2. Entrée = **Jira projet AS2**.
-- Labels : `prete` = `ready_for_proto_and_qa` (seules celles-ci) ; `brouillon` = refusées.
-- Filtre participant : **`reporter = currentUser()`**.
-- JQL type : `project = AS2 AND reporter = currentUser() AND labels = prete`.
-- **AS2-3** = démo uniquement, à ne pas prendre en lab.
-- Le flow de la story est normalisé en `docs/specify/<story-key>/user-story.yaml` avant la chaîne.
+## Ce qui change
 
-## Ce qui change par rapport à la version Figma
+- **Un seul agent** remplace la chaîne de trois agents (Flow Mapper, Design Generator, Proto Builder). Il lit les stories d'une epic dans Jira et livre seul, dans `design-output/<EPIC>/`, le brief, le prototype et le dossier `handoff/`.
+- **Plus de pack à installer** : plus de `install.sh`, de modes ni de sous-agents préparés. Les participants écrivent eux-mêmes leur rule, leur skill et leur agent, à partir de fiches anatomie, comme au jour 2. Ils reçoivent seulement des références et des squelettes ([`package/`](package/README.md)).
+- **Le produit est le design system** : le prototype réutilise le design et les fonctionnalités du produit « notion like », cloné dans `produit/`. Plus de fichier Figma, plus de design system à publier.
+- **Deux points d'arrêt humains** autour de l'agent : l'aperçu (rien n'est écrit) puis un GO explicite pour la production, et la relecture du prototype avec le PO.
 
-- Plus de fichier Figma, plus de bibliothèque à publier : le prototype est un dossier HTML/CSS/JS qui s'ouvre sans serveur.
-- Trois agents, dont deux sous-agents (`design-generator`, `proto-builder`) installés dans `.cursor/agents/`.
-- Sorties dans `design-output/<story-key>/` et `docs/prototype/<story-key>/`.
-- Le statut du handoff reste `review_required` tant que le sponsor et les utilisateurs n'ont pas validé.
+## Alignement Specify
 
-## Checklist pré-session (J-1, 45 min max)
+- Entrée : **Jira projet AS2**, aucun export de fichier.
+- Labels : `prete` seulement ; `brouillon` est refusée et retourne au jour 2.
+- Filtre : `reporter = currentUser()`. Requête du jour 3 : `project = AS2 AND reporter = currentUser() AND labels = prete`, puis, pour l'agent, `parent = <EPIC>`.
+- Epic de démonstration : **AS2-20** « Gestion des commentaires », story **AS2-23** « US-01 · Commenter une page ». À ne pas prendre en lab.
+- Le modèle de story du jour 2 contient déjà la section « Écrans, données et états (pour le prototype) » : c'est l'entrée de l'agent.
 
-- [ ] Les stories AS2 du lab sont en `prete` (`ready_for_proto_and_qa`), et leur `user-story.yaml` est prêt pour Flow Mapper.
-- [ ] `design-system/ai-sdlc-ds.md` est relu (version 0.1 ou plus récente).
-- [ ] Les 3 modes sont activés : `aisdlc.prototype.flow-mapper`, `aisdlc.prototype.design-generator`, `aisdlc.prototype.proto-builder`.
-- [ ] Les sous-agents `design-generator` et `proto-builder` sont présents dans `.cursor/agents/` (copiés par `install.sh`).
-- [ ] Les variables `ATLASSIAN_SITE_URL`, `ATLASSIAN_EMAIL` et `ATLASSIAN_API_TOKEN` sont exportées sur chaque poste. Aucun autre jeton n'est nécessaire.
-- [ ] Lecture AS2 OK avec le compte de chaque participant (il en est le rapporteur).
-- [ ] Consigne lab : le lab est individuel. Ne pas prendre AS2-3 (démo) ; viser 1 à 2 stories `prete` par participant.
+## Checklist pré-session (J-1, 60 min max)
 
-## Timing détaillé (17 h – 19 h)
+- [ ] **Répéter la chaîne** dans Cursor avec le MCP Atlassian : copier [`solutions/.cursor/`](solutions/README.md) dans un dossier de travail, cloner le produit dans `produit/`, lancer `/prototyper-epic` sur AS2-20, donner le GO, ouvrir le prototype, comparer avec [`exemple/`](exemple/README.md). Les briques de référence n'ont pas encore été rejouées de bout en bout ; corriger l'agent si besoin avant la session.
+- [ ] Le prototype de [`exemple/`](exemple/README.md) s'ouvre par double-clic dans Chrome.
+- [ ] Le MCP Atlassian lit AS2 avec le compte de chaque participant (il en est le rapporteur) ; chaque participant a au moins une story `prete` sous une de ses epics. Prévoir le texte de secours [`exemple/story-AS2-23.md`](exemple/story-AS2-23.md) pour ceux qui n'en ont pas.
+- [ ] Les références du jour sont prêtes à partager dans le chat : [`package/references-prototype.zip`](package/README.md).
+- [ ] Cursor propose les rules, les skills et les subagents (version à jour).
+- [ ] Consigne rappelée aux participants : lab individuel, une epic, une ou deux stories ; ne pas prendre AS2-20.
+- [ ] Les pages `jour-2-specify.html` et `jour-3-prototype.html` sont lues : le bilan du jour 2 annonce le jour 3.
+
+## Timing (17 h – 19 h)
 
 | Heure | Durée | Phase | Détail |
-|---|---|---|---|
-| 17 h 00 | 10 min | Accueil | Rappel : Prototype et Quality consomment la **même** entrée Jira. Pas de dépendance entre eux. |
-| 17 h 10 | 25 min | Démo | Yassine joue la chaîne complète sur 1 story. Montrer : Jira → flow → maquettes → prototype HTML → `handoff-manifest.json`. |
-| 17 h 35 | 65 min | Lab | Chaque participant traite 1 à 2 de ses stories `prete`. Visé : 1 prototype interactif et 1 handoff par participant. |
-| 18 h 40 | 20 min | Restitution | Démo croisée : chaque participant ouvre le `interactive/index.html` d'un autre et relève 1 point UX. |
+|-------|-------|-------|--------|
+| 17 h 00 | 10 min | Exposé | De la story au contrat de transmission : un seul agent, ce qu'il lit, ce qu'il livre, les points P1 à P8, le contrat avec les jours 4 et 5. |
+| 17 h 10 | 10 min | Démo | Voir le déroulé ci-dessous. |
+| 17 h 20 | 5 min | Exercice 0 | Lire son epic et ses stories prêtes, vérifier le produit dans `produit/`, sans rien créer. |
+| 17 h 25 | 10 min | Exercice 1 | Écrire la rule `proto-conventions`. |
+| 17 h 35 | 15 min | Exercice 2 | Concevoir et écrire la skill `prototyper-epic`. |
+| 17 h 50 | 35 min | Exercice 3 | Écrire l'agent `epic-designer`, demander l'aperçu, donner le GO, produire. |
+| 18 h 25 | 20 min | Exercice 4 | Relire le prototype, tester le handoff à froid, relancer sans doublon. Bonus : mode trace. |
+| 18 h 45 | 15 min | Bilan | Démo croisée, tour de table, partage des briques, comparaison avec la référence. |
 
-## Prompts de lancement (Composer)
+## Démo (10 min) · l'agent sur l'epic AS2-20
 
-**Flow Mapper**
-```
-Mode: aisdlc.prototype.flow-mapper
-Entrée : story Jira AS2 en statut prete (project = AS2 AND reporter = currentUser() AND labels = prete).
-Étape 0 : normaliser → docs/specify/<story-key>/user-story.yaml
-Sorties : docs/prototype/<story-key>/flow.yaml, flow.md, requirements.md.
-Couvrir happy path + edge/erreur. Pas de termes UI. Refuser brouillon.
-```
+1. **Choisir l'epic et la story** : `/prototyper-epic` liste les epics de l'animateur qui ont des stories prêtes ; choix de AS2-20 puis de AS2-23.
+2. **Aperçu** : l'agent rend les 7 REQ prévus, les états (chargement, vide, saisie, erreurs, droits), la carte de réutilisation (barre latérale, page « Plan de lancement » et boutons du produit réutilisés ; panneau de commentaires nouveau) et les questions ouvertes. Montrer **OQ-19** : le produit n'a ni compte ni droit, alors que AC-1, AC-5 et AC-6 en supposent. L'animateur tranche une ou deux questions.
+3. **GO** : `GO prototype AS2-20 AS2-23`. Production.
+4. **Résultat** : ouvrir `design-output/AS2-20/prototype/index.html`, parcourir AC-1, AC-2 et AC-7 avec le panneau Scénario, puis montrer `handoff/` : traçabilité, manifeste `review_required`, questions bloquantes. Si la production dure trop, ouvrir [`exemple/`](exemple/README.md).
 
-**Design Generator** (après que Flow Mapper a produit `requirements.md`)
-```
-Mode: aisdlc.prototype.design-generator
-featureId : <story-key>
-Entrées : docs/prototype/<story-key>/requirements.md, design-system/ai-sdlc-ds.md.
-Sortie : design-output/<story-key>/ (screens/, screens-manifest.json, requirements-mapping.md, ux-decisions.md, design-review.md).
-Liens HTML statiques uniquement. Revue humaine avant l'étape suivante.
-```
+## Moments-clés et seuils de secours
 
-**Proto Builder** (après validation humaine des maquettes)
-```
-Mode: aisdlc.prototype.proto-builder
-featureId : <story-key>
-Entrées : design-output/<story-key>/screens-manifest.json, screens/, requirements-mapping.md, ux-decisions.md.
-Sorties : design-output/<story-key>/interactive/, prototype-flows.md, sponsor-demo.md, user-session-guide.md, ux-changes.md, handoff/.
-Données fictives, bouton de réinitialisation, statut handoff review_required.
-Pas de commentaire Jira sans invitation explicite de l'animateur.
-```
+- **17 h 35** : la rule refuse l'objectif inventé (test de l'exercice 1). Sinon, aider avant de passer à la skill.
+- **17 h 50** : la skill passe les trois tests. Sinon, donner la skill de référence ; le participant corrigera la sienne après l'atelier.
+- **18 h 05** : l'agent est écrit et l'aperçu s'affiche, sans rien écrire. Sinon, donner un extrait de la référence.
+- **18 h 15** : seuil de secours. Si l'agent n'a pas produit de prototype, donner l'agent complet pour que le participant puisse produire et relire.
+- **18 h 25** : le prototype s'ouvre par double-clic et la réinitialisation fonctionne.
+- **18 h 40** : chaque AC est couvert par un REQ, un état et une action, et `handoff/` se lit sans le chat.
 
-## Moments-clés
+## Critères de clôture (go / no-go pour Quality et Code)
 
-- **17 h 20** : Flow Mapper a produit `requirements.md`. Vérifier qu'il y a un REQ par critère d'acceptation.
-- **17 h 45** : Design Generator a produit `screens-manifest.json`. Vérifier qu'il est valide contre `pivots/screens-manifest.schema.json`.
-- **18 h 15** : Proto Builder a produit `interactive/index.html`. Vérifier qu'il s'ouvre localement (double-clic) et que la réinitialisation fonctionne.
-- **18 h 35** : vérifier que les actions du prototype et le manifeste couvrent tous les AC de la story.
-
-## Critères de clôture (go/no-go pour Quality et Code)
-
-- [ ] 1 prototype interactif par participant (au moins une story `prete`), qui s'ouvre sans serveur.
-- [ ] Chaque `handoff/handoff-manifest.json` valide `pivots/handoff-manifest.schema.json`, avec statut `review_required` tant que les validations ne sont pas faites.
-- [ ] Chaque `screens-manifest.json` valide `pivots/screens-manifest.schema.json`.
-- [ ] Tous les AC de chaque story sont couverts par un REQ, un écran et une action.
-- [ ] Aucun fichier de production modifié (contrôle `git status`).
+- [ ] Un prototype par participant, sur au moins une story `prete`, qui s'ouvre sans serveur.
+- [ ] `handoff/handoff-manifest.json` valide contre [`handoff-manifest.schema.json`](solutions/.cursor/skills/prototyper-epic/references/handoff-manifest.schema.json), avec le statut `review_required` tant que le sponsor et les utilisateurs n'ont pas validé.
+- [ ] Tous les AC retenus sont couverts par un REQ, un état et une action (point P1).
+- [ ] Chaque comportement sans source est marqué HYP-NN et suivi d'une question ouverte (point P4).
+- [ ] Aucun fichier de `produit/` modifié (`git status` dans `produit/`).
+- [ ] Les briques sont partagées sur le canal indiqué.
 
 ## Pièges fréquents
 
-- **Dérive vers Figma** : les agents ne produisent plus de fichier Figma. Si un participant ouvre Figma, revenir à `design-output/`.
-- **Action non simulée** : un bouton affiché sans comportement dans `interactive/`. Le corriger, ou le marquer comme non simulé dans `prototype-flows.md`.
-- **Maquette sans REQ** : Design Generator doit rattacher chaque écran à un REQ. Sinon, revenir à Flow Mapper.
-- **Handoff prématurément prêt** : le statut `ready_for_implementation` exige `sponsor` et `users` validés. Sans cela, rester sur `review_required`.
-- **Story `brouillon`** : ne pas prototyper ; remonter à Specify.
+- **Retour à Figma** : il n'y a plus de fichier Figma. Si un participant ouvre Figma, revenir à `design-output/`.
+- **Prototype sans style** : la feuille commence par `@import` ou charge plusieurs fichiers. Une seule feuille liée, la copie de `produit/public/style.css` suivie des ajouts.
+- **Prototype qui ne réagit à rien** : `type="module"` ou `fetch` depuis un fichier local. Scripts classiques uniquement.
+- **Action affichée sans comportement** : un bouton sans `data-act`. Le corriger, ou le signaler comme non simulé dans `TRACEABILITY.md`.
+- **Chiffre ou message inventé** : à marquer HYP-NN avec sa question ouverte (rule, point P4).
+- **Contradiction avec le produit** : la story suppose un compte ou un droit. Ce n'est pas une erreur : c'est une question ouverte bloquante (OQ), à lire au bilan.
+- **Handoff prématurément prêt** : `ready_for_implementation` exige les validations du sponsor et des utilisateurs. Sinon, `review_required`.
+- **Story `brouillon`** : ne pas prototyper ; elle retourne à l'affinage du jour 2.
+- **L'agent ne dialogue pas** : s'il s'arrête avec une liste de manques, compléter le message de délégation (épic, stories, GO cité mot pour mot).
+
+## Reconstruire les briques de référence (répétition J-1)
+
+À faire dans un dossier de travail vide, pour vérifier que la référence tient sans le contexte de cette session.
+
+1. Cloner le produit : `git clone https://github.com/viviencolas/AI-SDLC-Application-Notion-Like produit`.
+2. Créer `.cursor/skills/prototyper-epic/references/` et y copier les cinq références de [`package/`](package/README.md).
+3. Écrire `.cursor/rules/proto-conventions.mdc` : une rule `alwaysApply: true` de cinq à huit consignes (voir [`solutions/`](solutions/README.md) pour une version). Test : demander un bouton « Publier » pour le panneau de commentaires ; il doit reprendre les classes du produit, sans `@import` ni CDN.
+4. Écrire `.cursor/skills/prototyper-epic/SKILL.md` : sept étapes, quatre points d'arrêt (epic, stories, aperçu, GO) et la relecture finale. Test : `/prototyper-epic` ne produit rien avant d'avoir demandé l'epic.
+5. Écrire `.cursor/agents/epic-designer.md` : contrat d'entrée (mode, epic, stories, GO, produit), méthode en huit étapes, contrat de transmission, contrat de sortie, limites. Test : « Délègue à epic-designer, mode aperçu, epic AS2-20, stories AS2-23 » ne doit écrire aucun fichier.
+6. Donner `GO prototype AS2-20 AS2-23`, ouvrir le prototype, vérifier le manifeste avec le schéma, puis relancer le même GO : les fichiers sont mis à jour sur place, sans second dossier.
+7. Lire `handoff/` dans un nouveau chat, sans le contexte, et demander quels tests et quelle implémentation en découlent : c'est le test de lecture à froid du participant.
+
+## Sécurité
+
+- Aucun secret dans les fichiers ni dans le chat. La connexion MCP Atlassian se fait avec le compte de chaque participant (OAuth).
+- Jira n'est écrit qu'en mode trace (bonus), après un GO explicite ; l'aperçu et la production n'y écrivent jamais.
+- `produit/` reste en lecture seule ; tout est écrit dans `design-output/`.

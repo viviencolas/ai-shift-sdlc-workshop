@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "2.0",
+  "epic": "AS2-20",
+  "stories": [
+    {
+      "key": "AS2-23",
+      "title": "US-01 · Commenter une page",
+      "acs": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7"
+      ]
+    }
+  ],
+  "status": "review_required",
+  "sources": {
+    "jiraQuery": "project = AS2 AND parent = AS2-20 AND reporter = currentUser() AND labels = prete",
+    "productPath": "produit/",
+    "briefPath": "design-output/AS2-20/brief.md",
+    "prototypePath": "design-output/AS2-20/prototype/index.html"
+  },
+  "artifacts": {
+    "implementationBrief": "design-output/AS2-20/handoff/IMPLEMENTATION_BRIEF.md",
+    "acceptanceCriteria": "design-output/AS2-20/handoff/ACCEPTANCE_CRITERIA.md",
+    "traceability": "design-output/AS2-20/handoff/TRACEABILITY.md",
+    "promptForDevAgent": "design-output/AS2-20/handoff/PROMPT_FOR_DEV_AGENT.md"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "AS2-23",
+      "ac": "AC-1"
+    },
+    {
+      "id": "REQ-002",
+      "story": "AS2-23",
+      "ac": "AC-2"
+    },
+    {
+      "id": "REQ-003",
+      "story": "AS2-23",
+      "ac": "AC-3"
+    },
+    {
+      "id": "REQ-004",
+      "story": "AS2-23",
+      "ac": "AC-4"
+    },
+    {
+      "id": "REQ-005",
+      "story": "AS2-23",
+      "ac": "AC-5"
+    },
+    {
+      "id": "REQ-006",
+      "story": "AS2-23",
+      "ac": "AC-6"
+    },
+    {
+      "id": "REQ-007",
+      "story": "AS2-23",
+      "ac": "AC-7"
+    }
+  ],
+  "coverage": [
+    {
+      "req": "REQ-001",
+      "states": [
+        "page-view·default",
+        "loading",
+        "empty",
+        "composing",
+        "nominal"
+      ],
+      "actions": [
+        "ACT-001",
+        "ACT-002",
+        "ACT-003",
+        "ACT-005",
+        "ACT-014"
+      ]
+    },
+    {
+      "req": "REQ-002",
+      "states": [
+        "empty",
+        "error-empty",
+        "composing"
+      ],
+      "actions": [
+        "ACT-003",
+        "ACT-004"
+      ]
+    },
+    {
+      "req": "REQ-003",
+      "states": [
+        "nominal",
+        "editing",
+        "edited"
+      ],
+      "actions": [
+        "ACT-008",
+        "ACT-009",
+        "ACT-010"
+      ]
+    },
+    {
+      "req": "REQ-004",
+      "states": [
+        "nominal",
+        "edited",
+        "deleted"
+      ],
+      "actions": [
+        "ACT-011"
+      ]
+    },
+    {
+      "req": "REQ-005",
+      "states": [
+        "no-delete-right"
+      ],
+      "actions": [
+        "ACT-012"
+      ]
+    },
+    {
+      "req": "REQ-006",
+      "states": [
+        "nominal",
+        "account-deleted"
+      ],
+      "actions": [
+        "ACT-013"
+      ]
+    },
+    {
+      "req": "REQ-007",
+      "states": [
+        "composing",
+        "error-publish",
+        "nominal"
+      ],
+      "actions": [
+        "ACT-006",
+        "ACT-007"
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "OQ-01",
+      "text": "Ordre d'affichage des commentaires dans le panneau (le plus ancien d'abord, comme dans le prototype, ou le plus récent) : non précisé par AC-1.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-02",
+      "text": "Format de l'horodatage (absolu « 3 déc. 2026, 14:32 » ou relatif « il y a 2 h ») : non précisé par AC-1.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-03",
+      "text": "L'horodatage affiché change-t-il après modification, ou reste-t-il celui de la publication (le prototype conserve celui de la publication) ? Source : AC-3.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-04",
+      "text": "Une confirmation est-elle demandée avant la suppression, ou une annulation est-elle possible ? Rien dans AC-4 ; le prototype supprime sans confirmation.",
+      "blocking": true
+    },
+    {
+      "id": "OQ-05",
+      "text": "L'action « Modifier » est-elle aussi masquée sur le commentaire d'un autre ? AC-5 ne cite que « Supprimer » ; le périmètre de la story limite la modification à « son propre commentaire » (le prototype masque les deux).",
+      "blocking": true
+    },
+    {
+      "id": "OQ-06",
+      "text": "Texte exact des messages (commentaire vide, échec de publication) et traitement des espaces seuls : AC-2 et AC-7 ne donnent que l'intention ; les libellés du prototype sont à valider.",
+      "blocking": true
+    },
+    {
+      "id": "OQ-07",
+      "text": "Après un échec de publication, le texte saisi est-il conservé dans le champ et peut-on republier ? (le prototype conserve le texte et laisse « Publier » actif ; AC-7 ne le dit pas).",
+      "blocking": true
+    },
+    {
+      "id": "OQ-08",
+      "text": "Un bouton « Annuler » existe-t-il en mode édition, et que fait-il ? Non couvert par AC-3 (prototypé comme hypothèse).",
+      "blocking": false
+    },
+    {
+      "id": "OQ-09",
+      "text": "Que deviennent les commentaires d'une page supprimée ? Question ouverte de l'epic AS2-20 ; sans écran dans ce lot.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-10",
+      "text": "Cible de l'indicateur de succès « à préciser » dans la story (non bloquant pour le prototype).",
+      "blocking": false
+    },
+    {
+      "id": "OQ-11",
+      "text": "Exigence non fonctionnelle « nouveaux commentaires affichés sans recharger la page » (epic AS2-20) : non représentable dans un prototype sans serveur ; sans REQ associé.",
+      "blocking": true
+    },
+    {
+      "id": "OQ-12",
+      "text": "Aucune règle de longueur maximale, de mise en forme ni de limite de commentaires n'est donnée : aucun compteur ni validation autre que « vide » n'est prototypé.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-13",
+      "text": "Le produit n'a pas de visuel de chargement : les squelettes et le message « Chargement des commentaires… » du prototype sont des propositions à valider.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-14",
+      "text": "La zone d'alerte d'échec de publication et le lien d'action « Supprimer » n'ont pas d'équivalent dans le produit : leurs styles sont ajoutés dans « Ajouts du prototype » de styles.css.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-15",
+      "text": "Ce que voit le relecteur sans droit d'édition (lecture seule) est exclu de la story (US-08) : aucun écran.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-16",
+      "text": "« Enregistrer » une modification avec un texte vide : le prototype la refuse avec « Saisissez un texte pour enregistrer votre commentaire. » ; AC-2 ne couvre que la publication.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-17",
+      "text": "« Enregistrer » sans changement de texte : le prototype ferme l'édition sans mention « modifié » ; AC-3 ne définit pas ce qu'est une modification.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-18",
+      "text": "Fermer le panneau avec un brouillon ou une modification en cours : le prototype les abandonne sans avertissement ; aucune règle dans la story.",
+      "blocking": false
+    },
+    {
+      "id": "OQ-19",
+      "text": "Le produit n'a ni comptes, ni authentification, ni droits (README : « Elle ne gère ni commentaires ni comptes utilisateurs. ») : le nom de l'auteur (AC-1), l'absence de « Supprimer » sur le commentaire d'un autre (AC-5) et la suppression de compte (AC-6) n'ont pas de support ; le prototype simule Hugo, Léa et Inès.",
+      "blocking": true
+    },
+    {
+      "id": "OQ-20",
+      "text": "Échec de la modification ou de la suppression d'un commentaire : non spécifié (AC-7 ne couvre que la publication) ; le prototype ne le simule pas.",
+      "blocking": false
+    }
+  ],
+  "validation": {
+    "sponsor": "not_yet_validated",
+    "users": "not_yet_validated"
+  }
+}

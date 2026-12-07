@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype AS2-23 · Commenter une page — Prototype de démonstration - données fictives</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-screen="page-view" data-state="default">
+
+<div class="proto-bar" role="region" aria-label="Barre du prototype (hors produit)">
+  <span class="proto-tag">Prototype AS2-23</span>
+  <span class="proto-disclaimer" id="proto-disclaimer">Prototype de démonstration - données fictives</span>
+  <span class="proto-info">État : <code id="proto-state">page-view · default</code></span>
+  <span class="proto-info">Utilisateur simulé : <strong id="proto-user">Hugo</strong></span>
+  <span class="proto-actions">
+    <button type="button" class="proto-btn" id="scenario-toggle" aria-expanded="false" aria-controls="scenario-panel">Scénario</button>
+    <button type="button" class="proto-btn" id="proto-reset">Réinitialiser</button>
+  </span>
+</div>
+
+<div class="scenario-panel" id="scenario-panel" role="region" aria-label="Panneau Scénario (hors produit)" hidden>
+  <div class="sc-head">
+    <h2>Scénario <span class="sc-muted">(hors produit)</span></h2>
+    <button type="button" class="proto-btn" id="scenario-close" aria-label="Fermer le panneau Scénario">Fermer</button>
+  </div>
+  <p class="sc-note">Ces contrôles simulent des événements système ou un changement d'utilisateur. Ils ne font pas partie du produit et ne sont pas présentés aux utilisateurs testés.</p>
+
+  <fieldset class="sc-group">
+    <legend>Jeu de départ (réinitialise le prototype)</legend>
+    <button type="button" class="sc-btn" data-scenario="initial">Initial — page sans commentaire</button>
+    <button type="button" class="sc-btn" data-scenario="with-comments">Commentaires existants — Inès et Hugo</button>
+    <button type="button" class="sc-btn" data-scenario="error">Erreur — le prochain enregistrement échoue</button>
+    <p class="sc-current">Jeu actif : <strong id="sc-scenario">Initial — page sans commentaire</strong></p>
+  </fieldset>
+
+  <fieldset class="sc-group">
+    <legend>Événements simulés</legend>
+    <label class="sc-check"><input type="checkbox" id="sc-autoload" checked> Fin du chargement automatique (1,2 s)</label>
+    <button type="button" class="sc-btn" id="sc-end-loading" data-act="ACT-002">Terminer le chargement <code>ACT-002</code></button>
+    <button type="button" class="sc-btn" id="sc-type" data-act="ACT-003">Saisir le texte d'exemple <code>ACT-003</code></button>
+    <label class="sc-check"><input type="checkbox" id="sc-fail" data-act="ACT-006"> La prochaine publication échoue <code>ACT-006</code></label>
+    <button type="button" class="sc-btn" id="sc-delete-ines" data-act="ACT-013">Supprimer le compte d'Inès <code>ACT-013</code></button>
+  </fieldset>
+
+  <fieldset class="sc-group">
+    <legend>Utilisateur simulé <code>ACT-012</code></legend>
+    <label class="sc-check"><input type="radio" name="sc-user" value="hugo" checked> Hugo</label>
+    <label class="sc-check"><input type="radio" name="sc-user" value="lea" data-act="ACT-012"> Léa (consulter en tant que Léa)</label>
+  </fieldset>
+
+  <div class="sc-group">
+    <p class="sc-line">Contrôle REQ-001 — contenu de la page : <strong id="sc-page-check">inchangé</strong></p>
+    <p class="sc-line">Commentaires stockés (mémoire locale) : <strong id="sc-count">0</strong></p>
+  </div>
+
+  <div class="sc-group">
+    <h3>Journal des actions</h3>
+    <ol class="sc-log" id="sc-log"></ol>
+  </div>
+
+  <p class="sc-note">La barre latérale reprend l'application : recherche (Ctrl/⌘ K), nouvelle page, modèles, corbeille, pages « Bienvenue » et « Raccourcis clavier ». Les commentaires de la démonstration portent sur « Plan de lancement ». Non simulé : édition libre des blocs, persistance après rechargement, affichage chez un autre utilisateur.</p>
+</div>
+
+<div class="layout">
+<aside id="sidebar" class="sidebar" aria-label="Barre latérale"></aside>
+<main class="main">
+  <div class="topbar">
+    <button type="button" class="icon-btn mobile-only" id="sidebar-toggle" aria-label="Afficher les pages"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg></button>
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane"></nav>
+    <span class="save-status" id="save-status" role="status">Enregistré</span>
+    <button type="button" class="ghost-btn" id="comments-toggle" aria-expanded="false" aria-controls="comments-panel" data-act="ACT-001" data-req="REQ-001"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>Commentaires</button>
+  </div>
+  <div class="scroller" id="scroller">
+    <article class="page" id="page-content"></article>
+  </div>
+</main>
+
+<aside class="comments-panel" id="comments-panel" aria-label="Commentaires de la page" hidden></aside>
+</div>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<div id="toast" role="status"></div>
+
+<noscript><p class="noscript">Ce prototype nécessite JavaScript (fichiers locaux uniquement, aucun accès réseau).</p></noscript>
+<script src="assets/data.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -2,21 +2,34 @@
 
 Mercredi 9 décembre 2026 · animateur : Yassine AQEJJAJ.
 
-À partir des stories `ready_for_proto_and_qa` (label `prete` dans Jira), trois agents produisent les parcours, les maquettes HTML puis un prototype interactif HTML/JS avec son dossier de handoff (`handoff-manifest.json`).
+Un seul agent, `epic-designer`, prend une epic et ses stories prêtes (label `prete` dans Jira, projet AS2), lit le produit existant, puis livre de bout en bout un prototype interactif et un dossier de transmission pour les agents du QA (jour 4) et du Dev (jour 5).
+
+Les participants **n'installent rien** : ils écrivent eux-mêmes leur rule, leur skill et leur agent, à partir de fiches anatomie et de cinq fichiers de référence.
 
 | Contenu | Rôle |
 |---------|------|
-| [`guide-animateur.md`](guide-animateur.md) | Déroulé animateur |
-| [`pack-prototype/`](pack-prototype/README.md) | Pack installable : rules, modes, skills, sous-agents, schémas, exemples, design system |
-| [`pack-prototype.zip`](pack-prototype.zip) | Le même pack, en archive à distribuer |
+| [`guide-animateur.md`](guide-animateur.md) | Déroulé, démonstration, seuils de repli, répétition J-1 |
 | Page participant | [`../../guide-participant/jour-3-prototype.html`](../../guide-participant/jour-3-prototype.html) |
+| [`package/`](package/README.md) | Ce que reçoivent les participants : cinq références à copier et trois squelettes à compléter ([`references-prototype.zip`](package/references-prototype.zip)) |
+| [`solutions/`](solutions/README.md) | Corrigé de l'animateur : rule `proto-conventions`, skill `prototyper-epic`, agent `epic-designer` |
+| [`exemple/`](exemple/README.md) | Exemple de sortie (`design-output/AS2-20/`) pour la démonstration et le repli |
 
-## Chaîne d'agents
+## Les trois briques
 
-| # | Agent | Rôle | Mode Cursor |
-|---|---|---|---|
-| 1 | Flow Mapper | Story Jira → flows et `requirements.md` | `aisdlc.prototype.flow-mapper` |
-| 2 | Design Generator | Requirements + design system → maquettes HTML statiques | `aisdlc.prototype.design-generator` |
-| 3 | Proto Builder | Maquettes → prototype interactif HTML/JS + handoff | `aisdlc.prototype.proto-builder` |
+| Brique | Fichier | Rôle |
+|---|---|---|
+| Rule | `.cursor/rules/proto-conventions.mdc` | Consignes permanentes de prototypage |
+| Skill | `.cursor/skills/prototyper-epic/SKILL.md` | La conduite du product owner : aperçu, GO, production, relecture |
+| Agent | `.cursor/agents/epic-designer.md` | Lit l'epic, construit le prototype et le dossier de transmission, se relit à froid |
 
-Enchaînement : Flow Mapper → revue humaine → Design Generator → revue humaine des maquettes → Proto Builder.
+Deux garde-fous humains : l'**aperçu** (l'agent n'écrit rien) et le **GO** exact `GO prototype <EPIC> <STORIES>` avant toute production. Aucune écriture dans Jira sans GO, aucune écriture dans `produit/`.
+
+## Contrat de sortie
+
+`design-output/<EPIC>/` contient `brief.md`, `prototype/` (ouvrable par double-clic) et `handoff/` (manifeste v2.0, critères d'acceptation, traçabilité, brief d'implémentation, prompt pour l'agent Dev). Statut `review_required` tant que le sponsor et les utilisateurs n'ont pas validé. Détails : [`package/.cursor/skills/prototyper-epic/references/contrat-handoff.md`](package/.cursor/skills/prototyper-epic/references/contrat-handoff.md).
+
+## À savoir
+
+- L'agent et la skill n'ont pas encore été rejoués dans Cursor avec le MCP Atlassian : voir « Ce qui n'a pas été éprouvé » dans [`solutions/README.md`](solutions/README.md). À répéter en J-1.
+- L'exemple de sortie provient d'un ancien essai en trois agents, réorganisé selon le contrat actuel.
+- La lecture du dossier par les jours 4 et 5 est à confirmer avec leurs animateurs.

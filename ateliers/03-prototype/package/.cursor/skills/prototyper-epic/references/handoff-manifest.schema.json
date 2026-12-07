@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai-shift-sdlc-workshop/ateliers/03-prototype/handoff-manifest.schema.json",
+  "title": "HandoffManifest",
+  "description": "Index du dossier de transmission design-output/<EPIC>/handoff/handoff-manifest.json, produit par l'agent epic-designer et lu par les agents du QA (jour 4) et du Dev (jour 5). Le statut ready_for_implementation exige les validations du sponsor et des utilisateurs.",
+  "type": "object",
+  "required": ["schemaVersion", "epic", "stories", "status", "sources", "artifacts", "requirements", "coverage", "openQuestions", "validation"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "2.0" },
+    "epic": { "type": "string", "pattern": "^[A-Za-z0-9]+-[0-9]+$" },
+    "stories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["key", "title", "acs"],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string", "pattern": "^[A-Za-z0-9]+-[0-9]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "acs": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^AC-[0-9]+$" } }
+        }
+      }
+    },
+    "status": { "type": "string", "enum": ["review_required", "ready_for_implementation"] },
+    "sources": {
+      "type": "object",
+      "required": ["jiraQuery", "productPath", "briefPath", "prototypePath"],
+      "additionalProperties": false,
+      "properties": {
+        "jiraQuery": { "type": "string" },
+        "productPath": { "type": "string" },
+        "briefPath": { "type": "string" },
+        "prototypePath": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "required": ["implementationBrief", "acceptanceCriteria", "traceability", "promptForDevAgent"],
+      "additionalProperties": false,
+      "properties": {
+        "implementationBrief": { "type": "string" },
+        "acceptanceCriteria": { "type": "string" },
+        "traceability": { "type": "string" },
+        "promptForDevAgent": { "type": "string" }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "story", "ac"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^REQ-[0-9]{3}$" },
+          "story": { "type": "string", "pattern": "^[A-Za-z0-9]+-[0-9]+$" },
+          "ac": { "type": "string", "pattern": "^AC-[0-9]+$" }
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["req", "states", "actions"],
+        "additionalProperties": false,
+        "properties": {
+          "req": { "type": "string", "pattern": "^REQ-[0-9]{3}$" },
+          "states": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "actions": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^ACT-[0-9]{3}$" } }
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "blocking"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^OQ-[0-9]{2}$" },
+          "text": { "type": "string", "minLength": 1 },
+          "blocking": { "type": "boolean" }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["sponsor", "users"],
+      "additionalProperties": false,
+      "properties": {
+        "sponsor": { "type": "string", "enum": ["not_yet_validated", "validated"] },
+        "users": { "type": "string", "enum": ["not_yet_validated", "validated"] }
+      }
+    }
+  },
+  "if": { "properties": { "status": { "const": "ready_for_implementation" } }, "required": ["status"] },
+  "then": {
+    "properties": {
+      "validation": {
+        "properties": {
+          "sponsor": { "const": "validated" },
+          "users": { "const": "validated" }
+        }
+      }
+    }
+  }
+}

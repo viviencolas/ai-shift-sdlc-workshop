@@ -31,7 +31,7 @@ Fichiers à la racine : [`CONTRIBUTING.md`](CONTRIBUTING.md) (où chaque animate
 |------|---------|-----------|--------------------|---------|---------------|
 | Lun. 7 déc. | Discover | Ilyasse EL KHAIRA | Une epic Jira, MCP Atlassian connecté | [`01-discover`](ateliers/01-discover/README.md) | [jour 1](guide-participant/jour-1-discover.html) |
 | Mar. 8 déc. | Specify | Vivien COLAS | Des stories prêtes à prototyper (`prete` / `brouillon`) | [`02-specify`](ateliers/02-specify/README.md) | [jour 2](guide-participant/jour-2-specify.html) |
-| Mer. 9 déc. | Prototype | Yassine AQEJJAJ | Prototype Figma cliquable (`figma.yaml`) | [`03-prototype`](ateliers/03-prototype/README.md) | [jour 3](guide-participant/jour-3-prototype.html) |
+| Mer. 9 déc. | Prototype | Yassine AQEJJAJ | Un prototype interactif et son dossier de transmission, produits par un agent unique que les participants écrivent eux-mêmes | [`03-prototype`](ateliers/03-prototype/README.md) | [jour 3](guide-participant/jour-3-prototype.html) |
 | Jeu. 10 déc. | Quality | Ismael TRAORE | Stories désambiguïsées, plan de test | [`04-quality`](ateliers/04-quality/README.md) | [jour 4](guide-participant/jour-4-quality.html) |
 | Ven. 11 déc. | Code | Patrick BLOT | PR verte, estimation IA calibrée | [`05-code`](ateliers/05-code/README.md) | [jour 5](guide-participant/jour-5-code.html) |
 
@@ -57,8 +57,10 @@ Fichiers à la racine : [`CONTRIBUTING.md`](CONTRIBUTING.md) (où chaque animate
 │   │   ├── solutions/            .cursor/ de référence + README
 │   │   ├── package/              .cursor/ + README + specify-cursor-kit.zip
 │   │   └── captures/
-│   ├── 03-prototype/             guide-animateur.md, pack-prototype.zip
-│   │   └── pack-prototype/       pack installable (.cursor/, skills/, pivots/, examples/, install.sh)
+│   ├── 03-prototype/             guide-animateur.md
+│   │   ├── solutions/            .cursor/ de référence (rule, skill, agent) + README
+│   │   ├── package/              références à copier + squelettes + references-prototype.zip
+│   │   └── exemple/              design-output/AS2-20/ (démonstration et repli)
 │   ├── 04-quality/               guide-animateur.md
 │   └── 05-code/                  guide-animateur.md
 ├── kit-cursor/                   .cursor/ (17 modes, 18 rules, mcp.json), pivots/, examples/, install.sh
