@@ -1,0 +1,18 @@
+---
+description: <à rédiger : à quoi sert cette rule, en une phrase>
+alwaysApply: true
+---
+
+<à rédiger : cinq à huit consignes courtes, à l'impératif, une idée par
+puce. Elles doivent garantir :
+- la langue du texte et celle des identifiants ;
+- la réutilisation du design et des fonctionnalités du produit existant
+  (dossier produit/), et la façon de signaler ce qui est nouveau ;
+- qu'aucune règle, aucun droit, aucun texte d'erreur, aucun chiffre n'est
+  inventé, et la façon de noter ce qui manque ;
+- qu'un prototype s'ouvre par double-clic (contraintes techniques) ;
+- l'usage de données fictives et la remise à zéro ;
+- ce qu'on n'écrit jamais : dans produit/, dans Jira sans GO, une
+  estimation.
+La fiche anatomie de la rule, dans le guide participant, précise le
+reste.>

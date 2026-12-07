@@ -324,7 +324,7 @@ Décision Vivien / Yassine :
 - Flow Mapper : Jira → cache local `docs/prototype/<key>/user-story.yaml`.
 - Critère epic + indicateur de succès = sidecar hors pivot.
 
-Voir aussi [`guide-animateur.md`](../ateliers/03-prototype/guide-animateur.md) et le [pack Prototype](../ateliers/03-prototype/pack-prototype/README.md).
+Voir aussi [`guide-animateur.md`](../ateliers/03-prototype/guide-animateur.md) et l'[atelier Prototype](../ateliers/03-prototype/README.md). Depuis le 9 décembre, le jour 3 n'utilise plus la chaîne Flow Mapper → Design Generator → Proto Builder : un seul agent, `epic-designer`, écrit par les participants.
 
 ---
 
