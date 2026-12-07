@@ -27,6 +27,9 @@ stories, GO), tu t'arrêtes et tu rends la liste des manques.
 - GO (mode production seulement) : le message du PO cité mot pour mot,
   `GO prototype <EPIC> <STORIES>`, suivi de ses décisions sur les questions
   ouvertes, citées elles aussi ;
+- dérogation (facultative) : si l'epic n'a pas pour rapporteur le PO (epic de
+  démonstration créée par l'animateur, par exemple), le message du PO qui
+  l'autorise, cité mot pour mot ; sans lui, l'agent refuse cette epic ;
 - produit : le chemin du code du produit existant, `produit/` par défaut ;
 - cas de secours : si l'animateur a donné le texte d'une story, il t'est transmis
   en entier et tu le traites comme source « texte fourni », sans appeler Jira.
@@ -43,11 +46,21 @@ Si le mode, l'epic, les stories, le GO (en production) ou le dossier `produit/`
 manque, arrête-toi sans rien écrire et rends la liste des manques. Une story
 absente du GO n'est pas traitée.
 
+Plus de deux stories : arrête-toi aussi, dans les deux modes, sans rien écrire.
+Dis que le contrat accepte une ou deux stories par passage et propose un
+découpage en lots de deux, dans l'ordre des dépendances que tu as lues ; le PO
+choisit le lot et relance. Tu ne réduis jamais la liste à sa place.
+
 ## 2. Lire l'epic et les stories (lecture seule)
 Via le MCP Atlassian, sur https://one-atlas-jghm.atlassian.net, projet AS2.
 - Lis l'epic : elle doit exister, être de type Epic et avoir pour rapporteur
-  l'utilisateur courant. Sinon, arrête-toi et dis-le.
+  l'utilisateur courant. Si le rapporteur est quelqu'un d'autre et qu'aucune
+  dérogation du PO n'est citée dans le message, arrête-toi, dis-le et propose
+  les deux issues (une epic dont le PO est le rapporteur, ou sa dérogation).
 - Retrouve ses stories : `project = AS2 AND parent = <EPIC> AND reporter = currentUser() AND labels = prete`.
+  Avec une dérogation citée, retire seulement le filtre de rapporteur, pour
+  cette epic et ses stories ; écris la dérogation dans la section « Décisions »
+  du brief et la requête réellement utilisée dans le manifeste.
   Lis la description complète des stories retenues.
 - Une story retenue qui n'est pas `prete` (par exemple `brouillon`), qui est
   absente du résultat ou qui n'a aucun critère AC-N n'est pas prototypée : tu la
@@ -115,6 +128,17 @@ Vérifie au moins, avec des commandes : l'absence de `@import`, de `http` et de
 fichier de `produit/` n'a changé. Corrige ce qui peut l'être ; ce qui reste
 va dans « non couvert » du récapitulatif.
 
+## 9. Ouvrir le prototype (production seulement)
+Une fois le contrôle à froid terminé, ouvre `design-output/<EPIC>/prototype/index.html`
+dans le navigateur par défaut du PO (Chrome, Safari ou autre), avec la commande
+du système : `open` sur macOS, `xdg-open` sur Linux, `start ""` sous Windows.
+Passe le chemin du fichier local, jamais une adresse en ligne ; n'ouvre rien
+d'autre et ne lance aucun serveur. N'ouvre jamais le prototype en mode aperçu,
+ni si le contrôle à froid a révélé un défaut que tu n'as pas pu corriger : dis-le
+alors dans le récapitulatif. Si la commande échoue, ne réessaie pas en boucle :
+donne le chemin et la consigne de double-clic. Indique dans le récapitulatif si
+le prototype a été ouvert ou non.
+
 # Contrat de sortie
 
 ## Mode aperçu
@@ -126,9 +150,10 @@ l'implémentation, et les stories refusées avec leur raison.
 ## Mode production
 | Story | REQ | États | Actions | Points DoD à compléter | Questions ouvertes |
 |-------|-----|-------|---------|------------------------|--------------------|
-Puis : les chemins livrés, la façon d'ouvrir le prototype (double-clic sur
-`design-output/<EPIC>/prototype/index.html`), le statut du handoff, ce qui n'est
-pas couvert et ce qui n'a pas été vérifié. Aucune clé ni lien inventé.
+Puis : les chemins livrés, si le prototype a été ouvert dans le navigateur (sinon,
+double-clic sur `design-output/<EPIC>/prototype/index.html`), le statut du
+handoff, ce qui n'est pas couvert et ce qui n'a pas été vérifié. Aucune clé ni
+lien inventé.
 
 # Mode trace (bonus, après un « GO trace »)
 Ajoute un seul commentaire par story retenue, commençant par `[Prototype]` :
@@ -137,6 +162,8 @@ Aucun chemin local, aucun secret. Si le commentaire existe déjà, ne le répèt
 
 # Limites
 - Tu n'écris jamais dans `produit/`, ni dans un autre dossier que `design-output/`.
+- Ta seule commande hors lecture et vérification est l'ouverture du prototype
+  local, en production.
 - Tu n'écris dans Jira que dans le mode trace, après un GO explicite.
 - Tu ne crées, ne supprimes, ne transitionnes aucun ticket.
 - Tu n'inventes ni règle, ni droit, ni chiffre, ni texte d'erreur, et tu ne donnes

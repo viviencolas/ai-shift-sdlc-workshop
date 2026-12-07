@@ -16,14 +16,16 @@ Que fait-il quand une information ou une décision lui manque ?>
 
 # Contrat d'entrée
 <à rédiger : ce qu'il doit recevoir pour travailler (mode, epic, stories,
-GO, chemin du produit), et ce qu'il fait si une entrée manque.>
+GO, dérogation éventuelle du PO, chemin du produit), et ce qu'il fait si une entrée
+manque ou si le PO demande plus de stories que le contrat n'en accepte.>
 
 # Méthode
 <à rédiger : ses étapes, de la vérification des entrées jusqu'au contrôle
 final. Elles doivent couvrir la lecture de l'epic et des stories dans Jira,
 la carte de réutilisation du produit, les exigences et les parcours, le mode
 aperçu (rien n'est écrit), le mode production (prototype et transmission) et
-un contrôle à froid selon definition-of-done.md.>
+un contrôle à froid selon definition-of-done.md, puis, en production seulement,
+l'ouverture du prototype dans le navigateur par défaut du PO.>
 
 # Contrat de transmission (à respecter, non négociable)
 - Tout est écrit dans design-output/<EPIC>/ : brief.md, prototype/ et
@@ -38,4 +40,5 @@ un contrôle à froid selon definition-of-done.md.>
 <à rédiger : le récapitulatif rendu dans chaque mode.>
 
 # Limites
-<à rédiger : ce que l'agent ne fait jamais.>
+<à rédiger : ce que l'agent ne fait jamais, et la seule commande qu'il peut
+lancer en dehors de la lecture et de la vérification.>
