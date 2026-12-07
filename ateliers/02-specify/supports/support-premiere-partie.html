@@ -256,6 +256,45 @@ body.fs #bar:hover{opacity:1}
 .encart{border:2px solid var(--dark);border-radius:15px;padding:12px 18px;background:#fff;font-size:14px}
 .encart strong:first-child{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
 .s-body a.jira,#notes-panel a.jira,.notes a.jira{color:#9f2a3b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}#notes-panel a.jira{color:#ffb3bd}.slide.dark a.jira,.chip a.jira{color:inherit}
+
+.logic{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;margin-top:4px}
+.logic .lg{background:white;border:1px solid var(--line);border-radius:15px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.logic .lg b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--poppy);color:white;font-size:13px;align-items:center;justify-content:center;margin-bottom:6px}
+.logic .lg h3{font-size:16px}
+.logic .lg p{font-size:13.5px;line-height:1.45}
+.logic .lg.key{border-color:var(--poppy);background:#fff7f8}
+.logic .la{display:flex;align-items:center;justify-content:center;color:var(--poppy)}
+.logic .la svg,.pipe .ar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.patline{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.5;border-top:1px dashed var(--line);padding-top:10px}
+.patline b{color:var(--dark)}
+.estim{margin-top:auto;align-self:flex-start;max-width:780px;font-size:12.5px;line-height:1.45;color:var(--muted);background:white;border:1px dashed #c9c7c4;border-radius:12px;padding:8px 14px}
+.estim strong{color:var(--dark);margin-right:6px}
+.slices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.slices .card h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.layers{display:grid;grid-template-columns:78px 1fr;gap:6px;align-items:stretch}
+.layers .ly{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#757470;display:flex;align-items:center}
+.layers .band{border-radius:9px;padding:9px 12px;font-size:13px;font-weight:600;background:#fae8eb;color:#9f2a3b;border:1px solid #f1c1c8}
+.vgrid{display:grid;grid-template-columns:78px repeat(3,1fr);gap:6px}
+.vgrid .ly{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#757470;display:flex;align-items:center}
+.vgrid .hd{font-size:12px;font-weight:700;line-height:1.25;color:var(--dark);text-align:center;padding:0 4px 2px}
+.vgrid .hd.on{color:#22663d}
+.vgrid .c{border-radius:9px;min-height:36px;border:1px dashed #d9d7d5;background:#faf9f9}
+.vgrid .c.on{background:#e5f3ea;border:1px solid #9fd1b0}
+.slices .cap{font-size:13px;line-height:1.45;margin-top:10px;color:var(--text)}
+.gk{display:grid;grid-template-columns:62px 1fr;gap:6px 10px;margin:8px 0 6px;font-size:13.5px;align-items:center}
+.gk b{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:12.5px;background:var(--dark);color:var(--poppy-light);border-radius:6px;padding:3px 8px;text-align:center}
+.cgrid.q div{font-size:12.5px;padding:10px 11px}
+.cgrid.q div b{font-size:14px}
+.cgrid.q div span{display:block;font-weight:700;color:var(--dark);margin-bottom:3px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.legend span{font-size:12.5px;border:1px solid var(--line);border-radius:60px;padding:5px 12px;background:white}
+.pipe .st .ico{width:36px;height:36px;border-radius:11px;background:#fff0f2;color:var(--poppy);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.pipe .st.po .ico{background:rgba(255,255,255,.12);color:white}
+.pipe .st .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pipe .ar{flex:0 0 30px}
+.tree pre{font-size:12.5px;line-height:1.5}
+.tree pre .cm{color:#a9a7a3}
+.tree pre .w{color:var(--poppy-light);font-weight:700}
 </style></head><body>
 
 <div id="viewport"><div id="scaler"><div id="deck" role="region" aria-roledescription="présentation" aria-label="Atelier 02 · Specify · Support de la première partie (00:00 à 00:35) | Agentic SDLC">
@@ -282,14 +321,17 @@ body.fs #bar:hover{opacity:1}
 <li>Questions : dans le chat de la visioconférence. Pour être aidé, indiquez l’étape, le titre de votre epic et le message de l’agent. Jamais de jeton ni de secret dans le chat.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Bienvenue dans ce deuxième jour de la semaine, consacré à la phase Specify. Je m’appelle Vivien Colas et je vous accompagne pendant deux heures et quart.</p>
-<p>Retenez une seule phrase pour la journée : une story est un contrat entre agents. Demain, l’agent du jour 3 ne verra ni votre conversation, ni le Product Owner. Il ne verra que le texte que vous aurez publié dans Jira.</p>
-<p>La séance se déroule en deux temps. Dans la première partie, nous voyons comment découper une epic en user stories propres. Dans la seconde, vous construisez vous-mêmes une chaîne courte qui applique ces contrôles, puis publie vos stories dans Jira.</p>
-<p>Si vous avez une question, posez-la dans le chat de la visioconférence. Pour que je puisse vous aider vite, indiquez l’étape où vous en êtes, le titre de votre epic et le message de l’agent. Et surtout, ne collez jamais de jeton ni de secret dans le chat.</p>
+<ul>
+<li>Bienvenue au jour 2, Specify. Je suis Vivien, je vous accompagne pendant 2 h 15.</li>
+<li>Une seule phrase pour la journée : <strong>une story est un contrat entre agents</strong>.</li>
+<li>L’agent du jour 3 ne verra ni le chat ni le PO : seulement le texte publié dans Jira.</li>
+<li>Deux temps : comprendre le découpage, puis construire sa chaîne et publier.</li>
+<li>Questions dans le chat : l’étape, le titre de l’epic, le message de l’agent. Jamais de secret.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 2 · Programme -->
+<!-- 2 · Comprendre le découpage, puis construire la chaîne -->
 <section class="slide" data-section="Ouverture" data-time="00:00">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Programme · <b>2 h 15</b></span></header>
 <div class="s-body">
@@ -316,13 +358,17 @@ body.fs #bar:hover{opacity:1}
 <li>Coller le lien du guide participant dans le chat de la visioconférence maintenant.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Voici le programme de la matinée, ou plutôt de la séance. Les trente-cinq premières minutes sont collectives : un exposé, une démonstration, puis une courte pause. Ensuite, chacun travaille seul, à son rythme, sur une de ses epics du jour 1.</p>
-<p>Pendant l’exposé, on ne découpe rien à la main. On regarde des exemples, et la pratique commence à partir de 00:35.</p>
-<p>Votre fil conducteur sera le guide participant du jour 2. Je colle son lien dans le chat à l’instant. Il contient les jalons, les tests et les indices de chaque exercice, mais pas les solutions : c’est à vous de les écrire.</p>
+<ul>
+<li>35 premières minutes collectives : exposé, démo, pause.</li>
+<li>Ensuite, chacun travaille seul, sur une de ses epics du jour 1.</li>
+<li>Pendant l’exposé, on ne découpe rien : on regarde des exemples.</li>
+<li>Le fil conducteur : le guide participant. Jalons, tests, indices, pas de solutions.</li>
+<li>Je colle maintenant le lien du guide dans le chat.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 3 · La chaîne J1 → J5 -->
+<!-- 3 · Dès le jour 3, ce sont des agents qui lisent la story -->
 <section class="slide" data-section="Exposé" data-time="00:00">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 1/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
@@ -345,13 +391,17 @@ body.fs #bar:hover{opacity:1}
 <li>Le jour 4 travaille en parallèle du jour 3, sur les mêmes critères : une story floue aujourd’hui, c’est un test impossible plus tard.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Commençons par situer la journée dans la chaîne de la semaine. Le jour 1 a produit des epics. Aujourd’hui, nous les découpons en user stories. Demain, Yassine prototypera ce que vous aurez publié, et en parallèle, le jour 4 écrira les tests à partir des mêmes critères d’acceptation. Le jour 5, enfin, confie le code à des agents, story par story.</p>
-<p>Regardez la ligne « Lecteur » sous chaque jour. Au jour 2, c’est vous qui lisez. Dès le jour 3, ce sont des agents, qui n’ont jamais vu votre conversation.</p>
-<p>La conséquence est simple : une story floue aujourd’hui, c’est un prototype approximatif demain et un test impossible à écrire ensuite. Ce qui n’est pas écrit dans la story n’existe pas pour eux.</p>
+<ul>
+<li>Jour 1 : des epics. Aujourd’hui : des user stories.</li>
+<li>Jour 3 : le prototype. Jour 4 : les tests, en parallèle. Jour 5 : le code.</li>
+<li>Regardez la ligne « Lecteur » : dès le jour 3, ce sont des agents.</li>
+<li>Une story floue aujourd’hui, c’est un test impossible demain.</li>
+<li>Ce qui n’est pas écrit n’existe pas pour eux.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 4 · Story floue -->
+<!-- 4 · Il ne demande pas : il comble les trous -->
 <section class="slide" data-section="Exposé" data-time="00:00">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 2/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
@@ -378,14 +428,17 @@ body.fs #bar:hover{opacity:1}
 <li>Message : un agent ne lève pas la main. Il produit quelque chose de plausible, ce qui est pire qu’un blocage.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Prenons un exemple concret, celui de notre epic de démonstration sur la gestion des commentaires. Voici une story que beaucoup d’entre nous auraient pu écrire.</p>
-<p>Avec un humain, la conversation répare le flou : c’est l’idée des trois C de Jeffries, la carte, la conversation et la confirmation. Un agent n’a que la carte.</p>
-<p>Je vous pose la question dans le chat : que ferait un agent à la place du Product Owner ? Je lis deux ou trois réponses. Vous voyez les effets à droite : il choisit un persona et des droits, il prototype un e-mail pourtant hors périmètre, il décide seul de ce que veut dire « rapide », et il recopie 95 % de satisfaction, un chiffre que personne n’a décidé.</p>
-<p>Un agent ne lève pas la main pour demander. Il produit quelque chose de plausible, et c’est pire qu’un blocage, parce que personne ne voit l’invention, qui se propage ensuite aux jours 3, 4 et 5.</p>
+<ul>
+<li>Une story que beaucoup d’entre nous auraient pu écrire.</li>
+<li>Avec un humain, la conversation corrige le flou. Un agent n’a que la carte.</li>
+<li>Question au chat : que ferait un agent à la place du PO ?</li>
+<li>Il choisit un persona, prototype l’e-mail hors périmètre, décide seul de « rapide », recopie 95 %.</li>
+<li>Un agent ne lève pas la main : il invente du plausible, et personne ne le voit.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 5 · Flowchart -->
+<!-- 5 · Une logique possible : le logigramme de Humanizing Work -->
 <section class="slide" data-section="Exposé" data-time="00:05">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 3/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
@@ -413,14 +466,16 @@ body.fs #bar:hover{opacity:1}
 <li>Si l’image ne s’affiche pas (réseau filtré) : ouvrir l’article dans un onglet et le partager.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Pour découper une epic, il faut une logique. Celle que je vous montre est le logigramme « How to Split a User Story », de Richard Lawrence et Peter Green, de Humanizing Work. Il est projeté tel qu’il a été publié, en anglais, avec son crédit.</p>
-<p>Il tient en trois étapes, qui structurent les trois slides suivantes. Première étape : préparer l’entrée, c’est-à-dire vérifier que l’epic porte une valeur et un résultat. Deuxième étape : appliquer les patterns de découpage, dans l’ordre, en gardant le premier qui s’applique. Troisième étape : évaluer le découpage obtenu.</p>
-<p>Une remarque : le poster parle de vélocité. Nous ne reprenons pas ce repère, puisque nous n’estimons rien aujourd’hui. Chez nous, la taille d’une story se juge au nombre de critères, cinq au plus, et à son périmètre.</p>
-<p>Surtout, c’est une logique parmi d’autres, pas une méthode imposée. Après l’exposé, chacun choisira celle de sa skill : le logigramme, le story mapping, SPIDR, ou la sienne. Si l’image ne s’affiche pas chez vous, ouvrez l’article avec le lien indiqué sous le logigramme.</p>
+<ul>
+<li>Une logique possible : le logigramme de Humanizing Work, projeté tel quel, avec son crédit.</li>
+<li>Trois étapes, une slide chacune : préparer l’entrée, appliquer les patterns, évaluer.</li>
+<li>On ne reprend pas le repère de vélocité : aujourd’hui, on n’estime rien.</li>
+<li>Une logique parmi d’autres : chacun choisira celle de sa skill.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 6 · Étape 1 -->
+<!-- 6 · Avant de découper, l’epic doit porter un résultat -->
 <section class="slide" data-section="Exposé" data-time="00:05">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 4/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
@@ -447,48 +502,57 @@ body.fs #bar:hover{opacity:1}
 <li>Le premier jalon de leur skill (exercice 2) vient de là : une epic sans critère de réussite, et la skill doit poser la question au lieu de découper.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Première étape : avant de découper, on vérifie que l’epic porte un résultat. Elle doit apporter une valeur à l’utilisateur et être rattachée à des critères de réussite et à un périmètre. Si ce n’est qu’un morceau technique, on commence par la regrouper avec d’autres.</p>
-<p>Voici notre epic de démonstration. Regardez ses deux critères de réussite : ce sont les seuls chiffres légitimes de toute l’epic. Chaque story citera l’un des deux, mot pour mot, et nommera son indicateur. C’est le contrôle C1. Sans critère de réussite dans l’epic, on ne découpe pas : on pose la question.</p>
-<p>Le hors-périmètre sert à refuser une story. Une notification par e-mail, par exemple, ne sera jamais une story de cette epic. C’est le contrôle C3.</p>
-<p>Voyez aussi la question en bas : « traité » et « résolu », est-ce la même chose dans le premier critère ? Si le Product Owner ne sait pas, la question reste à clarifier. On ne la tranche pas à sa place. C’est le contrôle C7, et c’est aussi le premier jalon de la skill que vous écrirez à l’exercice 2.</p>
+<ul>
+<li>Étape 1 : avant de découper, l’epic doit porter un résultat.</li>
+<li>Ses deux critères de réussite sont les seuls chiffres légitimes (C1).</li>
+<li>Le hors-périmètre sert à refuser une story : pas d’e-mail (C3).</li>
+<li>« Traité » ou « résolu » ? Si le PO ne sait pas, on laisse « à clarifier » (C7).</li>
+<li>C’est le premier jalon de votre skill, à l’exercice 2.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 7 · Étape 2 -->
+<!-- 7 · Trouver la complexité, réduire les variations à une -->
 <section class="slide" data-section="Exposé" data-time="00:10">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 5/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
-<div class="eyebrow">Étape 2 · les 9 patterns, dans l’ordre</div>
+<div class="eyebrow">Étape 2 · appliquer les patterns</div>
 <h2>Trouver la complexité, <span class="em">réduire les variations à une</span></h2>
-<p class="lead" style="margin-bottom:12px">On essaie les patterns dans cet ordre et on garde le premier qui s’applique. Le spike vient en dernier recours.</p>
-<div class="pat">
-<div><b>1</b>Étapes d’un parcours</div><div class="on"><b>2</b>Opérations (« gérer »)</div><div class="on"><b>3</b>Variations de règles métier</div>
-<div><b>4</b>Variations de données</div><div><b>5</b>Variations d’interface</div><div><b>6</b>Effort majeur</div>
-<div class="on"><b>7</b>Cœur simple, puis variantes</div><div><b>8</b>Performance différée</div><div class="last"><b>9</b>Spike, en dernier recours</div>
+<p class="lead" style="margin-bottom:14px">Une epic est grosse parce qu’elle mélange plusieurs comportements. On les sépare en trois temps, puis on n’en garde qu’un pour la première story.</p>
+<div class="logic">
+<div class="lg" data-step="1"><b>1</b><h3>Repérer la partie complexe</h3><p>Le mot qui cache plusieurs choses : « <strong>gérer</strong> » les commentaires.</p></div>
+<div class="la" data-step="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="lg" data-step="2"><b>2</b><h3>Lister ses variations</h3><p>Commenter, répondre, mentionner, assigner ; membres ou lecteurs seuls ; rechargement ou temps réel.</p></div>
+<div class="la" data-step="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="lg key" data-step="3"><b>3</b><h3>En garder une pour commencer</h3><p>Première story : « <strong>Commenter un passage d’une page</strong> ». Les autres variations deviennent les stories suivantes.</p></div>
 </div>
-<div class="grid g3" style="margin-top:14px;gap:12px">
-<div class="card"><span class="tag">2 · Opérations</span><h3>« Gérer » les commentaires</h3><p style="font-size:13.5px">Une story par opération : commenter un passage, répondre et résoudre, mentionner, assigner.</p></div>
-<div class="card"><span class="tag">3 · Règles métier</span><h3>Qui peut commenter ?</h3><p style="font-size:13.5px">D’abord les membres qui ont accès à la page ; les lecteurs seuls dans une story à part.</p></div>
-<div class="card"><span class="tag">7 · Simple / complexe</span><h3>Le temps réel</h3><p style="font-size:13.5px">D’abord les commentaires visibles au rechargement ; la mise à jour en temps réel ensuite.</p></div>
+<div class="grid g3" style="margin-top:14px;gap:12px" data-step="4">
+<div class="card"><span class="tag">Pattern · opérations</span><h3>Le verbe « gérer »</h3><p style="font-size:13.5px">Une story par opération : commenter, répondre et résoudre, mentionner, assigner.</p></div>
+<div class="card"><span class="tag">Pattern · règles métier</span><h3>Qui peut commenter ?</h3><p style="font-size:13.5px">D’abord les membres qui ont accès à la page ; les lecteurs seuls dans une story à part.</p></div>
+<div class="card"><span class="tag">Pattern · cœur simple, puis variantes</span><h3>Le temps réel</h3><p style="font-size:13.5px">D’abord les commentaires visibles au rechargement ; le temps réel ensuite.</p></div>
 </div>
-<p class="small" style="margin-top:10px">Le spike, c’est-à-dire une courte exploration pour lever une inconnue, correspond à notre règle « à clarifier » : on n’invente pas la réponse, on écrit les 1 à 3 questions à résoudre (C7).</p>
+<p class="patline" data-step="5"><b>Les 9 patterns du logigramme</b>, à essayer dans l’ordre en gardant le premier qui s’applique : étapes d’un parcours · opérations · règles métier · données · interface · effort majeur · cœur simple puis variantes · performance différée · <b>spike en dernier recours</b>, c’est-à-dire une question « à clarifier » plutôt qu’une réponse inventée (C7).</p>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>3 min. Ne pas détailler les 9 patterns : montrer les trois en rose, appliqués à l’epic de démo.</li>
-<li>Principe général : trouver la partie complexe, identifier ses variations, n’en garder qu’une pour la première story.</li>
+<li>3 min. <strong>Révélation progressive</strong> : la flèche → affiche les étapes une à une (5 clics), puis passe à la slide suivante ; ← les masque. La vue présentateur suit.</li>
+<li>Dérouler la logique en trois temps sur l’epic de démo, puis montrer que les patterns servent à trouver les variations. Ne pas détailler les 9 patterns.</li>
 <li>Alternatives connues, à citer oralement : le <strong>story mapping</strong> de Jeff Patton (le parcours entier, puis des tranches de valeur) et <strong>SPIDR</strong> de Mike Cohn (Spike, Paths, Interfaces, Data, Rules). Chacun choisira sa logique pour sa skill.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Deuxième étape : les neuf patterns de découpage. On les essaie dans l’ordre et on garde le premier qui s’applique. Le spike, c’est-à-dire une courte exploration pour lever une inconnue, ne vient qu’en dernier recours.</p>
-<p>Je ne vais pas détailler les neuf. Je vous montre seulement les trois qui s’appliquent à notre epic. Le pattern des opérations : « gérer » les commentaires, c’est commenter, répondre et résoudre, mentionner, assigner, soit une story par opération. Le pattern des règles métier : qui peut commenter ? D’abord les membres qui ont accès à la page, puis les lecteurs seuls dans une story à part. Et le pattern du cœur simple puis des variantes : d’abord les commentaires visibles au rechargement, ensuite la mise à jour en temps réel.</p>
-<p>Le principe général est toujours le même : trouver la partie complexe, identifier ses variations, et n’en garder qu’une pour la première story.</p>
-<p>Deux alternatives que je cite à l’oral : le story mapping de Jeff Patton, qui part du parcours entier pour en tirer des tranches de valeur, et SPIDR de Mike Cohn, c’est-à-dire Spike, Paths, Interfaces, Data et Rules. Vous choisirez votre logique pour votre skill.</p>
-<p>Quant au spike, il correspond à notre règle « à clarifier » : on n’invente pas la réponse, on écrit une à trois questions à résoudre.</p>
+<ul>
+<li>Étape 2. J’avance pas à pas, à la flèche.</li>
+<li><strong>1.</strong> Repérer le mot qui cache plusieurs choses : « gérer ».</li>
+<li><strong>2.</strong> Lister ses variations : opérations, droits, temps réel.</li>
+<li><strong>3.</strong> N’en garder qu’une pour la première story : commenter un passage.</li>
+<li><strong>4.</strong> Les patterns aident à les trouver : trois s’appliquent à notre epic.</li>
+<li><strong>5.</strong> Neuf patterns en tout, dans l’ordre ; le spike en dernier, comme un « à clarifier ».</li>
+<li>À l’oral : story mapping (Patton) et SPIDR (Cohn) sont d’autres logiques.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 8 · Étape 3 -->
+<!-- 8 · Deux découpages de la même epic : lequel garder ? -->
 <section class="slide" data-section="Exposé" data-time="00:10">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 6/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
@@ -498,28 +562,28 @@ body.fs #bar:hover{opacity:1}
 <div class="card hl"><h3><span class="ok">✓</span>A · par opération</h3><p style="font-size:13.5px">Sept stories : commenter un passage, répondre et résoudre, mentionner, assigner, suivre ses notifications, commenter en lecture seule, voir les mises à jour en temps réel.</p><ul class="clean" style="font-size:13px;margin-top:6px"><li>Révèle du travail reportable : le temps réel peut attendre (C9).</li><li>Tailles comparables, 3 à 5 critères chacune (C4).</li><li>Chaque story vise un des deux critères de réussite (C1).</li></ul></div>
 <div class="card"><h3><span class="ko">✗</span>B · par type d’utilisateur</h3><p style="font-size:13.5px">Deux stories : « tout pour l’éditeur » et « tout pour le lecteur seul ».</p><ul class="clean" style="font-size:13px;margin-top:6px"><li>Deux stories énormes, plus de 5 critères chacune (C4).</li><li>Le temps réel est dilué partout : rien à reporter.</li><li>Aucune première story évidente à livrer.</li></ul></div>
 </div>
-<div class="grid" style="grid-template-columns:1.3fr 1fr;gap:16px;margin-top:14px;align-items:stretch">
-<div class="card soft" style="padding:12px 16px"><p style="font-size:13.5px"><strong>Les critères du logigramme</strong> : le découpage qui fait apparaître du travail à reporter ou à abandonner ; celui qui donne des stories de taille comparable ; chaque story repasse la grille INVEST de Bill Wake (indépendante, négociable, porteuse de valeur, estimable, petite, testable) ; une première story apporte valeur, apprentissage ou réduction de risque.</p></div>
-<div class="encart"><strong>Et les estimations ?</strong>Les estimations en story points ne sont probablement plus pertinentes aujourd’hui. Au jour 2, on n’estime rien : la taille se juge par le nombre de critères (5 au plus) et par le périmètre.</div>
-</div>
+<div class="card soft" style="padding:12px 16px;margin-top:14px"><p style="font-size:13.5px"><strong>Les critères du logigramme</strong> : le découpage qui fait apparaître du travail à reporter ou à abandonner ; celui qui donne des stories de taille comparable ; chaque story repasse la grille INVEST de Bill Wake (indépendante, négociable, porteuse de valeur, estimable, petite, testable) ; une première story apporte valeur, apprentissage ou réduction de risque.</p></div>
+<div class="estim"><strong>Et les estimations ?</strong>Les estimations en story points ne sont probablement plus pertinentes aujourd’hui. Au jour 2, on n’estime rien : la taille se juge au nombre de critères (5 au plus) et au périmètre.</div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
 <li>3 min. Demander un vote dans le chat : A ou B ? Puis dérouler les critères.</li>
-<li>Encart (30 s) : « Les estimations en story points ne sont probablement plus pertinentes aujourd’hui. » On n’estime rien au jour 2 : ni points, ni jours, ni taille. Le repère du poster (1/6 à 1/10 de la vélocité) n’est pas repris.</li>
+<li>Petit encart en bas de la slide (30 s) : « Les estimations en story points ne sont probablement plus pertinentes aujourd’hui. » On n’estime rien au jour 2 : ni points, ni jours, ni taille. Le repère du poster (1/6 à 1/10 de la vélocité) n’est pas repris.</li>
 <li>Nuance de l’article, tirée de Cynefin : dans un domaine complexe, on ne cherche pas toutes les stories, seulement une ou deux qui apportent de la valeur et apprennent quelque chose. D’où la consigne de l’après-midi : une story suffit, visez la qualité.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Troisième étape : évaluer le découpage. Voici deux découpages de la même epic. Je vous laisse voter dans le chat : A ou B ? Puis nous passons en revue les critères.</p>
-<p>Le découpage A, par opération, donne sept stories. Il fait apparaître du travail qu’on peut reporter, par exemple le temps réel. Ses stories ont des tailles comparables, avec trois à cinq critères chacune, et chacune vise l’un des deux critères de réussite.</p>
-<p>Le découpage B, par type d’utilisateur, donne deux énormes stories de plus de cinq critères chacune. Le temps réel y est dilué partout, donc rien n’est à reporter, et il n’y a pas de première story évidente à livrer.</p>
-<p>Les critères du logigramme sont donc les suivants : le découpage doit révéler du travail à reporter ou à abandonner, donner des stories de taille comparable, et chaque story doit repasser la grille INVEST de Bill Wake. Une première story doit apporter de la valeur, un apprentissage ou une réduction de risque.</p>
-<p>Un mot sur les estimations. Les estimations en story points ne sont probablement plus pertinentes aujourd’hui. Au jour 2, on n’estime rien : ni points, ni jours, ni taille. Et l’article le dit lui-même : dans un domaine complexe, on ne cherche pas toutes les stories, seulement une ou deux qui apportent de la valeur et qui font apprendre quelque chose. C’est pourquoi, cet après-midi, une seule story suffit : visez la qualité.</p>
+<ul>
+<li>Étape 3 : deux découpages de la même epic. Vote dans le chat : A ou B ?</li>
+<li>A, par opération : du travail à reporter, des tailles comparables, chaque story vise un critère.</li>
+<li>B, par type d’utilisateur : deux énormes stories, rien à reporter.</li>
+<li>On garde celui qui révèle du travail à reporter, avec des stories qui passent INVEST.</li>
+<li>En bas : on n’estime rien au jour 2, la taille se juge aux critères.</li>
+<li>Domaine complexe : une ou deux bonnes stories suffisent. Visez la qualité.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 9 · Tranche verticale -->
-<!-- 9 · Affiner et rendre nos US Ready -->
+<!-- 9 · Comment affiner et rendre nos US Ready -->
 <section class="slide" data-section="Exposé" data-time="00:15">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 7/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
@@ -538,27 +602,44 @@ body.fs #bar:hover{opacity:1}
 <aside class="notes"><ul>
 <li>1 min. Poser les mots avant l’outil : affinage (refinement), Definition of Ready, rôles. Le détail est dans le guide participant, chapitre « Comment affiner et rendre nos US Ready ».</li>
 <li>Rôles dans l’atelier : le participant joue le PO, la skill questionne et découpe, le subagent contrôle la DoR à froid.</li>
-<li>Cohn et Scrum.org : une DoR guide, elle ne bloque pas. Les trois slides suivantes montrent les contrôles en action.</li>
+<li>Cohn et Scrum.org : une DoR guide, elle ne bloque pas. Ensuite : la tranche verticale, les critères Gherkin, la DoR en huit points, puis les dix contrôles.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Avant de regarder les contrôles, posons les mots. Affiner une story, ce que l’on appelle le refinement, c’est la rendre assez claire et assez petite pour qu’on puisse la prendre sans revenir en arrière. La Definition of Ready, ou DoR, dit quand c’est atteint.</p>
-<p>Pourquoi affiner ? Parce qu’une question posée avant le travail évite une hypothèse prise pendant le travail. Et un agent ne pose pas la question : il comble le trou. La DoR, elle, est un accord d’équipe : la liste courte de ce qu’une story doit contenir avant d’être prise, vérifiable sur le seul texte.</p>
-<p>Qui fait quoi ? Le product owner tranche, l’équipe questionne, et la DoR se vérifie ensemble. Aujourd’hui, c’est vous qui jouez le PO, votre skill qui questionne, et le subagent qui vérifie à froid. Et l’on découpe toujours avant d’affiner : une story trop grosse ne peut pas être prête.</p>
-<p>L’outil pour y arriver, ce sont les dix contrôles C1 à C10. Les huit premiers décident du label, les deux derniers sont signalés. Ce sont des lignes directrices, pas une barrière.</p>
+<ul>
+<li>Avant les contrôles, posons les mots.</li>
+<li>Affiner : rendre la story assez claire et assez petite pour la prendre sans retour en arrière.</li>
+<li>La DoR dit quand c’est atteint : un accord d’équipe, vérifiable sur le texte.</li>
+<li>Le PO tranche, l’équipe questionne. Ici : vous, la skill, puis le subagent à froid.</li>
+<li>On découpe d’abord, on affine ensuite. L’outil : les contrôles C1 à C10.</li>
+</ul>
 </aside>
 </section>
 
+<!-- 10 · Une tranche verticale, jamais une couche technique -->
 <section class="slide" data-section="Exposé" data-time="00:15">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 8/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
 <div class="eyebrow">Le résultat du découpage</div>
 <h2>Une tranche verticale, <span class="em">jamais une couche technique</span></h2>
-<p class="lead">Une story traverse toutes les couches et se montre seule en démo, comme une part de gâteau (Bill Wake, INVEST).</p>
-<div class="versus">
-<div class="card"><h3><span class="ko">✗</span>« API commentaires »</h3><p style="font-size:14.5px">Puis « écran des commentaires », puis « base de données des commentaires ».</p><ul class="clean" style="font-size:13.5px;margin-top:8px"><li>Aucune ne se montre seule à un utilisateur.</li><li>Le jour 3 ne peut prototyper aucun parcours.</li><li>Les critères décrivent des composants, pas des comportements.</li></ul></div>
-<div class="card hl"><h3><span class="ok">✓</span>« Commenter un passage d’une page »</h3><p style="font-size:14.5px">Sélectionner un passage, écrire, voir son commentaire dans la marge.</p><ul class="clean" style="font-size:13.5px;margin-top:8px"><li>Démontrable seule, dans le périmètre de l’epic (C3).</li><li>Le jour 3 prototype un parcours complet.</li><li>Les critères décrivent ce que l’utilisateur observe.</li></ul></div>
+<p class="lead" style="margin-bottom:14px">Une story traverse toutes les couches et se montre seule en démo, comme une part de gâteau (Bill Wake, INVEST).</p>
+<div class="slices">
+<div class="card"><h3><span class="ko">✗</span>Découpage horizontal, par couches</h3>
+<div class="layers">
+<span class="ly">Écran</span><div class="band">Story 1 · « Écran des commentaires »</div>
+<span class="ly">API</span><div class="band">Story 2 · « API commentaires »</div>
+<span class="ly">Données</span><div class="band">Story 3 · « Base des commentaires »</div>
 </div>
-<div class="notebox" style="margin-top:16px">Test rapide : « Si seule cette story était livrée, qu’est-ce qu’un utilisateur verrait ? » Pas de réponse claire, pas de tranche verticale.</div>
+<p class="cap">Trois stories, aucune ne se montre seule à un utilisateur. Le jour 3 n’a aucun parcours à prototyper, et les critères décrivent des composants.</p></div>
+<div class="card hl"><h3><span class="ok">✓</span>Découpage vertical, par tranches</h3>
+<div class="vgrid">
+<span></span><span class="hd on">Story 1 · Commenter un passage</span><span class="hd">Story 2 · Répondre et résoudre</span><span class="hd">Story 3 · Assigner</span>
+<span class="ly">Écran</span><span class="c on"></span><span class="c"></span><span class="c"></span>
+<span class="ly">API</span><span class="c on"></span><span class="c"></span><span class="c"></span>
+<span class="ly">Données</span><span class="c on"></span><span class="c"></span><span class="c"></span>
+</div>
+<p class="cap">Chaque story traverse l’écran, l’API et les données. « Commenter un passage » se démontre seule, dans le périmètre (C3), et ses critères décrivent ce que l’utilisateur observe.</p></div>
+</div>
+<div class="notebox" style="margin-top:14px">Test rapide : « Si seule cette story était livrée, qu’est-ce qu’un utilisateur verrait ? » Pas de réponse claire, pas de tranche verticale.</div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
@@ -566,96 +647,83 @@ body.fs #bar:hover{opacity:1}
 <li>La question du test rapide est un bon indice à donner aux participants bloqués à l’exercice 3.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Le résultat d’un bon découpage, c’est une tranche verticale, jamais une couche technique. Une story traverse toutes les couches et peut se montrer seule en démonstration, comme une part de gâteau. C’est l’image de Bill Wake.</p>
-<p>À gauche, le mauvais exemple : « API commentaires », puis « écran des commentaires », puis « base de données ». Aucune de ces trois stories ne se montre seule à un utilisateur, et le jour 3 ne peut prototyper aucun parcours.</p>
-<p>À droite, le bon exemple : « Commenter un passage d’une page ». On sélectionne un passage, on écrit, on voit son commentaire dans la marge. Cette story se démontre seule, elle reste dans le périmètre de l’epic, et ses critères décrivent ce que l’utilisateur observe.</p>
-<p>Un agent découpe volontiers par couche, parce que c’est ce qu’il voit dans le code. C’est pourquoi votre skill devra l’interdire explicitement. Retenez le test rapide : si seule cette story était livrée, qu’est-ce qu’un utilisateur verrait ? S’il n’y a pas de réponse claire, ce n’est pas une tranche verticale.</p>
+<ul>
+<li>Un bon découpage donne des tranches verticales.</li>
+<li>À gauche, par couches : écran, API, données. Rien ne se montre seul.</li>
+<li>À droite, par tranches : chaque story traverse les trois couches.</li>
+<li>« Commenter un passage » se démontre seule, dans le périmètre.</li>
+<li>Un agent découpe volontiers par couche : votre skill doit l’interdire.</li>
+<li>Test rapide : si seule cette story était livrée, que verrait un utilisateur ?</li>
+</ul>
 </aside>
 </section>
 
-<!-- 10 · AC exemples clés -->
+<!-- 11 · Peu de critères, mais vérifiables -->
 <section class="slide" data-section="Exposé" data-time="00:15">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 9/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
-<div class="eyebrow">Critères d’acceptation · exemples clés</div>
+<div class="eyebrow">Acceptance Criteria · Gherkin</div>
 <h2>Peu de critères, <span class="em">mais vérifiables</span></h2>
-<p class="lead" style="margin-bottom:12px">Numérotés AC-N, un seul Given / When / Then, des valeurs concrètes, un cas nominal et un cas d’erreur ou de droits, <strong>5 au plus</strong>. Le texte est en français, les mots-clés en anglais.</p>
-<div class="grid" style="grid-template-columns:1fr 1.45fr;gap:18px;align-items:start">
+<div class="grid" style="grid-template-columns:1fr 1.4fr;gap:16px;align-items:start;margin-top:6px">
 <div class="grid" style="gap:12px">
-<div class="card"><span class="tag">Avant</span><p style="font-size:14px">« Le responsable peut assigner un commentaire facilement et l’assigné est prévenu rapidement. »</p><p class="small" style="margin-top:8px">Pas de numéro, pas de valeur concrète, « facilement » et « rapidement » invérifiables, notification hors de cette story (C5).</p></div>
-<div class="card soft" style="padding:12px 16px"><p style="font-size:13.5px">Plus de 5 critères ? La story contient plusieurs comportements : <strong>on redécoupe</strong> (C4). Les agents ont tendance à sur-spécifier (Böckeler, 2025).</p></div>
+<div class="card"><span class="tag">Gherkin, c’est quoi ?</span><p style="font-size:13.5px">Un langage structuré, lisible par tous, en trois mots-clés :</p>
+<div class="gk"><b>Given</b><span>le contexte de départ</span><b>When</b><span>l’action ou l’événement</span><b>Then</b><span>le résultat observable</span></div>
+<p class="small">Le texte est en français ; seuls les mots-clés restent en anglais.</p></div>
+<div class="card hl"><span class="tag">Pourquoi on l’utilise</span><ul class="clean" style="font-size:13.5px">
+<li><strong>Testable</strong> : chacun peut dire sans débat si le critère est respecté.</li>
+<li><strong>Partagé</strong> : le métier, le dev et la QA lisent le même texte.</li>
+<li><strong>Exploitable</strong> : exigence au jour 3, test au jour 4, lu tel quel par les agents.</li></ul></div>
 </div>
-<div class="codewrap"><div class="codebar">Après · US-04 · deux des quatre critères</div><pre style="font-size:12.5px;line-height:1.5;padding:10px 16px"><span class="kw">Scenario:</span> AC-1 · Le responsable assigne un commentaire à un membre
+<div class="grid" style="gap:10px">
+<div class="card" style="padding:12px 16px"><span class="tag">Avant</span><p style="font-size:13.5px">« Le responsable peut assigner un commentaire facilement et l’assigné est prévenu rapidement. »</p><p class="small" style="margin-top:4px">Pas de numéro, pas de valeur concrète, « facilement » et « rapidement » invérifiables (C5).</p></div>
+<div class="codewrap"><div class="codebar">Après · US-04 · deux des quatre critères</div><pre style="font-size:12px;line-height:1.5;padding:10px 16px"><span class="kw">Scenario:</span> AC-1 · Le responsable assigne un commentaire à un membre
   <span class="kw">Given</span> Léa, responsable de la page "Plan de lancement", voit un commentaire non assigné et Hugo a accès à la page
   <span class="kw">When</span> Léa assigne ce commentaire à Hugo
-  <span class="kw">Then</span> le commentaire affiche Hugo comme assigné et Hugo le retrouve parmi ceux qui lui sont assignés
+  <span class="kw">Then</span> le commentaire affiche Hugo comme assigné
 
 <span class="kw">Scenario:</span> AC-4 · Un lecteur seul ne peut pas assigner
   <span class="kw">Given</span> Sami a un accès en lecture seule à la page
   <span class="kw">When</span> Sami consulte un commentaire non assigné
-  <span class="kw">Then</span> aucune action d'assignation ne lui est proposée et il peut toujours y répondre</pre></div>
+  <span class="kw">Then</span> aucune action d'assignation ne lui est proposée</pre></div>
+<p class="small">Numérotés AC-N, un seul Given / When / Then, des valeurs concrètes, un cas nominal et un cas d’erreur ou de droits, <strong>5 au plus</strong> : au-delà, on redécoupe (C4).</p>
+</div>
 </div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>2 min. Lire AC-1, puis montrer qu’AC-4 couvre un <strong>refus de droits</strong> : c’est le cas le plus souvent oublié.</li>
-<li>On écrit en Gherkin parce que le jour 4 le lit déjà. Chaque AC-N devient une exigence au jour 3 et un test au jour 4.</li>
-<li>Adzic : quelques exemples clés valent mieux que des dizaines de scénarios. Un scénario rédigé n’est pas un test exécuté.</li>
+<li>2 min. Commencer par Gherkin : un langage structuré, lisible par tous (Given, When, Then), puis pourquoi on l’utilise.</li>
+<li>Lire AC-1, puis montrer qu’AC-4 couvre un <strong>refus de droits</strong> : c’est le cas le plus souvent oublié.</li>
+<li>Chaque AC-N devient une exigence au jour 3 et un test au jour 4. Adzic : quelques exemples clés valent mieux que des dizaines de scénarios ; un scénario rédigé n’est pas un test exécuté.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Venons-en aux critères d’acceptation. La consigne tient en une phrase : peu de critères, mais vérifiables. Ils sont numérotés AC-N, avec un seul Given, When, Then, des valeurs concrètes, un cas nominal et un cas d’erreur ou de droits, et cinq au plus. Le texte est en français, les mots-clés restent en anglais.</p>
-<p>Regardez l’exemple « avant » : « Le responsable peut assigner un commentaire facilement et l’assigné est prévenu rapidement. » Il n’y a ni numéro, ni valeur concrète, « facilement » et « rapidement » ne se vérifient pas, et la notification sort du cadre de cette story.</p>
-<p>Dans la version « après », je lis le premier critère. Léa, responsable de la page « Plan de lancement », voit un commentaire non assigné, Hugo a accès à la page, Léa assigne le commentaire à Hugo, et Hugo le retrouve parmi ceux qui lui sont assignés. Le quatrième critère couvre un refus de droits : un lecteur seul ne peut pas assigner. C’est le cas le plus souvent oublié.</p>
-<p>Si vous dépassez cinq critères, la story contient plusieurs comportements : on redécoupe. On écrit en Gherkin parce que le jour 4 le lit déjà : chaque AC-N devient une exigence au jour 3 et un test au jour 4. Et rappelez-vous qu’un scénario rédigé n’est pas un test exécuté.</p>
+<ul>
+<li>Les critères d’acceptation s’écrivent en Gherkin.</li>
+<li>Gherkin : un langage structuré, lisible par tous. <strong>Given</strong> le contexte, <strong>When</strong> l’action, <strong>Then</strong> le résultat.</li>
+<li>Pourquoi : des critères testables, partagés entre métier, dev et QA.</li>
+<li>Exploitables tels quels : exigence au jour 3, test au jour 4, lus par les agents.</li>
+<li>Avant : « facilement », « rapidement », invérifiables.</li>
+<li>Après : AC-1 le cas nominal, AC-4 un refus de droits, le plus souvent oublié. Cinq au plus.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 11 · Contrôles agent -->
+<!-- 12 · Une story prête, c’est quoi ? -->
 <section class="slide" data-section="Exposé" data-time="00:15">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 10/11 · <b>00:00–00:20</b></span></header>
 <div class="s-body">
-<div class="eyebrow">Les contrôles C1 à C10 · l’outil pour rendre une story Ready</div>
-<h2>Rien d’implicite, rien d’inventé, <span class="em">des liens explicites</span></h2>
-<div class="cgrid" style="margin:8px 0 14px">
-<div><b>C1</b>Lien au résultat visé</div><div><b>C2</b>Persona et source</div><div><b>C3</b>Tranche verticale</div><div><b>C4</b>5 AC au plus</div><div><b>C5</b>Exemples clés</div>
-<div class="hl"><b>C6</b>Rien d’implicite</div><div class="hl"><b>C7</b>Rien d’inventé</div><div class="hl"><b>C8</b>Liens et identifiants</div><div class="sig"><b>C9</b>Sobriété · signalé</div><div class="sig"><b>C10</b>Dépendances · signalé</div>
-</div>
-<table style="font-size:13.5px"><thead><tr><th>Contrôle</th><th>Dans la story</th><th>Réécrit</th></tr></thead><tbody>
-<tr><td class="k">C6</td><td>« Les droits habituels s’appliquent. »</td><td>« Un lecteur seul peut commenter mais pas assigner (décision PO du 08/12). » État vide : « aucun membre assignable ».</td></tr>
-<tr><td class="k">C7</td><td>« Le commentaire est traité sous 48 h. »</td><td>Indicateur : taux de résolution des commentaires assignés · Cible : <strong>à préciser</strong>.</td></tr>
-<tr><td class="k">C8</td><td>« Voir la story de Paul », critères AC-1, AC-2, AC-4.</td><td>« Dépend de US-02 », epic en champ parent, titre « US-04 · … », critères AC-1 à AC-4 sans trou.</td></tr>
-</tbody></table>
-<p class="small" style="margin-top:10px">C1 à C8 décident du label ; C9 et C10 sont signalés sans bloquer. Grille complète et sources : guide participant, section Référentiel.</p>
-</div>
-<footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
-<aside class="notes"><ul>
-<li>1 min 30. Les dix contrôles viennent d’un état de l’art (Cagan, Torres, Wake, Pichler, Adzic, Jeffries, GitHub Spec Kit, Böckeler, Anthropic). Ils sont dans le guide, avec leurs sources.</li>
-<li>C6 : l’agent n’a que le texte, ce qui n’est pas écrit n’existe pas. C7 : 48 h n’est écrit nulle part dans l’epic. C8 : « la story de Paul » ne veut rien dire pour un agent ; une clé, un numéro US-NN, oui.</li>
-<li>Ce sont des lignes directrices, pas une barrière : Cohn et Scrum.org mettent en garde contre une DoR qui bloque.</li>
-</ul></aside>
-<aside class="teleprompter" hidden aria-hidden="true">
-<p>Voici l’outil pour rendre une story Ready : dix contrôles qui disent si elle est exploitable par un agent. Ils viennent d’un état de l’art, avec ses sources dans le guide participant. Le fil conducteur : rien d’implicite, rien d’inventé, des liens explicites.</p>
-<p>Trois exemples. Contrôle C6, rien d’implicite : « les droits habituels s’appliquent » ne dit rien à un agent, qui n’a que le texte. On écrit à la place qu’un lecteur seul peut commenter mais pas assigner. Contrôle C7, rien d’inventé : « traité sous 48 heures » n’est écrit nulle part dans l’epic, donc la cible reste « à préciser ». Contrôle C8, des liens et des identifiants : « la story de Paul » ne veut rien dire pour un agent, alors qu’une clé, un numéro US-NN et des critères AC-1 à AC-4 sans trou, oui.</p>
-<p>Les contrôles C1 à C8 décident du label de la story. Les contrôles C9 et C10 sont signalés, sans bloquer. Ce sont des lignes directrices, pas une barrière : Mike Cohn et Scrum.org mettent d’ailleurs en garde contre une définition de « prête » qui bloque le travail.</p>
-</aside>
-</section>
-
-<!-- 12 · Prête ou brouillon -->
-<section class="slide" data-section="Exposé" data-time="00:15">
-<header class="s-top"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABlCAMAAAALWMqpAAAAYFBMVEX///////7//v7+/v7//f39/f38/Pz7/Pv79/jt5ufaztDJtLjQk5z5YnVxcHT3UWVZWF1YV1xXVltWVVtWVVpVVVlTUldPTVP4SmD4SV/4SF/4SF74RFr4PlV0RlBIR0wTHDolAAAM2ElEQVR42u2dibKrOA5AaQwEzBJgEpYOqfz/X44Wb4BJSO7tN0tQVfe7gDHmRJJlYUMQHHLI/46EkZWDxtvswnC2I8RdB5id8PiPVBrJ1LGD4U56mSzKsrwbmWArl+nB8CU+Be9M1AYjI2EEiKiKh0d8gi+VBcCbiN14s0IYp+k+KIYHrbUgvuI8oeKNLjsr4zjcgGEhwYoPQ16qX4j47tM4+OFphsNwA1uW0aGEK/VDfM/pGXOe7mV6KOHc+2XlTnyMEAz58IQz9QMke/ERwtu9zA6Cmh+p3+0tGYf7reC45+vtN5Dn99TPKGERHkoIBIq31c8o4WHGxO8D9VNKeD9/O0Hi90rTrKwITl9OcA+/22TldhB8n99QWhkOgm/b71SmVsrJa8Vfmp+JAvm6/0CA9gwPQOhJyu9UwTDKzq/jFwQYRiFKFHoBAsHiKwlGQfnaAbIGhiri9gO8/X3/Rje4qwPZB3C8Dd9HMAyzYRp/ByC6wa/rR/YZ8E6AQFB+mQruNODdAKcyCb/LgNPzNP4ewK9Twd0KuBcgFosOBfwc4JepYBTuVcDdAEkFv8UNhgEo4O13AX6VCsIgeHcO+g2Au4fEAuX/twsZaVqHzqAuAQ7juJVgheHIf8qGExTx5yw4O9/GTXoTTSzSGdQFwPu0kA9yCmmGkv4vK2C+oYAj0JvOZSFlxgKaagECwmwphbVpytu8VsEkyB9td3nIIP6l+xFBWlQgWfCHdDCKNiwY8J0L6apGNs0ArkXOakqDfQDrS/O7ALtH3z9yqPsPiTcIHMf7OU+D2dzotJxmAKOluAD39cP/CMD6Utd99YcAogv0JZanqUgRUTjvbZ5pYBTMARb/MYBdWz/+FMBoYXea3yBX83cx3tkPcHxu7f9HAD0ukB+uhWtlHd4AeDs/AyhYTmIBUMQJSyxsMc+Zi9KqOO4RCiDU7Z4rTEHhVJVYid39tmIIiIRbbvVDh+tweJw2csoQuOwGCDacb9kwNM92PC5A4TbP3pHYqibwFT8pDfQepI2NGzA/wlOVi5enewBu+H/U1ncAbjlBYcI/kLy3AAVNy2bBxRRJwGU8geNpXprCBawXjyHAvsqcc+FIlnPBHGJOHWWneicfMOjgNGkPUCvNlpwDhoHwCuDmnSMhF2A4lyjcp4FxkOZV1V2sKIAx3GXdP1i6S5UGono0l0snra4laPNXPOGE1ejSj76CmAGUo+obt2LojGPUVFl1qmjfVbn2v8XDnA8HGrwgtiLv20tnD3SX68WW6+YRpqcPGafzPATGQEYRyp5p4F8rDfROGBRBVmGrVgDhQP3omprlcnnAnWb1FY5WgWPNVd+2XZXGWA2ompK2e8CdJV6AMZJqVcVNCwiJFAKsrTRwwRQcJO2+tPYAVWS22h4amzwDuFDAGYT05gJM0rnM4kD8Ibz84qzqoR26UY0GKERW97C/aanF7QW2MgTSdnWqPX8sJKhHjWEyVqNLt82FrBYB1i3Da0EwHIzjv4BIc2kaVbKpOcpmUho1nIWOM1aBgZJW18YbWEUNOmg7ojXAhQJGeqESy3wsvJTzInMTeQ2Ym90qs+hbBRDMDw+AgqD0HRKsRA4aVdthBd1de+0ywdU0XLrr6f6LAOq4snLT7isgOQUStbLpqWgPJYErOgUEyMXU9aBMFsQaIO9/XFtb3YPUu3ZHOWuAcwXECb+Ds8hrdzJhSwPBTtsW8XVdRU65gpazS5N4D1fl/XPoCQCmPMFxUEH1m6OWYg9RBAKNG02UBuqyonNBY1Un0nZ6AB8kSYX9FDhJU5JVLQicYTxdrwE0GuBVVUz7uVGyqHr86eF3DZ4BlNZq4fBwv9lFXsPTdNY8oeUHqH/fR64yMDqM4Yiw7ZWHD7h3zkktax3mxFQcNgVVQzrHUpGmSroEAcxmgTXctN5Bv4hrhSqc6pTL1AAzu99u5fSzVk86EbRgm28Jsmm23GF3QvWJD6zQiLqc83ZpogNpEcOd4R2cYo5j1WYGfSD8e2KAJ/KJ4OyVc8zihONxdI0NaGbCgTQAFHgkFsAD2CJQCqxPijz9InCZk5I0KPpmDhBOFvEJ90PNEqtLEn1Z06utAA730njAMEzLJd4fA8ReFBuakArYoRzdNzQ0OcUkQpUDR4U3kAmOc7RLTCu+Xx37Ct7GoYcCqOJlugIcUfWe4pyBcNzkCBdzNZAaGFMDuTz0YQuf7ANoXaCvh/khQLBBcuiViBdjYf6jz5Y3JMjGwbJjDtHg9H9BF4IdQ93nOkAkjaTiS4ABetHGHZiQamO3H2MkTZ4Y/WP+aHwAgxlAcCEvAdpRSBiWPwLo6YWXyYMVwDxj7y9hiKJuiAI/6kbiGDCh4zupGzERGZs09iKxFyC4QN2ryFoBhEvWvQmvu7UP/AjgOBmA9Lhu/F0NfAEQwoVeC/d+gXZa0OaY9A56FnFa3ogwvUjiA+jW21PvDT4DAsnOhNc27v4xQJNHgBBmSegdgN6RyEuAbaMFIztKi2bNFVUohluryKxP0DN4AeJ9bgC8NLOK8YIQSLbOGKP5CKBnLGyepmH+70cAPWPhlwCvMwFrhQBb9YMY+3VGF98F6NTaXR4YMbYYkF7tWLj9BKAnG+MCXI+T39LADwDWM8k59KbYF4JnLHJtMsoOvGnCrVttW7ECAqa20mkWFTa9DTD8pzTw70m+DRAa6j7l41A7xpDl0vHAmGI9cyOLTqR71om4QidgTNzJV2HMK4DLjPSv+UDqQ8ItgPkmwEVxbjUHX9h4JCPWN6LjQF8YU7NqzbPaJh49caKZIvrPAMoFwF/qhf3PRBLuSPvKA5CdGA8thJO4pwEwDqCYUUoBoVSdtM7SBFuBdJCoOHBZLwPUgWTyqQYun8r9Why4mZZVv3ycqIGBHonw2C0P1EiEhyMqiar8FfbLbLUcOHcV6A9pGSYO2xrDbQYIFQk19KD8DWbE3IptO9ReashnnUiwAOiORPKfANx4Llwp3Vk8ExEnUpxa+jJgqIKcVVJ5GdXrPnJlj7HpQzTAynVubtrB+SEp8v6hD1zOTMBpVaE78/LjsbB/ZkLMzQObUu+RIsulbEyB+ZeuKaT7kimhDPTRcKRbsGUmBB665FzCdiIxZ8ODfAaIJVUdadZeKYXi1CvtD2l2rZIJewGCExw3sjF47DZ8BHBrbgx6L0pCm4GBSqiCFYKjAwp2yGDmZ3A3crmYG+EkVYPpwx4nwlCms+auKYlVYlbVkQX4yzgXhH16gGNKcUM+C2OCZGbD0Iu4+cB8ujvz24bdADddIOeUnZGB5oK6CVt2KNKgT0vUo8SKs8rUhTBB2V+RC4HB8+oHHBRGx80FMpF1Xe0OReoOBziyuzSLAcpnPnBlw/OMtCwnO79tuu/3gRvzAwWEdY8rRrMoPJBq+aESGHGvDvB+09BYPf8x4Q9rJSCsgQf+13Q9PyqCK5xABbl6OAUzq3lHJdWeGgFinhCfSdFO2w4GiK1oDEDcsgBpaw5wEcjgM5HIUdAIH4mctfx8hipYX16rBIh61ljXKj1Hzyl7s7/XgTJEMjTmujqJZNChqjbVdDBqMWEPRN6mFoqts6JRJXnYhuFPcsrr7qGfqah2EEB+2mk1ELesBkJFi144mkcrC+OjP6M00fGmQ/bDOdL0lDvPK5IcJUu1ogX6AO83EwrAYnGHdB/JxlRPUVdVXeTyZB94w7/S1EJpMCpZ1bre/KRibJkX1awdqblUnupnOHwoEKutjcHIuFx17l/49pNZ+rHSlFD4D3gmV/hmXcT6//HikFjWItQTlfkFuYcPPe14c4bbYp2Iz/zM9IN9AF9NDsTJOu58ZnsDsTqwmsgT+2b2CLUrXh6JTS3ClBSmmsQWi4N1O+ZlxGzKtfBNwF6Oh59MC9qngV+2UmmlguNtej279Fgr92SWJXCRr97t+XS5a5l82YLhKCoXBKf8xRtmn2ng9HVL1mny6TgjiG/CCp68LfrZivUvfO3EaqbvONzPRaam4oce2XprB84P/sb34K0X/a/XiQQv57by+ojsGwF63htDK5XKspDZhhzvjZmrYDb9vXwEMoy4Vm46+2U8HOBTN2hWa46TX/wOMP3a18Nvr3sd/eLll4XH++8+luMNjD95A+jBTxG8faqExztUmeDteIvvD6OZj98jfbwOXhF834xx4CePb7NogvQu/eE99Suz43sOdlSHr9PfjXAEfLQ8+yDnKqHciZDwFcf3RJZKGGqEr75ogx8Fyg718yihQjgNGxBH/h4QJQ2Pj6NtIqTvUvFiuXH+Ua/bBApaYr7wwPfEFQaRlGq5pv2wHG0OJa3KP/A9R6i+bChxMbBZ9EofNsyMmh7ygqFilC4/rRke9HYzjNxJHfxx16PffT++Pj4vfMgh/03yb8G9D6aFwpFfAAAAAElFTkSuQmCC" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 11/11 · <b>00:00–00:20</b></span></header>
-<div class="s-body">
-<div class="eyebrow">Le contrat avec le jour 3 · la Definition of Ready (DoR), ou définition de « prête »</div>
-<h2>Prête ou brouillon : <span class="em">la DoR guide, elle ne bloque pas</span></h2>
-<div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start;margin-top:6px">
+<div class="eyebrow">Definition of Ready (DoR) · la définition de « prête »</div>
+<h2>Une story prête, <span class="em">c’est quoi ?</span></h2>
+<p class="lead" style="margin-bottom:12px">La DoR est un <strong>accord d’équipe</strong> : une liste courte de ce qu’une story doit contenir avant d’être prise, vérifiable sur le seul texte. Elle guide, elle ne bloque pas.</p>
+<div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
 <div class="dor">
-<div class="key"><b>1</b>Récit et persona précis (C2)</div>
-<div><b>5</b>De 1 à 5 AC Gherkin, nominal et erreur ou droits (C4, C5)</div>
-<div class="key"><b>2</b>Source du besoin (C2)</div>
-<div class="key"><b>6</b>Règles, droits et états écrits (C6)</div>
-<div class="key"><b>3</b>Critère de réussite de l’epic et indicateur (C1)</div>
-<div class="key"><b>7</b>Rien d’inventé, aucune question bloquante (C7)</div>
-<div><b>4</b>Tranche verticale, dans le périmètre (C3, C4)</div>
-<div><b>8</b>Liens et identifiants : parent, US-NN, AC-N (C8)</div>
+<div class="key"><b>1</b>Un récit et un persona précis</div>
+<div><b>5</b>De 1 à 5 critères Gherkin, nominal et erreur ou droits</div>
+<div class="key"><b>2</b>La source du besoin</div>
+<div class="key"><b>6</b>Les règles, les droits et les états écrits</div>
+<div class="key"><b>3</b>Un critère de réussite de l’epic et son indicateur</div>
+<div class="key"><b>7</b>Rien d’inventé, aucune question bloquante</div>
+<div><b>4</b>Une tranche verticale, dans le périmètre</div>
+<div><b>8</b>Les liens et identifiants : parent, US-NN, AC-N</div>
 </div>
 <div class="grid" style="gap:12px">
 <table><thead><tr><th>Label</th><th>Signification</th></tr></thead><tbody>
@@ -667,56 +735,95 @@ AND reporter = currentUser()
 AND labels = prete</pre></div>
 </div>
 </div>
-<div class="notebox" style="margin-top:14px">Le label est décidé <strong>à froid</strong> par le contrôleur-publieur, qui ne lit que le texte de la story, comme l’agent du jour 3. Une story ne porte jamais les deux labels, et aucune estimation.</div>
+<div class="notebox" style="margin-top:14px">Le label est décidé <strong>à froid</strong> par le contrôleur-publieur, qui ne lit que le texte, comme l’agent du jour 3. Jamais les deux labels, jamais d’estimation. Chaque point s’appuie sur un contrôle : c’est la slide suivante.</div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>1 min 30, fin de l’exposé vers 00:20. Ne pas lire les 8 points : pointer ceux en rose, que la story floue de la slide 4 ratait tous.</li>
+<li>1 min 30. D’abord la notion : un accord d’équipe, court, vérifiable sur le texte, qui guide sans bloquer (Cohn, Scrum.org).</li>
+<li>Ne pas lire les 8 points : pointer ceux en rose, que la story floue de la slide 4 ratait tous.</li>
 <li>Cette requête est le test de sortie du bilan : chacun la lancera à 02:00 et doit obtenir au moins une story.</li>
-<li>Transition : « Voyons maintenant la chaîne qui applique tout cela. »</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Dernière slide de l’exposé : le contrat avec le jour 3, c’est-à-dire la définition de « prête », ou DoR. Je ne lis pas les huit points. Je vous montre seulement ceux en rose, que la story floue de tout à l’heure ratait tous.</p>
-<p>Deux labels sont possibles. « prete » veut dire que les huit points sont satisfaits : la story part au jour 3. « brouillon » veut dire que la story est publiée quand même, avec ses points à clarifier. La définition de « prête » guide, elle ne bloque pas.</p>
-<p>Le label est décidé à froid par le contrôleur-publieur, qui ne lit que le texte de la story, exactement comme l’agent du jour 3. Une story ne porte jamais les deux labels, et jamais d’estimation.</p>
-<p>Gardez cette requête en tête : c’est le test de sortie. À 02:00, chacun la lancera dans Jira et devra obtenir au moins une story. Voyons maintenant la chaîne qui applique tout cela.</p>
+<ul>
+<li>La Definition of Ready : quand une story est-elle prête ?</li>
+<li>Un accord d’équipe, une liste courte, vérifiable sur le seul texte.</li>
+<li>Huit points. Je ne les lis pas : regardez ceux en rose, que la story floue ratait tous.</li>
+<li><strong>prete</strong> : les huit points sont satisfaits, la story part au jour 3.</li>
+<li><strong>brouillon</strong> : publiée quand même, avec ses points à clarifier. La DoR guide, elle ne bloque pas.</li>
+<li>Cette requête sera notre test de sortie, à 02:00.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 13 · Trois briques -->
+<!-- 13 · Dix contrôles, une question chacun -->
+<section class="slide" data-section="Exposé" data-time="00:15">
+<header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exposé · 11/11 · <b>00:00–00:20</b></span></header>
+<div class="s-body">
+<div class="eyebrow">Nos contrôles · l’outil pour rendre une story Ready</div>
+<h2>Dix contrôles, <span class="em">une question chacun</span></h2>
+<p class="lead" style="margin-bottom:14px">Le contrôleur-publieur se pose ces dix questions sur le seul texte de la story. Fil conducteur : rien d’implicite, rien d’inventé, des liens explicites.</p>
+<div class="cgrid q"><div><b>C1</b><span>Lien au résultat</span>Cite-t-elle un critère de réussite de l’epic ?</div><div><b>C2</b><span>Persona et source</span>Qui, précisément, et d’où vient le besoin ?</div><div><b>C3</b><span>Tranche verticale</span>Se montre-t-elle seule, dans le périmètre ?</div><div><b>C4</b><span>Taille</span>Cinq critères au plus ?</div><div><b>C5</b><span>Exemples clés</span>Des critères Gherkin concrets, nominal et erreur ?</div><div class="hl"><b>C6</b><span>Rien d’implicite</span>Règles, droits et états sont-ils écrits ?</div><div class="hl"><b>C7</b><span>Rien d’inventé</span>L’inconnu reste-t-il « à préciser » ?</div><div class="hl"><b>C8</b><span>Liens et identifiants</span>Parent, US-NN, AC-N sans trou ?</div><div class="sig"><b>C9</b><span>Sobriété · signalé</span>Aucune solution technique imposée ?</div><div class="sig"><b>C10</b><span>Dépendances · signalé</span>Dépendances et hypothèses écrites ?</div></div>
+<div class="legend"><span><strong>C1 à C8</strong> décident du label <span class="label prete">prete</span> ou <span class="label brouillon">brouillon</span></span><span><strong>C9 et C10</strong> sont signalés, sans bloquer</span><span>Des lignes directrices, pas une barrière</span></div>
+<div class="expected" style="margin-top:14px"><strong>Un exemple</strong><p>« Le commentaire est traité sous 48 h » : ce délai n’est écrit nulle part dans l’epic. C7 demande donc d’écrire « Cible : <strong>à préciser</strong> ». Grille complète et sources : guide participant, chapitre « Comment affiner et rendre nos US Ready ».</p></div>
+</div>
+<footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
+<aside class="notes"><ul>
+<li>1 min 30, fin de l’exposé vers 00:20. Une ligne par contrôle, sans les détailler : ils sont dans le guide, avec leurs sources (Cagan, Torres, Wake, Pichler, Adzic, Jeffries, GitHub Spec Kit, Böckeler, Anthropic).</li>
+<li>Un seul exemple, C7 : « 48 h » n’est écrit nulle part dans l’epic, donc la cible reste « à préciser ».</li>
+<li>Transition : « Voyons maintenant la chaîne qui applique tout cela. »</li>
+</ul></aside>
+<aside class="teleprompter" hidden aria-hidden="true">
+<ul>
+<li>Pour y arriver : dix contrôles, une question chacun.</li>
+<li>Le contrôleur-publieur se les pose à froid, sur le texte seul.</li>
+<li>C1 à C8 décident du label ; C9 et C10 sont signalés.</li>
+<li>Rien d’implicite, rien d’inventé, des liens explicites.</li>
+<li>Exemple : « traité sous 48 h » n’est pas dans l’epic, donc la cible reste « à préciser ».</li>
+<li>Des lignes directrices, pas une barrière. Voyons la chaîne qui applique tout cela.</li>
+</ul>
+</aside>
+</section>
+
+<!-- 14 · Trois briques, trois concepts agentiques -->
 <section class="slide" data-section="Démo" data-time="00:20">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Démo · <b>00:20–00:30</b></span></header>
 <div class="s-body">
 <div class="eyebrow">La chaîne que vous allez construire</div>
 <h2>Trois briques, <span class="em">trois concepts agentiques</span></h2>
-<p class="lead">Ce sont des fichiers texte dans <span class="ic">.cursor/</span>, réutilisables en mission. Une <em>rule</em> est une consigne permanente, une <em>skill</em> une méthode que l’agent suit pas à pas, un <em>subagent</em> un agent lancé à part avec sa propre mission.</p>
+<p class="lead" style="margin-bottom:14px">Ce sont des fichiers texte dans <span class="ic">.cursor/</span>, réutilisables en mission. Une <em>rule</em> est une consigne permanente, une <em>skill</em> une méthode que l’agent suit pas à pas, un <em>subagent</em> un agent lancé à part avec sa propre mission.</p>
 <div class="pipe">
-<div class="st"><span class="tag">Rule</span><h3>us-redaction</h3><p>Rédiger en français, garder les mots-clés Gherkin en anglais, ne rien inventer, ne rien estimer.</p><p class="small" style="margin-top:8px">Une consigne toujours présente, sans qu’on ait à l’appeler.</p></div>
-<div class="ar">→</div>
-<div class="st"><span class="tag">Skill</span><h3>refinement-us</h3><p>Elle lit l’epic, propose et justifie le découpage, affine story par story et attend votre GO.</p><p class="small" style="margin-top:8px">Une méthode en étapes, l’humain dans la boucle.</p></div>
-<div class="ar">→</div>
-<div class="st po"><span class="tag">Décision humaine</span><h3>GO du PO</h3><p>Vous tranchez le découpage, chaque règle, et ce qui part.</p></div>
-<div class="ar">→</div>
-<div class="st"><span class="tag">Subagent</span><h3>jira-story-publisher</h3><p>Ne reçoit que le texte. Il contrôle à froid, décide du label, montre un aperçu puis publie, et une relance ne crée pas de doublon.</p><p class="small" style="margin-top:8px">Un contexte isolé, un contrat d’entrée et de sortie, aucune publication en double.</p></div>
+<div class="st"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="tag">Rule</span><h3>us-redaction</h3><p>Rédiger en français, garder les mots-clés Gherkin en anglais, ne rien inventer, ne rien estimer.</p><p class="small" style="margin-top:8px">Une consigne toujours présente, sans qu’on ait à l’appeler.</p></div>
+<div class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="st"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h6a3.5 3.5 0 0 1 0 7h-4a3.5 3.5 0 0 0 0 7h6"/></svg></span><span class="tag">Skill</span><h3>refinement-us</h3><p>Elle lit l’epic, propose et justifie le découpage, affine story par story et attend votre GO.</p><p class="small" style="margin-top:8px">Une méthode en étapes, l’humain dans la boucle.</p></div>
+<div class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="st po"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 11l2 2 4-4"/></svg></span><span class="tag">Décision humaine</span><h3>GO du PO</h3><p>Vous tranchez le découpage, chaque règle, et ce qui part.</p></div>
+<div class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+<div class="st"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r="1.1"/><circle cx="14.5" cy="13" r="1.1"/><path d="M9.5 16.3h5"/></svg></span><span class="tag">Subagent</span><h3>jira-story-publisher</h3><p>Ne reçoit que le texte. Il contrôle à froid, décide du label, montre un aperçu puis publie, et une relance ne crée pas de doublon.</p><p class="small" style="margin-top:8px">Un contexte isolé, un contrat d’entrée et de sortie, aucune publication en double.</p></div>
 </div>
-<div class="grid g2" style="margin-top:16px">
+<div class="grid g2" style="margin-top:12px">
 <div class="card soft"><h3>Pourquoi un subagent pour contrôler ?</h3><p style="font-size:14px">Il travaille dans un contexte séparé : il ne connaît pas votre échange. Il lit la story comme l’agent du jour 3. Une décision restée dans le chat, il ne la voit pas.</p></div>
 <div class="card soft"><h3>Bonus pour les plus rapides</h3><p style="font-size:14px"><span class="ic">/publier</span> : une commande qui lance un publieur par story, en parallèle, sans jamais deux publieurs sur la même story.</p></div>
 </div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>1 min. Message clé : <strong>la skill porte la conversation, le subagent une exécution isolée</strong>.</li>
+<li>45 s. Message clé : <strong>la skill porte la conversation, le subagent une exécution isolée</strong>.</li>
 <li>L’isolement est une force pour le contrôle : ce que la skill ne lui transmet pas n’existe pas pour lui.</li>
 <li>Ordre de construction : rule (ex. 1), skill (ex. 2), affiner avec sa skill (ex. 3), contrôleur-publieur (ex. 4).</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Passons à la démonstration. Nous allons construire une chaîne de trois briques, qui correspondent à trois concepts agentiques. Ce sont de simples fichiers texte dans le dossier .cursor, réutilisables en mission.</p>
-<p>Une rule est une consigne permanente, toujours présente sans qu’on l’appelle : ici, rédiger en français, garder les mots-clés Gherkin en anglais, ne rien inventer et ne rien estimer. Une skill est une méthode que l’agent suit pas à pas, avec l’humain dans la boucle : elle lit l’epic, propose et justifie le découpage, affine story par story et attend votre GO. Un subagent est un agent lancé à part, avec sa propre mission : il ne reçoit que le texte, contrôle à froid, décide du label, montre un aperçu, puis publie, et une relance ne crée pas de doublon.</p>
-<p>Le message clé : la skill porte la conversation, le subagent une exécution isolée. Cet isolement est une force pour le contrôle : ce que la skill ne lui transmet pas n’existe pas pour lui.</p>
-<p>On les construit dans cet ordre : la rule à l’exercice 1, la skill à l’exercice 2, l’affinage avec sa skill à l’exercice 3, puis le contrôleur-publieur à l’exercice 4. Et pour les plus rapides, il y a un bonus, la commande /publier.</p>
+<ul>
+<li>Trois briques : de simples fichiers dans <code>.cursor</code>.</li>
+<li>La rule : une consigne permanente. Français, rien d’inventé, aucune estimation.</li>
+<li>La skill : une méthode pas à pas, avec vous dans la boucle.</li>
+<li>Le GO : c’est vous, le PO, qui décidez de ce qui part.</li>
+<li>Le subagent : un contexte isolé. Il contrôle à froid et publie sans doublon.</li>
+<li>Ordre : rule, skill, affinage, publieur. Bonus : <code>/publier</code>.</li>
+</ul>
 </aside>
 </section>
+
+<!-- 15 · Trois briques, trois façons d’entrer dans le contexte -->
 <section class="slide" data-section="Démo" data-time="00:20">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Démo · <b>00:20–00:30</b></span></header>
 <div class="s-body">
@@ -735,21 +842,71 @@ AND labels = prete</pre></div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>1 min. Lire la ligne « Quand elle se charge », puis la règle pratique. Le reste du tableau sert de repère pendant les exercices : le guide participant le reprend en encarts.</li>
+<li>45 s. Lire la ligne « Quand elle se charge », puis la règle pratique. Le reste du tableau sert de repère pendant les exercices : le guide participant le reprend en encarts.</li>
 <li>Confusion fréquente : mettre la méthode d’affinage dans une rule. Elle serait chargée dans chaque conversation, même sans rapport avec les stories, et rien ne l’amènerait à s’arrêter pour attendre le PO.</li>
 <li>Ne pas montrer le contenu des briques de référence : chacun choisit la logique de sa skill.</li>
-<li>Minutage : la slide 14 et celle-ci prennent deux minutes ensemble ; la démonstration qui suit tient en huit minutes, jusqu’à 00:30.</li>
+<li>Minutage : les slides 14 à 16 prennent deux minutes ensemble ; la démonstration qui suit tient en huit minutes, jusqu’à 00:30.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Cette slide sert de repère pour choisir la bonne brique. Je ne la détaille pas en entier : le guide participant en reprend les éléments sous forme d’encarts. Je lis seulement la ligne « Quand elle se charge » : la rule se charge toujours, la skill selon sa description ou quand on tape son nom, le subagent sur délégation de l’agent principal, la commande quand on la tape.</p>
-<p>Retenez la règle pratique. Une consigne qui vaut partout et tient en une phrase va dans une rule. Un travail qui demande un dialogue avec vous va dans une skill. Un travail qui doit se faire sans le chat, d’un œil neuf ou en parallèle, va dans un subagent. Et quand vous voulez décider vous-même du moment, vous écrivez une commande.</p>
-<p>Une confusion fréquente : mettre la méthode d’affinage dans une rule. Elle serait alors chargée dans chaque conversation, même sans rapport avec les stories, et rien ne l’amènerait à s’arrêter pour attendre le Product Owner.</p>
-<p>Je ne montrerai pas le contenu des briques de référence : chacun choisit la logique de sa skill. Cette slide et la précédente tiennent en deux minutes, et la démonstration qui suit en huit, jusqu’à 00:30.</p>
+<ul>
+<li>Je ne lis qu’une ligne : quand chaque brique se charge.</li>
+<li>Rule : toujours. Skill : selon sa description. Subagent : sur délégation. Commande : quand on la tape.</li>
+<li>Partout, une phrase → rule. Un dialogue → skill. À froid ou en parallèle → subagent. Au moment choisi → commande.</li>
+<li>Piège fréquent : mettre la méthode d’affinage dans une rule.</li>
+</ul>
 </aside>
 </section>
 
+<!-- 16 · Ce que vous aurez à la fin de la journée -->
+<section class="slide" data-section="Démo" data-time="00:20">
+<header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Démo · <b>00:20–00:30</b></span></header>
+<div class="s-body">
+<div class="eyebrow">Votre projet Cursor du jour 1 · l’arborescence cible</div>
+<h2>Ce que vous aurez <span class="em">à la fin de la journée</span></h2>
+<p class="lead" style="margin-bottom:14px">Tout se passe dans le dossier <span class="ic">.cursor/</span> du projet ouvert au jour 1. Ce que le jour 1 y a mis reste en place ; le jour 2 y ajoute ses briques et cinq fichiers de référence.</p>
+<div class="grid" style="grid-template-columns:1.2fr 1fr;gap:18px;align-items:start">
+<div class="codewrap tree"><div class="codebar">votre-projet-du-jour-1/</div><pre>└── .cursor/
+    ├── rules/
+    │   └── <span class="w">us-redaction.mdc</span>          <span class="cm">ex. 1 · à écrire</span>
+    ├── skills/
+    │   └── refinement-us/
+    │       ├── <span class="w">SKILL.md</span>              <span class="cm">ex. 2 · à écrire</span>
+    │       └── references/           <span class="cm">ex. 1 · à copier du kit</span>
+    │           ├── definition-of-ready.md
+    │           ├── template-user-story.md
+    │           ├── grille-challenge.md
+    │           ├── exemple-bonne-us.md
+    │           └── exemple-mauvaise-us.md
+    ├── agents/
+    │   └── <span class="w">jira-story-publisher.md</span>   <span class="cm">ex. 4 · à écrire</span>
+    └── commands/
+        └── publier.md                <span class="cm">bonus</span></pre></div>
+<div class="grid" style="gap:12px">
+<div class="card hl"><span class="tag">À écrire vous-même</span><p style="font-size:14px">La rule <span class="ic">us-redaction.mdc</span>, la skill <span class="ic">SKILL.md</span> et le subagent <span class="ic">jira-story-publisher.md</span>.</p></div>
+<div class="card"><span class="tag">À copier depuis le kit</span><p style="font-size:14px">Les cinq fichiers de <span class="ic">references/</span> : DoR, modèle de story, grille C1 à C10 et deux exemples. Leurs noms exacts font foi.</p></div>
+<div class="card soft"><span class="tag">Bonus</span><p style="font-size:14px"><span class="ic">commands/publier.md</span> : un publieur par story, en parallèle.</p></div>
+<p class="small">Une rule ignorée ? Vérifiez l’extension <span class="ic">.mdc</span>. Une skill introuvable ? Son dossier doit porter le même nom que son champ <span class="ic">name</span>.</p>
+</div>
+</div>
+</div>
+<footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
+<aside class="notes"><ul>
+<li>30 s. Montrer où vit chaque brique dans le projet Cursor du jour 1 : pas de nouveau dossier, pas de clone du dépôt de l’atelier.</li>
+<li>Distinguer ce qu’on écrit (rule, SKILL.md, subagent) de ce qu’on copie (les cinq références du kit). Ne pas montrer le contenu des briques.</li>
+<li>Les deux erreurs les plus fréquentes : une rule en <code>.md</code> au lieu de <code>.mdc</code>, et un dossier de skill qui ne porte pas le nom de son champ <code>name</code>.</li>
+</ul></aside>
+<aside class="teleprompter" hidden aria-hidden="true">
+<ul>
+<li>Voici où tout cela vit : le dossier <code>.cursor</code> de votre projet du jour 1.</li>
+<li>À écrire vous-même : la rule, <code>SKILL.md</code>, le subagent.</li>
+<li>À copier du kit : les cinq fichiers de référence. Leurs noms exacts font foi.</li>
+<li>En bonus : la commande <code>publier</code>.</li>
+<li>Les slides 14 à 16 tiennent en deux minutes ; la démo en huit.</li>
+</ul>
+</aside>
+</section>
 
-<!-- 14 · Démo -->
+<!-- 17 · La chaîne complète, en huit minutes -->
 <section class="slide" data-section="Démo" data-time="00:20">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Démo · <b>00:20–00:30</b></span></header>
 <div class="s-body">
@@ -780,15 +937,18 @@ AND labels = prete</pre></div>
 <li><strong>Plan B</strong> si Jira ou le MCP ne répondent pas : aller jusqu’à l’aperçu, qui n’écrit rien, puis montrer la requête du jour 3 sur une capture.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Voici la démonstration, qui dure huit minutes. Observez ce que décide le Product Owner et ce que fait chaque brique. L’epic « Gestion des commentaires » ne sert qu’à la démo : ne la prenez pas pour vos exercices.</p>
-<p>Première étape : je choisis l’epic dans la liste de celles dont je suis le rapporteur, sans saisir aucune clé. Deuxième étape : la skill propose un découpage et dit quel pattern elle suit. Je demande « pourquoi ce découpage ? » pour montrer sa justification, et « traité » ou « résolu » reste à clarifier.</p>
-<p>Troisième étape : j’affine une story, US-04 « Assigner un commentaire ». Je réponds aux questions : un lecteur seul peut-il assigner, et quelqu’un sans accès ? Quatrième étape : contrôle avant le GO, puis GO explicite. Cinquième étape : aperçu du contrôleur-publieur, qui n’écrit rien. Si possible, je vous montre une story qui part en brouillon : c’est le contrôle à froid qui décide, pas la skill.</p>
-<p>Sixième étape : publication, puis relance sans doublon. Septième étape : la requête du jour 3 dans Jira AS2.</p>
-<p>À observer : le subagent ne voit pas le chat. S’il juge « à clarifier » un point que le Product Owner avait tranché à l’oral, c’est que la décision n’est pas écrite dans la story.</p>
+<ul>
+<li>Démo, huit minutes : regardez ce que décide le PO et ce que fait chaque brique.</li>
+<li>1. Choix de l’epic, sans clé. 2. Découpage justifié ; « traité » reste à clarifier.</li>
+<li>3. US-04 affinée : un lecteur seul peut-il assigner ?</li>
+<li>4. Contrôle avant le GO. 5. Aperçu, rien d’écrit. 6. Publication, puis relance sans doublon.</li>
+<li>7. La requête du jour 3 dans Jira AS2.</li>
+<li>À observer : un point « à clarifier » tranché à l’oral, c’est une décision non écrite.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 15 · Pause -->
+<!-- 18 · On souffle, puis on ouvre son espace. -->
 <section class="slide dark" data-section="Pause" data-time="00:30">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Pause et exercice 0 · <b>00:30–00:35</b></span></header>
 <div class="s-body"><div class="hero" style="grid-template-columns:1fr 1.05fr">
@@ -814,13 +974,17 @@ AND labels = prete</pre></div>
 <li>Un participant sans epic du jour 1 : plan B du guide formateur (epic minimale créée à la main). Jamais l’epic de démo ni celle d’un collègue.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Nous faisons une pause de trois minutes. Je lance le minuteur, avec la touche T. Profitez-en pour souffler, puis pour préparer votre espace de travail.</p>
-<p>Voici ce qu’il vous faut avant l’exercice 0 ; cochez chaque point quand il est prêt. Premièrement, Cursor ouvert sur votre projet du jour 1, en mode Agent : c’est dans ce projet que vous travaillez toute la journée. Deuxièmement, votre compte Jira de formation, celui de la connexion MCP : il sera le rapporteur de vos stories. Troisièmement, une de vos epics du jour 1, ouverte dans le projet Jira AS2, celle dont les critères de réussite sont les plus clairs, et surtout pas l’epic de démonstration. Quatrièmement, le produit à portée de main : l’application, sa page produit et son code sur GitHub. Cinquièmement, le guide participant ouvert au jour 2.</p>
-<p>Je recolle dans le chat le lien du guide et celui du tableau Jira AS2. Si vous n’avez pas d’epic du jour 1, dites-le-moi dans le chat : nous partirons d’une epic minimale créée à la main, jamais de l’epic de démonstration ni de celle d’un collègue.</p>
+<ul>
+<li>Pause de trois minutes. Je lance le minuteur (T).</li>
+<li>Cochez vos repères : projet Cursor du jour 1, compte Jira, une de vos epics, le produit, le guide.</li>
+<li>Toute la journée se passe dans le projet du jour 1.</li>
+<li>Je recolle les liens du guide et du projet Jira AS2.</li>
+<li>Pas d’epic ? Dites-le dans le chat : epic minimale, jamais celle de la démo.</li>
+</ul>
 </aside>
 </section>
 
-<!-- 16 · Exercice 0 -->
+<!-- 19 · Lire son epic, sans rien créer -->
 <section class="slide" data-section="Exercice 0" data-time="00:30">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAABlCAMAAAALWMqpAAAAYFBMVEX///////7//v7+/v7//f39/f38/Pz7/Pv79/jt5ufaztDJtLjQk5z5YnVxcHT3UWVZWF1YV1xXVltWVVtWVVpVVVlTUldPTVP4SmD4SV/4SF/4SF74RFr4PlV0RlBIR0wTHDolAAAM2ElEQVR42u2dibKrOA5AaQwEzBJgEpYOqfz/X44Wb4BJSO7tN0tQVfe7gDHmRJJlYUMQHHLI/46EkZWDxtvswnC2I8RdB5id8PiPVBrJ1LGD4U56mSzKsrwbmWArl+nB8CU+Be9M1AYjI2EEiKiKh0d8gi+VBcCbiN14s0IYp+k+KIYHrbUgvuI8oeKNLjsr4zjcgGEhwYoPQ16qX4j47tM4+OFphsNwA1uW0aGEK/VDfM/pGXOe7mV6KOHc+2XlTnyMEAz58IQz9QMke/ERwtu9zA6Cmh+p3+0tGYf7reC45+vtN5Dn99TPKGERHkoIBIq31c8o4WHGxO8D9VNKeD9/O0Hi90rTrKwITl9OcA+/22TldhB8n99QWhkOgm/b71SmVsrJa8Vfmp+JAvm6/0CA9gwPQOhJyu9UwTDKzq/jFwQYRiFKFHoBAsHiKwlGQfnaAbIGhiri9gO8/X3/Rje4qwPZB3C8Dd9HMAyzYRp/ByC6wa/rR/YZ8E6AQFB+mQruNODdAKcyCb/LgNPzNP4ewK9Twd0KuBcgFosOBfwc4JepYBTuVcDdAEkFv8UNhgEo4O13AX6VCsIgeHcO+g2Au4fEAuX/twsZaVqHzqAuAQ7juJVgheHIf8qGExTx5yw4O9/GTXoTTSzSGdQFwPu0kA9yCmmGkv4vK2C+oYAj0JvOZSFlxgKaagECwmwphbVpytu8VsEkyB9td3nIIP6l+xFBWlQgWfCHdDCKNiwY8J0L6apGNs0ArkXOakqDfQDrS/O7ALtH3z9yqPsPiTcIHMf7OU+D2dzotJxmAKOluAD39cP/CMD6Utd99YcAogv0JZanqUgRUTjvbZ5pYBTMARb/MYBdWz/+FMBoYXea3yBX83cx3tkPcHxu7f9HAD0ukB+uhWtlHd4AeDs/AyhYTmIBUMQJSyxsMc+Zi9KqOO4RCiDU7Z4rTEHhVJVYid39tmIIiIRbbvVDh+tweJw2csoQuOwGCDacb9kwNM92PC5A4TbP3pHYqibwFT8pDfQepI2NGzA/wlOVi5enewBu+H/U1ncAbjlBYcI/kLy3AAVNy2bBxRRJwGU8geNpXprCBawXjyHAvsqcc+FIlnPBHGJOHWWneicfMOjgNGkPUCvNlpwDhoHwCuDmnSMhF2A4lyjcp4FxkOZV1V2sKIAx3GXdP1i6S5UGono0l0snra4laPNXPOGE1ejSj76CmAGUo+obt2LojGPUVFl1qmjfVbn2v8XDnA8HGrwgtiLv20tnD3SX68WW6+YRpqcPGafzPATGQEYRyp5p4F8rDfROGBRBVmGrVgDhQP3omprlcnnAnWb1FY5WgWPNVd+2XZXGWA2ompK2e8CdJV6AMZJqVcVNCwiJFAKsrTRwwRQcJO2+tPYAVWS22h4amzwDuFDAGYT05gJM0rnM4kD8Ibz84qzqoR26UY0GKERW97C/aanF7QW2MgTSdnWqPX8sJKhHjWEyVqNLt82FrBYB1i3Da0EwHIzjv4BIc2kaVbKpOcpmUho1nIWOM1aBgZJW18YbWEUNOmg7ojXAhQJGeqESy3wsvJTzInMTeQ2Ym90qs+hbBRDMDw+AgqD0HRKsRA4aVdthBd1de+0ywdU0XLrr6f6LAOq4snLT7isgOQUStbLpqWgPJYErOgUEyMXU9aBMFsQaIO9/XFtb3YPUu3ZHOWuAcwXECb+Ds8hrdzJhSwPBTtsW8XVdRU65gpazS5N4D1fl/XPoCQCmPMFxUEH1m6OWYg9RBAKNG02UBuqyonNBY1Un0nZ6AB8kSYX9FDhJU5JVLQicYTxdrwE0GuBVVUz7uVGyqHr86eF3DZ4BlNZq4fBwv9lFXsPTdNY8oeUHqH/fR64yMDqM4Yiw7ZWHD7h3zkktax3mxFQcNgVVQzrHUpGmSroEAcxmgTXctN5Bv4hrhSqc6pTL1AAzu99u5fSzVk86EbRgm28Jsmm23GF3QvWJD6zQiLqc83ZpogNpEcOd4R2cYo5j1WYGfSD8e2KAJ/KJ4OyVc8zihONxdI0NaGbCgTQAFHgkFsAD2CJQCqxPijz9InCZk5I0KPpmDhBOFvEJ90PNEqtLEn1Z06utAA730njAMEzLJd4fA8ReFBuakArYoRzdNzQ0OcUkQpUDR4U3kAmOc7RLTCu+Xx37Ct7GoYcCqOJlugIcUfWe4pyBcNzkCBdzNZAaGFMDuTz0YQuf7ANoXaCvh/khQLBBcuiViBdjYf6jz5Y3JMjGwbJjDtHg9H9BF4IdQ93nOkAkjaTiS4ABetHGHZiQamO3H2MkTZ4Y/WP+aHwAgxlAcCEvAdpRSBiWPwLo6YWXyYMVwDxj7y9hiKJuiAI/6kbiGDCh4zupGzERGZs09iKxFyC4QN2ryFoBhEvWvQmvu7UP/AjgOBmA9Lhu/F0NfAEQwoVeC/d+gXZa0OaY9A56FnFa3ogwvUjiA+jW21PvDT4DAsnOhNc27v4xQJNHgBBmSegdgN6RyEuAbaMFIztKi2bNFVUohluryKxP0DN4AeJ9bgC8NLOK8YIQSLbOGKP5CKBnLGyepmH+70cAPWPhlwCvMwFrhQBb9YMY+3VGF98F6NTaXR4YMbYYkF7tWLj9BKAnG+MCXI+T39LADwDWM8k59KbYF4JnLHJtMsoOvGnCrVttW7ECAqa20mkWFTa9DTD8pzTw70m+DRAa6j7l41A7xpDl0vHAmGI9cyOLTqR71om4QidgTNzJV2HMK4DLjPSv+UDqQ8ItgPkmwEVxbjUHX9h4JCPWN6LjQF8YU7NqzbPaJh49caKZIvrPAMoFwF/qhf3PRBLuSPvKA5CdGA8thJO4pwEwDqCYUUoBoVSdtM7SBFuBdJCoOHBZLwPUgWTyqQYun8r9Why4mZZVv3ycqIGBHonw2C0P1EiEhyMqiar8FfbLbLUcOHcV6A9pGSYO2xrDbQYIFQk19KD8DWbE3IptO9ReashnnUiwAOiORPKfANx4Llwp3Vk8ExEnUpxa+jJgqIKcVVJ5GdXrPnJlj7HpQzTAynVubtrB+SEp8v6hD1zOTMBpVaE78/LjsbB/ZkLMzQObUu+RIsulbEyB+ZeuKaT7kimhDPTRcKRbsGUmBB665FzCdiIxZ8ODfAaIJVUdadZeKYXi1CvtD2l2rZIJewGCExw3sjF47DZ8BHBrbgx6L0pCm4GBSqiCFYKjAwp2yGDmZ3A3crmYG+EkVYPpwx4nwlCms+auKYlVYlbVkQX4yzgXhH16gGNKcUM+C2OCZGbD0Iu4+cB8ujvz24bdADddIOeUnZGB5oK6CVt2KNKgT0vUo8SKs8rUhTBB2V+RC4HB8+oHHBRGx80FMpF1Xe0OReoOBziyuzSLAcpnPnBlw/OMtCwnO79tuu/3gRvzAwWEdY8rRrMoPJBq+aESGHGvDvB+09BYPf8x4Q9rJSCsgQf+13Q9PyqCK5xABbl6OAUzq3lHJdWeGgFinhCfSdFO2w4GiK1oDEDcsgBpaw5wEcjgM5HIUdAIH4mctfx8hipYX16rBIh61ljXKj1Hzyl7s7/XgTJEMjTmujqJZNChqjbVdDBqMWEPRN6mFoqts6JRJXnYhuFPcsrr7qGfqah2EEB+2mk1ELesBkJFi144mkcrC+OjP6M00fGmQ/bDOdL0lDvPK5IcJUu1ogX6AO83EwrAYnGHdB/JxlRPUVdVXeTyZB94w7/S1EJpMCpZ1bre/KRibJkX1awdqblUnupnOHwoEKutjcHIuFx17l/49pNZ+rHSlFD4D3gmV/hmXcT6//HikFjWItQTlfkFuYcPPe14c4bbYp2Iz/zM9IN9AF9NDsTJOu58ZnsDsTqwmsgT+2b2CLUrXh6JTS3ClBSmmsQWi4N1O+ZlxGzKtfBNwF6Oh59MC9qngV+2UmmlguNtej279Fgr92SWJXCRr97t+XS5a5l82YLhKCoXBKf8xRtmn2ng9HVL1mny6TgjiG/CCp68LfrZivUvfO3EaqbvONzPRaam4oce2XprB84P/sb34K0X/a/XiQQv57by+ojsGwF63htDK5XKspDZhhzvjZmrYDb9vXwEMoy4Vm46+2U8HOBTN2hWa46TX/wOMP3a18Nvr3sd/eLll4XH++8+luMNjD95A+jBTxG8faqExztUmeDteIvvD6OZj98jfbwOXhF834xx4CePb7NogvQu/eE99Suz43sOdlSHr9PfjXAEfLQ8+yDnKqHciZDwFcf3RJZKGGqEr75ogx8Fyg718yihQjgNGxBH/h4QJQ2Pj6NtIqTvUvFiuXH+Ua/bBApaYr7wwPfEFQaRlGq5pv2wHG0OJa3KP/A9R6i+bChxMbBZ9EofNsyMmh7ygqFilC4/rRke9HYzjNxJHfxx16PffT++Pj4vfMgh/03yb8G9D6aFwpFfAAAAAElFTkSuQmCC" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Pause et exercice 0 · <b>00:30–00:35</b></span></header>
 <div class="s-body">
@@ -859,10 +1023,14 @@ dis-le et arrête-toi.</pre></div>
 <li>À 00:35, passer au support de la deuxième partie sans attendre les retardataires ; les aider en parallèle.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
-<p>Nous voici à l’exercice 0, qui dure deux minutes : lire son epic, sans rien créer. C’est un simple contrôle d’outil, et c’est le seul prompt fourni de toute la journée. Copiez-le tel quel dans un nouveau chat Agent. Je lance le minuteur.</p>
-<p>Ce prompt demande à Cursor, avec les outils MCP Atlassian déjà connectés, de chercher dans le projet AS2 les epics dont vous êtes le rapporteur, et de donner pour chacune son titre, son statut, son périmètre et ses critères de réussite cités mot pour mot. Il ne crée rien, ne modifie rien, ne commente rien.</p>
-<p>Vous devez obtenir vos epics, avec leurs critères de réussite cités depuis Jira, et aucun ticket créé. Cursor peut vous demander de confirmer un outil MCP de lecture : acceptez, sans désactiver les protections. Si aucun outil Atlassian n’apparaît, activez le serveur dans les paramètres de Cursor, relancez l’authentification et ouvrez un nouveau chat. Si aucune epic ne ressort, vérifiez dans le tableau AS2 que vous en êtes le rapporteur, puis levez la main.</p>
-<p>Dans le chat, mettez un pouce levé quand votre epic s’affiche. Si votre epic n’a pas de critère de réussite, vous le compléterez dans le chat de votre skill, jamais dans Jira. À 00:35, nous passons au support de la deuxième partie ; je continue d’aider ceux qui ont besoin de temps.</p>
+<ul>
+<li>Exercice 0, deux minutes : lire son epic sans rien créer.</li>
+<li>Le seul prompt fourni de la journée : copiez-le tel quel dans un nouveau chat Agent.</li>
+<li>Attendu : vos epics et leurs critères, cités depuis Jira. Aucun ticket créé.</li>
+<li>Pas d’outil Atlassian : activer le serveur MCP, relancer l’authentification, nouveau chat.</li>
+<li>Pas d’epic : vérifier le rapporteur dans AS2, puis lever la main.</li>
+<li>Pouce levé quand l’epic s’affiche. À 00:35, on passe à la deuxième partie.</li>
+</ul>
 </aside>
 </section>
 
@@ -876,7 +1044,7 @@ dis-le et arrête-toi.</pre></div>
 <span class="hint"><kbd>←</kbd><kbd>→</kbd> naviguer · <kbd>N</kbd> notes · <kbd>P</kbd> présentateur · <kbd>F</kbd> plein écran · <kbd>T</kbd> minuteur</span>
 </nav>
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="help-title"><div class="box"><h3 id="help-title">Raccourcis clavier</h3><table><tbody>
-<tr><td>→ ↓ Espace Page suiv.</td><td>Slide suivante</td></tr>
+<tr><td>→ ↓ Espace Page suiv.</td><td>Étape suivante sur une slide à étapes, sinon slide suivante</td></tr>
 <tr><td>← ↑ Page préc.</td><td>Slide précédente</td></tr>
 <tr><td>Début / Fin</td><td>Première / dernière slide</td></tr>
 <tr><td>N</td><td>Afficher ou masquer les notes de l’animateur</td></tr>
@@ -896,7 +1064,7 @@ const scaler=document.getElementById('scaler');
 const viewport=document.getElementById('viewport');
 const notesPanel=document.getElementById('notes-panel');
 const pad=n=>String(n).padStart(2,'0');
-let cur=0,typed='';
+let cur=0,typed='',step=0;
 const params=new URLSearchParams(location.search);
 if(params.has('notes'))document.body.classList.add('notes-open');
 
@@ -913,15 +1081,22 @@ function renderNotes(){
   const s=slides[cur];const n=s.querySelector('.notes');
   notesPanel.innerHTML=`<div class="nh">Notes de l’animateur · slide ${cur+1} / ${total} <span>${s.dataset.section||''} · repère ${s.dataset.time||''}</span></div>`+(n?n.innerHTML:'<p>Pas de note.</p>');
 }
-function go(n){
+const stepEls=i=>[...slides[i].querySelectorAll('[data-step]')];
+const maxStep=i=>stepEls(i).reduce((m,e)=>Math.max(m,+e.dataset.step||0),0);
+function paintSteps(){slides.forEach((s,k)=>stepEls(k).forEach(e=>e.classList.toggle('step-on',k===cur&&+e.dataset.step<=step)));}
+function go(n,st){
   cur=Math.max(0,Math.min(total-1,n));
+  const ms=maxStep(cur);step=st==='end'?ms:Math.max(0,Math.min(ms,+st||0));
+  paintSteps();
   slides.forEach((s,k)=>{const on=k===cur;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));});
-  document.getElementById('count').textContent=`${cur+1} / ${total}`;
+  document.getElementById('count').textContent=`${cur+1} / ${total}`+(ms?` · étape ${step}/${ms}`:'');
   document.getElementById('progress').style.width=`${100*(cur+1)/total}%`;
   renderNotes();
   document.dispatchEvent(new CustomEvent('deck:slide'));
   if(location.hash!==`#${cur+1}`)history.replaceState(null,'',`${location.pathname}${location.search}#${cur+1}`);
 }
+function next(){if(step<maxStep(cur))go(cur,step+1);else go(cur+1);}
+function prev(){if(step>0)go(cur,step-1);else go(cur-1,'end');}
 function toggleNotes(){const on=document.body.classList.toggle('notes-open');document.getElementById('btn-notes').classList.toggle('on',on);document.getElementById('btn-notes').setAttribute('aria-pressed',String(on));fit();}
 function toggleFs(){
   if(!document.fullscreenElement){(document.documentElement.requestFullscreen?.()||Promise.reject()).catch(()=>toast('Plein écran indisponible dans ce navigateur.'));}
@@ -961,8 +1136,8 @@ document.addEventListener('keydown',e=>{
   if(/^[0-9]$/.test(k)){typed+=k;return;}
   if(k==='Enter'&&typed){go(+typed-1);typed='';e.preventDefault();return;}
   typed='';
-  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){go(cur+1);e.preventDefault();}
-  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){go(cur-1);e.preventDefault();}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){next();e.preventDefault();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){prev();e.preventDefault();}
   else if(k==='Home'){go(0);e.preventDefault();}
   else if(k==='End'){go(total-1);e.preventDefault();}
   else if(k==='n'||k==='N')toggleNotes();
@@ -970,15 +1145,15 @@ document.addEventListener('keydown',e=>{
   else if(k==='t'||k==='T'){const el=slides[cur].querySelector('[data-timer]');if(el)toggleTimer(el);else toast('Pas de minuteur sur cette slide.');}
   else if(k==='?')toggleHelp(true);
 });
-document.getElementById('prev').addEventListener('click',()=>go(cur-1));
-document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.getElementById('prev').addEventListener('click',prev);
+document.getElementById('next').addEventListener('click',next);
 document.getElementById('btn-notes').addEventListener('click',toggleNotes);
 document.getElementById('btn-fs').addEventListener('click',toggleFs);
 document.getElementById('btn-help').addEventListener('click',()=>toggleHelp());
 help.addEventListener('click',e=>{if(e.target===help)toggleHelp(false);});
 let tx=null;
 deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
-deck.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null;});
+deck.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)();tx=null;});
 window.addEventListener('resize',fit);
 window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(n&&n-1!==cur)go(n-1);});
 
@@ -991,7 +1166,7 @@ fit();
 if(params.has('check')){
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
     const keep=cur,bad=[];
-    slides.forEach((s,k)=>{go(k);const b=s.querySelector('.s-body');if(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)bad.push(`${k+1}:${b.scrollHeight}/${b.clientHeight}`);});
+    slides.forEach((s,k)=>{go(k,'end');const b=s.querySelector('.s-body');if(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)bad.push(`${k+1}:${b.scrollHeight}/${b.clientHeight}`);});
     go(keep);
     const out=document.createElement('pre');out.id='check-result';out.textContent=`CHECK slides=${total} overflow=[${bad.join(' ')}] font=${document.fonts?document.fonts.check('16px Montserrat'):'?'}`;document.body.appendChild(out);
   });
@@ -999,6 +1174,9 @@ if(params.has('check')){
 </script>
 <style id="presenter-css">
 .teleprompter{display:none}
+.slide [data-step]{transition:opacity .35s ease,transform .35s ease}
+.slide [data-step]:not(.step-on){opacity:0;transform:translateY(10px)}
+@media print{.slide [data-step]{opacity:1!important;transform:none!important}}
 body.pv{background:#1f1f1d;overflow:hidden}
 body.pv #viewport,body.pv #bar,body.pv #progress,body.pv #notes-panel,body.pv #help{display:none!important}
 #pv{position:fixed;inset:0;display:none;flex-direction:column;color:#f5f4f3;font-family:'Montserrat','Segoe UI',Arial,sans-serif;z-index:10}
@@ -1034,6 +1212,10 @@ body.pv #pv{display:flex}
 .pv-tele-head .pv-label{margin:0;flex:1}
 #pv-tele{flex:1 1 0;min-height:0;overflow:auto;background:#2a2a28;border:1px solid #444441;border-radius:14px;padding:20px 26px;font-size:var(--tp,30px);line-height:1.5;color:#f5f4f3;scroll-behavior:smooth}
 #pv-tele p{margin:0 0 .75em}
+#pv-tele ul{margin:0;padding-left:1.1em}
+#pv-tele li{margin:0 0 .55em}
+#pv-tele li:last-child{margin-bottom:0}
+#pv-tele li::marker{color:var(--poppy-light)}
 #pv-tele p:last-child{margin-bottom:0}
 #pv-tele .pv-none{color:#a9a7a3;font-style:italic}
 #pv-notes{flex:0 0 auto;max-height:26vh;overflow:auto;background:#262624;border:1px solid #3a3a37;border-radius:12px;padding:8px 16px;font-size:13px;line-height:1.5;color:#d6d4d2}
@@ -1079,14 +1261,14 @@ function applyRemote(f){remote=true;try{f();}finally{remote=false;}}
 
 let pvTimers=null;
 function handle(m){
-  if(m.t==='slide'){if(m.i!==cur)applyRemote(()=>go(m.i));}
-  else if(!isPres&&m.t==='hello'){presSeen=true;send({t:'slide',i:cur});send({t:'timers',v:timersState()});}
+  if(m.t==='slide'){if(m.i!==cur||(m.s||0)!==step)applyRemote(()=>go(m.i,m.s||0));}
+  else if(!isPres&&m.t==='hello'){presSeen=true;send({t:'slide',i:cur,s:step});send({t:'timers',v:timersState()});}
   else if(!isPres&&m.t==='timer-toggle'){const el=timerEls[m.i];if(el)toggleTimer(el);}
   else if(isPres&&m.t==='timers'){pvTimers=m.v;paintTimers();}
 }
 
 document.addEventListener('deck:slide',()=>{
-  if(!remote)send({t:'slide',i:cur});
+  if(!remote)send({t:'slide',i:cur,s:step});
   if(isPres)renderPresenter();
 });
 document.addEventListener('deck:timer',()=>{if(!isPres&&presSeen)send({t:'timers',v:timersState()});});
@@ -1099,7 +1281,7 @@ function openPresenter(){
   if(!w){toast('Fenêtre bloquée : autorisez les fenêtres pop-up pour ce fichier.');return;}
   presWin=w;presSeen=true;
   try{w.focus();}catch{}
-  setTimeout(()=>{send({t:'slide',i:cur});send({t:'timers',v:timersState()});},400);
+  setTimeout(()=>{send({t:'slide',i:cur,s:step});send({t:'timers',v:timersState()});},400);
   toast('Vue présentateur ouverte : placez-la sur votre écran d’animateur.');
 }
 document.getElementById('btn-pres')?.addEventListener('click',openPresenter);
@@ -1163,6 +1345,7 @@ function cloneInto(frame,i){
   c.querySelectorAll('.notes,.teleprompter').forEach(n=>n.remove());
   c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
   c.removeAttribute('aria-hidden');c.classList.add('active');
+  if(i!==cur)c.querySelectorAll('[data-step]').forEach(e=>e.classList.add('step-on'));
   stage.appendChild(c);
 }
 function scaleFrames(){document.querySelectorAll('.pv-frame').forEach(f=>{const s=f.clientWidth/1280;f.querySelector('.pv-stage').style.transform=`scale(${s})`;});}
@@ -1207,7 +1390,7 @@ function renderPresenter(){
   cloneInto($('pv-cur'),cur);cloneInto($('pv-nxt'),cur+1);scaleFrames();
   $('pv-cur-meta').textContent=`${s.dataset.section||''} · repère ${s.dataset.time||''}`;
   $('pv-pos').textContent=`${cur+1} / ${total}`;
-  $('pv-tele-meta').textContent=`slide ${cur+1}`;
+  $('pv-tele-meta').textContent=`slide ${cur+1}`+(maxStep(cur)?` · étape ${step} / ${maxStep(cur)}`:'');
   const tp=s.querySelector('.teleprompter');
   $('pv-tele').innerHTML=tp?tp.innerHTML:'<p class="pv-none">Pas de texte pour cette slide.</p>';
   $('pv-tele').scrollTop=0;
@@ -1234,8 +1417,8 @@ function tick(){
 saveCh();
 $('pv-cpause').addEventListener('click',toggleChrono);
 $('pv-creset').addEventListener('click',resetChrono);
-$('pv-prev').addEventListener('click',()=>go(cur-1));
-$('pv-next-btn').addEventListener('click',()=>go(cur+1));
+$('pv-prev').addEventListener('click',prev);
+$('pv-next-btn').addEventListener('click',next);
 
 let fs=+localStorage.getItem(FS)||30;
 function setFont(d){fs=Math.max(18,Math.min(64,fs+d));$('pv-tele').style.setProperty('--tp',fs+'px');$('pv-tele').style.fontSize=fs+'px';try{localStorage.setItem(FS,String(fs));}catch{}}
