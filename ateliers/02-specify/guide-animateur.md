@@ -21,7 +21,7 @@ estimation n'est produite. La commande `/publier` est le seul bonus.
 
 | Repère | Durée | Activité | Support |
 |---|---|---|---|
-| 00:00 | 20 min | Exposé : de l'epic aux user stories, contrôles C1 à C10 | [Première partie](supports/support-premiere-partie.html) |
+| 00:00 | 20 min | Exposé : de l'epic aux user stories, affiner et rendre nos US Ready (contrôles C1 à C10) | [Première partie](supports/support-premiere-partie.html) |
 | 00:20 | 10 min | Démonstration de la chaîne sur l'epic de démonstration | Première partie |
 | 00:30 | 5 min | Pause, puis exercice 0 : lire son epic | Première partie |
 | 00:35 | 10 min | Exercice 1 : la rule | [Deuxième partie](supports/support-deuxieme-partie.html) |
@@ -36,21 +36,22 @@ premier test à 01:10 reçoit la skill de référence
 
 ## Liste de contrôle de la veille
 
-- [ ] Chaque participant est le rapporteur d'au moins une epic [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2) créée au jour 1.
-- [ ] L'epic de démonstration est la copie d'AS2-3 « Gestion des commentaires » décrite dans le guide formateur : elle existe dans [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2), l'animateur en est le rapporteur, et elle ne porte ni l'étiquette `prete` ni l'étiquette `brouillon`.
+- [ ] Chaque participant est le rapporteur d'au moins une epic [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) créée au jour 1.
+- [ ] L'epic de démonstration est la copie d'AS2-3 « Gestion des commentaires » décrite dans le guide formateur : elle existe dans [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC), l'animateur en est le rapporteur, et elle ne porte ni l'étiquette `prete` ni l'étiquette `brouillon`.
 - [ ] Un chat de démonstration est prêt, avec US-02 déjà affinée.
 - [ ] Aucune story en double sous l'epic de démonstration ; les données de test `prete` et `brouillon` sont nettoyées.
 - [ ] La démo et la chaîne de référence ont été répétées sur une epic de test.
 - [ ] Le logigramme de Humanizing Work s'affiche dans le support de la première partie (il est chargé depuis le site de l'auteur).
 - [ ] Le canal de partage des briques est créé.
-- [ ] Le lien du projet Jira [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2) est prêt à coller dans le chat de la visioconférence, avec celui du guide participant.
+- [ ] Le rappel est prêt : chaque participant travaille dans le projet Cursor créé au jour 1 (le même dossier de travail toute la semaine), jamais dans un nouveau dossier ni dans le dépôt de l'atelier. Le dire à l'ouverture et à la pause.
+- [ ] Le lien du projet Jira [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) est prêt à coller dans le chat de la visioconférence, avec celui du guide participant.
 - [ ] Le mode présentateur (touche P ou S) est testé sur les deux écrans, avec les deux supports : [`supports/README.md`](supports/README.md).
 - [ ] Le guide participant publié est la version à jour : [`../../guide-participant/jour-2-specify.html`](../../guide-participant/jour-2-specify.html).
 
 ## Test de sortie
 
 Au bilan, chaque participant lance la requête du jour 3, dans la recherche
-avancée de [Jira AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2) ou par le MCP, et obtient au moins une story :
+avancée de [Jira AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) ou par le MCP, et obtient au moins une story :
 
 ```text
 project = AS2 AND reporter = currentUser() AND labels = prete
