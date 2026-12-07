@@ -39,7 +39,11 @@ estimation n'est produite.
 - [ ] La démo et la chaîne de référence ont été répétées sur une epic de test.
 - [ ] Le logigramme de Humanizing Work s'affiche dans le support de la première partie (il est chargé depuis le site de l'auteur).
 - [ ] Le canal de partage des briques est créé.
-- [ ] Le rappel est prêt : chaque participant travaille dans le projet Cursor créé au jour 1 (le même dossier de travail toute la semaine), jamais dans un nouveau dossier ni dans le dépôt de l'atelier. Le dire à l'ouverture et à la pause.
+- [ ] Chaque participant se connecte à [cursor.com/agents](https://cursor.com/agents) avec son adresse @devoteam.com, dans l'équipe Devoteam, avec une offre qui inclut les agents cloud et Origin (pas Free ni Plus). Le mode de confidentialité de l'équipe n'est pas l'ancien mode (legacy), qui bloque Origin.
+- [ ] Les membres ont le droit de créer un dépôt dans l'espace Origin `devoteam-ai-sdlc` ; sinon, l'animateur crée un dépôt privé `ai-shift-prénom` par participant et l'y invite.
+- [ ] Chaque participant a connecté le plugin Atlassian pour le cloud (connexion distincte de celle de l'app, site one-atlas-jghm) ; le prévoir dans le message de la veille, avec l'étape 1.2 du guide.
+- [ ] Une limite de dépense est posée pour les agents cloud de l'équipe, et le coût d'une journée a été estimé lors de la répétition.
+- [ ] Le rappel est prêt : chaque participant travaille dans le cloud, sur le même dépôt et la branche `main` toute la journée (celui du jour 1 s'il l'a fait sur le web), et garde la ligne « Enregistre-le ensuite sur la branche main » des prompts. Le dire à l'ouverture et à la pause.
 - [ ] Le lien du projet Jira [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) est prêt à coller dans le chat de la visioconférence, avec celui du guide participant.
 - [ ] Le mode présentateur (touche P ou S) est testé sur les deux écrans, avec les deux supports : [`supports/README.md`](supports/README.md).
 - [ ] Le guide participant publié est la version à jour : [`../../guide-participant/jour-2-specify.html`](../../guide-participant/jour-2-specify.html).
