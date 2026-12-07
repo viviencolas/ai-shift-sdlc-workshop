@@ -1,6 +1,6 @@
 # Guide facilitateur — Atelier 5 · Code
 
-> **Lead** : Patrick BLOT · **Vendredi 17 h – 19 h** · 20 participants, 4 sous-groupes de 5.
+> **Lead** : Michel KETTENHOVEN · **Vendredi 17 h – 19 h** · 20 participants, 4 sous-groupes de 5.
 > **Objectif** : chaque sous-groupe sort **1 PR verte** sur `aisdlc-sandbox`, Story Jira transitionnée en `In Review`, Chat `#aisdlc-standup` notifié.
 
 ## Checklist pré-session (J-1, 60 min max — le plus technique)
@@ -10,7 +10,7 @@
 - [ ] Pre-commit `trufflehog` installé (`scripts/setup.sh` exécuté par chaque participant).
 - [ ] Node ≥ 20 et pnpm ≥ 9 vérifiés chez chaque participant (commande `scripts/doctor.sh`).
 - [ ] Les 4 custom modes activés : `aisdlc.code.context-loader`, `aisdlc.code.planner`, `aisdlc.code.implementer`, `aisdlc.code.reviewer`.
-- [ ] `.github/CODEOWNERS` prêt : rotation des reviewers humains préparée par Patrick.
+- [ ] `.github/CODEOWNERS` prêt : rotation des reviewers humains préparée par Michel KETTENHOVEN.
 - [ ] Les stories choisies ont : `user-story.yaml` + `figma.yaml` (`ready_for_code`) + `test-plan.yaml` (`ready_for_code`).
 - [ ] Attribution : 1 story simple par sous-groupe (viser `effort_estimate_days ≤ 1` pour tenir 2 h).
 
@@ -19,7 +19,7 @@
 | Heure | Durée | Phase | Détail |
 |---|---|---|---|
 | 17 h 00 | 10 min | Accueil | Rappel contrat : harnais sous contrôle. Montrer le checkpoint humain à la fin du Planner. |
-| 17 h 10 | 30 min | Démo | Patrick joue le squad sur 1 US simple. Montrer **arrêt automatique** sur test rouge, puis récupération. |
+| 17 h 10 | 30 min | Démo | Michel KETTENHOVEN joue le squad sur 1 US simple. Montrer **arrêt automatique** sur test rouge, puis récupération. |
 | 17 h 40 | 70 min | Lab | 4 sous-groupes, 1 PR chacun. Checkpoints humains obligatoires à chaque fin de step. |
 | 18 h 50 | 10 min | Restitution | Chaque groupe montre sa PR, CI verte, et le message auto `#aisdlc-standup`. |
 

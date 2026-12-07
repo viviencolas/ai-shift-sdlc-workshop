@@ -1,6 +1,6 @@
 # Atelier 5 · Code
 
-Vendredi 11 décembre 2026 · animateur : Patrick BLOT.
+Vendredi 11 décembre 2026 · animateur : Michel KETTENHOVEN.
 
 Développement par agents à partir des stories et plans de test, jusqu'à une PR verte, puis calibrage de l'estimation IA.
 

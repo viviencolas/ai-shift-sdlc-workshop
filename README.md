@@ -33,7 +33,7 @@ Fichiers à la racine : [`CONTRIBUTING.md`](CONTRIBUTING.md) (où chaque animate
 | Mar. 8 déc. | Specify | Vivien COLAS | Des stories prêtes à prototyper (`prete` / `brouillon`) | [`02-specify`](ateliers/02-specify/README.md) | [jour 2](guide-participant/jour-2-specify.html) |
 | Mer. 9 déc. | Prototype | Yassine AQEJJAJ | Un prototype interactif et son dossier de transmission, produits par un agent unique que les participants écrivent eux-mêmes | [`03-prototype`](ateliers/03-prototype/README.md) | [jour 3](guide-participant/jour-3-prototype.html) |
 | Jeu. 10 déc. | Quality | Ismael TRAORE | Stories désambiguïsées, plan de test | [`04-quality`](ateliers/04-quality/README.md) | [jour 4](guide-participant/jour-4-quality.html) |
-| Ven. 11 déc. | Code | Patrick BLOT | PR verte, estimation IA calibrée | [`05-code`](ateliers/05-code/README.md) | [jour 5](guide-participant/jour-5-code.html) |
+| Ven. 11 déc. | Code | Michel KETTENHOVEN | PR verte, estimation IA calibrée | [`05-code`](ateliers/05-code/README.md) | [jour 5](guide-participant/jour-5-code.html) |
 
 > Les pages des jours 1, 3, 4 et 5 contiennent encore des encadrés « À compléter par l'animateur » : elles sont publiées telles quelles.
 
