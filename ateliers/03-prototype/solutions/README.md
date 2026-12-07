@@ -58,12 +58,26 @@ git clone https://github.com/viviencolas/AI-SDLC-Application-Notion-Like produit
    AS2 dont vous êtes le rapporteur et qui ont des stories `prete`, et vous
    demande laquelle prototyper. Aucune clé à saisir.
 
-## Ce qui n'a pas été éprouvé
+## État des essais
 
-Ces briques n'ont pas encore été rejouées de bout en bout dans Cursor avec le
-MCP Atlassian : une répétition à J-1 sur l'epic de démonstration est
-nécessaire (voir la checklist du [guide animateur](../guide-animateur.md)). Le
-dossier [`../exemple/`](../exemple/README.md) montre le résultat attendu.
+**Essai du 7 décembre 2026** (animateur, MCP Atlassian en lecture, epic AS2-20) :
+l'agent `epic-designer` a été lancé en aperçu puis en production, et la skill a
+été suivie étape par étape par l'assistant de Cursor. La skill n'a pas été
+déclenchée par la commande `/prototyper-epic` dans un chat. Constats :
+
+- L'arrêt à l'étape 1 et le refus d'une epic dont le compte n'est pas le
+  rapporteur ont bien eu lieu ; la dérogation du PO, citée mot pour mot, a permis
+  de continuer. Ce point est maintenant prévu par la skill et l'agent.
+- Une demande de six stories a été signalée trop tardivement : la skill et
+  l'agent refusent désormais plus de deux stories et proposent des lots.
+- La production a livré brief, prototype et `handoff/` ; le manifeste est valide
+  contre le schéma, `produit/` est inchangé, aucune écriture dans Jira.
+- L'ouverture automatique du prototype dans le navigateur a été ajoutée après
+  cet essai et n'a pas été rejouée dans Cursor.
+
+À répéter en J-1 avec le compte qui servira à la démonstration (voir la
+checklist du [guide animateur](../guide-animateur.md)). Le dossier
+[`../exemple/`](../exemple/README.md) montre le résultat attendu.
 
 Aucun secret dans ces fichiers. Rien n'est écrit dans Jira sans GO explicite, et
 les modes aperçu et production n'y écrivent jamais.
