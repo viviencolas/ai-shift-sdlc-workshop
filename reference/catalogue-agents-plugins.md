@@ -17,7 +17,7 @@
 5. [Atelier 2 — Specify (Vivien COLAS)](#5-atelier-2--specify)
 6. [Atelier 3 — Prototype (Yassine AQEJJAJ)](#6-atelier-3--prototype)
 7. [Atelier 4 — Quality (Ismael TRAORE)](#7-atelier-4--quality)
-8. [Atelier 5 — Code (Patrick BLOT)](#8-atelier-5--code)
+8. [Atelier 5 — Code (Michel KETTENHOVEN)](#8-atelier-5--code)
 9. [Contrats d'interface pivot entre agents](#9-contrats-dinterface-pivot-entre-agents)
 10. [Convention de nommage des configs Composer](#10-convention-de-nommage-des-configs-composer)
 11. [Annexes](#11-annexes)
@@ -32,7 +32,7 @@
 | Mardi | **Specify** | Vivien COLAS | 2 h | 4 agents | User stories « agent-ready » |
 | Mercredi | **Prototype** | Yassine AQEJJAJ | 2 h | 3 agents | Design + prototype cliquable (Figma) |
 | Jeudi | **Quality** | Ismael TRAORE | 2 h | 3 agents | US désambiguïsées + plan de test |
-| Vendredi | **Code** | Patrick BLOT | 2 h | 4 agents | PR verte livrée par harnais agent |
+| Vendredi | **Code** | Michel KETTENHOVEN | 2 h | 4 agents | PR verte livrée par harnais agent |
 
 **Principe pédagogique.** Chaque atelier produit des artefacts réels, archivés
 dans un Project store partagé et dans Jira / Figma / GitHub, de sorte que le
@@ -468,7 +468,7 @@ Langue : français.
 
 ## 8. Atelier 5 — Code
 
-> **Lead :** Patrick BLOT
+> **Lead :** Michel KETTENHOVEN
 > **Thème :** De la user story à la fonctionnalité livrée par un harnais
 > agent sous contrôle.
 > **Entrée :** `user-story.yaml` (Specify) + `figma.yaml` (Prototype) +
@@ -537,7 +537,7 @@ Langue : français pour le corps de PR, anglais pour le code et les commits.
 | Minutage | Phase | Contenu |
 |---|---|---|
 | 0:00–0:10 | **Accueil** | Rappel du contrat : le Code consomme Specify + Prototype + Quality. Un seul objectif : PR verte par sous-groupe. |
-| 0:10–0:40 | **Démo** | Patrick joue le squad sur une US simple préparée. Montre la **validation humaine** du plan (checkpoint Planner), puis l'exécution step by step. Insiste sur l'arrêt automatique sur test rouge. |
+| 0:10–0:40 | **Démo** | Michel KETTENHOVEN joue le squad sur une US simple préparée. Montre la **validation humaine** du plan (checkpoint Planner), puis l'exécution step by step. Insiste sur l'arrêt automatique sur test rouge. |
 | 0:40–1:50 | **Lab** | Sous-groupes de 4-5. Chaque groupe pousse 1 PR par sous-groupe (viser verte). Checkpoints humains à chaque fin de step. |
 | 1:50–2:00 | **Restitution** | Chaque groupe montre sa PR, son CI et le message auto-publié dans `#aisdlc-standup`. |
 
