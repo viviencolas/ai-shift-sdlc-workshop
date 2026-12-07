@@ -348,7 +348,7 @@ body.fs #bar:hover{opacity:1}
 <tr><td class="k">00:20</td><td>Démo de la chaîne sur l’epic de démonstration</td><td>10 min</td></tr>
 <tr><td class="k">00:30</td><td>Pause, puis exercice 0 : lire son epic</td><td>5 min</td></tr>
 </tbody></table>
-<div class="notebox"><strong>Votre fil conducteur</strong><p style="margin-top:6px">Le guide participant du jour 2 : jalons, tests et indices pour chaque exercice. Vous écrivez vous-mêmes vos briques ; le guide ne donne pas les solutions.</p></div>
+<div class="notebox"><strong>Votre fil conducteur</strong><p style="margin-top:6px">Le guide participant du jour 2 : jalons, tests et indices pour chaque exercice. Vous créez vos briques avec les prompts du guide, puis vous affinez votre propre epic.</p></div>
 </div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
@@ -423,7 +423,7 @@ body.fs #bar:hover{opacity:1}
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>2 min. C’est l’exemple de mauvaise US du kit, sur l’epic de démo.</li>
+<li>2 min. C’est l’exemple de mauvaise US des fichiers de référence, sur l’epic de démo.</li>
 <li>Demander dans le chat : « Que choisirait un agent à la place du PO ? » Lire deux ou trois réponses.</li>
 <li>Message : un agent ne lève pas la main. Il produit quelque chose de plausible, ce qui est pire qu’un blocage.</li>
 </ul></aside>
@@ -454,7 +454,7 @@ body.fs #bar:hover{opacity:1}
 <div class="stepl"><span class="n">1</span><span><strong>Préparer l’entrée</strong><small>L’epic porte-t-elle une valeur et un résultat ?</small></span><span class="t">C1 · C3</span></div>
 <div class="stepl"><span class="n">2</span><span><strong>Appliquer les patterns</strong><small>Dans l’ordre, le premier qui s’applique</small></span><span class="t">C3 à C7</span></div>
 <div class="stepl"><span class="n">3</span><span><strong>Évaluer le découpage</strong><small>Travail à reporter, tailles comparables, INVEST</small></span><span class="t">C1 · C4 · C9</span></div>
-<div class="card soft" style="padding:12px 16px"><p style="font-size:13.5px">C’est <strong>une</strong> logique, pas une méthode imposée. Après l’exposé, chacun choisit celle de sa skill : logigramme, story mapping, SPIDR ou la sienne.</p></div>
+<div class="card soft" style="padding:12px 16px"><p style="font-size:13.5px">C’est <strong>une</strong> logique, pas une méthode imposée. C’est celle de la skill de l’atelier ; story mapping ou SPIDR font aussi l’affaire, après l’atelier.</p></div>
 </div>
 </div>
 </div>
@@ -841,7 +841,7 @@ AND labels = prete</pre></div>
 <aside class="notes"><ul>
 <li>45 s. Lire la ligne « Quand elle se charge », puis la règle pratique. Le reste du tableau sert de repère pendant les exercices : le guide participant le reprend en encarts.</li>
 <li>Confusion fréquente : mettre la méthode d’affinage dans une rule. Elle serait chargée dans chaque conversation, même sans rapport avec les stories, et rien ne l’amènerait à s’arrêter pour attendre le PO.</li>
-<li>Ne pas montrer le contenu des briques de référence : chacun choisit la logique de sa skill.</li>
+<li>Ne pas montrer le contenu des briques : les participants les créent avec les prompts du guide.</li>
 <li>Minutage : les slides 14 à 16 prennent deux minutes ensemble ; la démonstration qui suit tient en huit minutes, jusqu’à 00:30.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
@@ -864,21 +864,21 @@ AND labels = prete</pre></div>
 <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:18px;align-items:start">
 <div class="codewrap tree"><div class="codebar">votre-projet-du-jour-1/</div><pre>└── .cursor/
     ├── rules/
-    │   └── <span class="w">us-redaction.mdc</span>          <span class="cm">ex. 1 · à écrire</span>
+    │   └── <span class="w">us-redaction.mdc</span>          <span class="cm">ex. 1 · 3 prompts</span>
     ├── skills/
     │   └── refinement-us/
-    │       ├── <span class="w">SKILL.md</span>              <span class="cm">ex. 2 · à écrire</span>
-    │       └── references/           <span class="cm">ex. 1 · à copier du kit</span>
+    │       ├── <span class="w">SKILL.md</span>              <span class="cm">ex. 2 · 3 prompts</span>
+    │       └── references/           <span class="cm">ex. 2 · 1 prompt</span>
     │           ├── definition-of-ready.md
     │           ├── template-user-story.md
     │           ├── grille-challenge.md
     │           ├── exemple-bonne-us.md
     │           └── exemple-mauvaise-us.md
     └── agents/
-        └── <span class="w">jira-story-publisher.md</span>   <span class="cm">ex. 4 · à écrire</span></pre></div>
+        └── <span class="w">jira-story-publisher.md</span>   <span class="cm">ex. 4 · 3 prompts</span></pre></div>
 <div class="grid" style="gap:12px">
-<div class="card hl"><span class="tag">À écrire vous-même</span><p style="font-size:14px">La rule <span class="ic">us-redaction.mdc</span>, la skill <span class="ic">SKILL.md</span> et le subagent <span class="ic">jira-story-publisher.md</span>.</p></div>
-<div class="card"><span class="tag">À copier depuis le kit</span><p style="font-size:14px">Les cinq fichiers de <span class="ic">references/</span> : DoR, modèle de story, grille C1 à C10 et deux exemples. Leurs noms exacts font foi.</p></div>
+<div class="card hl"><span class="tag">À créer avec les prompts du guide</span><p style="font-size:14px">La rule <span class="ic">us-redaction.mdc</span>, la skill <span class="ic">SKILL.md</span> et le subagent <span class="ic">jira-story-publisher.md</span>. Le texte obtenu est celui de la solution de référence.</p></div>
+<div class="card"><span class="tag">À télécharger par un prompt</span><p style="font-size:14px">Les cinq fichiers de <span class="ic">references/</span> : DoR, modèle de story, grille C1 à C10 et deux exemples. Ils ne se modifient pas.</p></div>
 <p class="small">Une rule ignorée ? Vérifiez l’extension <span class="ic">.mdc</span>. Une skill introuvable ? Son dossier doit porter le même nom que son champ <span class="ic">name</span>.</p>
 </div>
 </div>
@@ -886,14 +886,14 @@ AND labels = prete</pre></div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
 <li>30 s. Montrer où vit chaque brique dans le projet Cursor du jour 1 : pas de nouveau dossier, pas de clone du dépôt de l’atelier.</li>
-<li>Distinguer ce qu’on écrit (rule, SKILL.md, subagent) de ce qu’on copie (les cinq références du kit). Ne pas montrer le contenu des briques.</li>
+<li>Distinguer ce que les prompts écrivent (rule, SKILL.md, subagent) de ce qu’un prompt télécharge (les cinq références). Ne pas montrer le contenu des briques.</li>
 <li>Les deux erreurs les plus fréquentes : une rule en <code>.md</code> au lieu de <code>.mdc</code>, et un dossier de skill qui ne porte pas le nom de son champ <code>name</code>.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
 <ul>
 <li>Voici où tout cela vit : le dossier <code>.cursor</code> de votre projet du jour 1.</li>
-<li>À écrire vous-même : la rule, <code>SKILL.md</code>, le subagent.</li>
-<li>À copier du kit : les cinq fichiers de référence. Leurs noms exacts font foi.</li>
+<li>Créés par prompts : la rule, <code>SKILL.md</code>, le subagent.</li>
+<li>Téléchargés par un prompt : les cinq fichiers de référence.</li>
 <li>Les slides 14 à 16 tiennent en deux minutes ; la démo en huit.</li>
 </ul>
 </aside>
@@ -908,7 +908,7 @@ AND labels = prete</pre></div>
 <p class="lead" style="margin-bottom:14px">Observez ce que <strong>décide le PO</strong> et ce que <strong>fait chaque brique</strong>. L’epic de démonstration sert à la démo : ne la prenez pas pour vos exercices.</p>
 <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
 <div class="steps">
-<div class="stepl"><span class="n">1</span><span><strong>Choix de l’epic</strong> dans la liste de mes epics<small>Aucune clé saisie : la skill liste les epics dont je suis le rapporteur.</small></span><span class="t">1 min</span></div>
+<div class="stepl"><span class="n">1</span><span><strong>Choix de l’epic</strong> dans la liste de mes epics<small>Aucune clé saisie : la skill liste les epics qui me sont assignées ou dont je suis le rapporteur.</small></span><span class="t">1 min</span></div>
 <div class="stepl"><span class="n">2</span><span><strong>Découpage</strong> proposé, justifié, tranché<small>La skill dit quel pattern elle suit ; « traité » ou « résolu » reste à clarifier.</small></span><span class="t">1 min 30</span></div>
 <div class="stepl"><span class="n">3</span><span><strong>Une story affinée</strong> : US-04 « Assigner un commentaire »<small>Un lecteur seul peut-il assigner ? Et quelqu’un sans accès ?</small></span><span class="t">2 min</span></div>
 <div class="stepl"><span class="n">4</span><span><strong>Contrôle avant le GO</strong>, puis GO explicite</span><span class="t">1 min</span></div>
@@ -953,7 +953,7 @@ AND labels = prete</pre></div>
 <div class="checklist">
 <label><input type="checkbox"><span><strong>Cursor</strong> ouvert sur <strong>votre projet du jour 1</strong>, en mode Agent.</span></label>
 <label><input type="checkbox"><span><strong>Votre compte Jira de formation</strong>, celui de la connexion MCP : il sera le rapporteur de vos stories.</span></label>
-<label><input type="checkbox"><span><strong>Une de vos epics</strong> du jour 1, ouverte dans le <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener">projet Jira AS2</a>. Pas l’epic de démonstration.</span></label>
+<label><input type="checkbox"><span><strong>Une de vos epics</strong> : votre copie d’AS2-3 (label <span class="ic">copie-AS2-3</span>) ou une epic du jour 1, ouverte dans le <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener">projet Jira AS2</a>. Pas l’epic de démonstration.</span></label>
 <label><input type="checkbox"><span><strong>Le produit</strong> à portée de main : <a class="jira" href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">l’application</a>, <a class="jira" href="https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/produit.html" target="_blank" rel="noopener">sa page produit</a> et <a class="jira" href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener">son code sur GitHub</a>.</span></label>
 <label><input type="checkbox"><span><strong>Le guide participant</strong> ouvert au jour 2.</span></label>
 </div>
@@ -988,8 +988,9 @@ AND labels = prete</pre></div>
 <div class="codewrap"><div class="codebar">À copier dans un nouveau chat Agent<button class="copy" type="button">Copier</button></div><pre>Avec les outils MCP Atlassian déjà connectés, cherche sur le site
 https://one-atlas-jghm.atlassian.net, projet AS2
 (https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC),
-les epics dont je suis le rapporteur :
-project = AS2 AND issuetype = Epic AND reporter = currentUser()
+les epics qui me sont assignées ou dont je suis le rapporteur :
+project = AS2 AND issuetype = Epic
+AND (assignee = currentUser() OR reporter = currentUser())
 Ne crée rien, ne modifie rien, ne commente rien.
 
 Pour chacune, donne :
@@ -1003,7 +1004,7 @@ dis-le et arrête-toi.</pre></div>
 <div class="expected"><strong>Attendu</strong><p>Vos epics, avec leurs critères de réussite cités depuis Jira. Aucun ticket créé. Cursor demande de confirmer un outil MCP de lecture : acceptez, sans désactiver les protections.</p></div>
 <table><thead><tr><th>Si…</th><th>Alors</th></tr></thead><tbody>
 <tr><td>Aucun outil Atlassian</td><td>Dans les paramètres de Cursor, section MCP, activez le serveur, relancez l’authentification et ouvrez un nouveau chat.</td></tr>
-<tr><td>Aucune epic</td><td>Vérifiez dans le <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener">tableau AS2</a> que vous en êtes le rapporteur, puis levez la main.</td></tr>
+<tr><td>Aucune epic</td><td>Vérifiez dans le <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener">tableau AS2</a> que l’epic vous est assignée ou que vous en êtes le rapporteur, puis levez la main.</td></tr>
 </tbody></table>
 <div style="display:flex;align-items:center;gap:14px"><div class="timer small-t" data-timer="120" role="timer" aria-live="off" title="Cliquer ou appuyer sur T"><span class="tv">02:00</span></div><p class="small">Ensuite : exercice 1, la rule (00:35–00:45).</p></div>
 </div>
@@ -1021,7 +1022,7 @@ dis-le et arrête-toi.</pre></div>
 <li>Le seul prompt fourni de la journée : copiez-le tel quel dans un nouveau chat Agent.</li>
 <li>Attendu : vos epics et leurs critères, cités depuis Jira. Aucun ticket créé.</li>
 <li>Pas d’outil Atlassian : activer le serveur MCP, relancer l’authentification, nouveau chat.</li>
-<li>Pas d’epic : vérifier le rapporteur dans AS2, puis lever la main.</li>
+<li>Pas d’epic : vérifier l’assignee et le rapporteur dans AS2, puis lever la main.</li>
 <li>Pouce levé quand l’epic s’affiche. À 00:35, on passe à la deuxième partie.</li>
 </ul>
 </aside>

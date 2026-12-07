@@ -11,7 +11,7 @@ Demandez-le à l'animateur.
 ## Objectif
 
 Chaque participant découpe une de ses epics du jour 1 en user stories
-exploitables par un agent, avec trois briques qu'il écrit lui-même : la
+exploitables par un agent, avec trois briques qu'il crée avec les prompts du guide : la
 rule `us-redaction`, la skill `refinement-us` et le subagent
 `jira-story-publisher`, qui contrôle à froid chaque story, décide de
 son label (`prete` ou `brouillon`) et la publie dans Jira. Aucune
@@ -30,13 +30,9 @@ estimation n'est produite.
 | 01:35 | 25 min | Exercice 4 : le contrôleur-publieur | Deuxième partie |
 | 02:00 | 15 min | Bilan : requête du jour 3, tour de table, partage | Deuxième partie |
 
-Seuil de secours : un participant dont la skill ne passe pas encore le
-premier test à 01:10 reçoit la skill de référence
-([`solutions/`](solutions/README.md)), pour ne pas perdre l'affinage.
-
 ## Liste de contrôle de la veille
 
-- [ ] Chaque participant est le rapporteur d'au moins une epic [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) créée au jour 1.
+- [ ] Chaque participant a au moins une epic [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) qui lui est assignée ou dont il est le rapporteur : sa copie de l'epic AS2-3 (label `copie-AS2-3`) ou une epic créée au jour 1.
 - [ ] L'epic de démonstration est la copie d'AS2-3 « Gestion des commentaires » décrite dans le guide formateur : elle existe dans [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC), l'animateur en est le rapporteur, et elle ne porte ni l'étiquette `prete` ni l'étiquette `brouillon`.
 - [ ] Un chat de démonstration est prêt, avec US-02 déjà affinée.
 - [ ] Aucune story en double sous l'epic de démonstration ; les données de test `prete` et `brouillon` sont nettoyées.

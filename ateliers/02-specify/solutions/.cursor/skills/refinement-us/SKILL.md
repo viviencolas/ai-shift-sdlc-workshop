@@ -21,6 +21,8 @@ te parle. Tu analyses, proposes et questionnes ; le PO décide.
 - N'invente ni décision métier, ni chiffre, ni persona, ni source.
 - Aucune estimation : la taille se juge par le nombre de critères
   (5 au plus) et par le périmètre.
+- Tout ce que tu rédiges respecte la rule us-redaction : français,
+  récit, critères AC-N, tranche verticale, rien d'inventé.
 
 ## Étapes
 
@@ -28,12 +30,15 @@ te parle. Tu analyses, proposes et questionnes ; le PO décide.
 Ne demande jamais de clé. Via le MCP Atlassian, sur
 https://one-atlas-jghm.atlassian.net, projet AS2
 (https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC), en lecture seule, liste :
-`project = AS2 AND issuetype = Epic AND reporter = currentUser() ORDER BY created DESC`
+`project = AS2 AND issuetype = Epic AND (assignee = currentUser() OR reporter = currentUser()) ORDER BY created DESC`
 Affiche un tableau numéroté (n°, clé, titre, statut) et demande
 laquelle affiner, puis arrête-toi.
 - Aucune epic : le dire, rappeler que le PO doit créer sa propre epic
   dans AS2, et s'arrêter. Ne jamais proposer l'epic d'un autre.
 - Une clé ou un lien collé n'est accepté que s'il figure dans cette liste.
+- Si le PO donne directement le texte d'une epic fictive, pour un test,
+  travaille sur ce texte sans rien chercher ni rien écrire dans Jira,
+  et passe à l'étape 3.
 
 ### 2. Lecture de l'epic
 Lis l'epic choisie et ses stories enfants, en lecture seule : ne rien
