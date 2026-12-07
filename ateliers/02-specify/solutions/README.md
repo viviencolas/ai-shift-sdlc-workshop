@@ -28,23 +28,32 @@ solutions/.cursor/
 | Skill `refinement-us` | Lit l'epic, propose et justifie un découpage, affine story par story, obtient le GO | Une méthode en étapes, avec points d'arrêt et humain dans la boucle |
 | Subagent `jira-story-publisher` | Ne reçoit que le texte des stories ; contrôle à froid la DoR v2, décide du label, cherche l'existant, aperçu puis publication | L'isolement du contexte, un contrat d'entrée et de sortie, l'idempotence |
 
-## Copier dans votre projet
+## Copier dans votre dépôt
 
-À la racine du dossier de travail ouvert dans Cursor :
+Dans un nouveau chat cloud, sur votre dépôt et la branche `main` :
 
-```bash
-mkdir -p .cursor
-cp -R chemin/vers/ateliers/02-specify/solutions/.cursor/. .cursor/
+```text
+Dans ce dépôt, récupère sans les modifier les fichiers de la solution
+du jour 2, publiés à l'adresse de base
+https://viviencolas.github.io/ai-shift-sdlc-workshop/ateliers/02-specify/solutions/.cursor/
+et enregistre-les sous .cursor/ en gardant leurs chemins :
+rules/us-redaction.mdc, skills/refinement-us/SKILL.md,
+skills/refinement-us/references/ (definition-of-ready.md,
+template-user-story.md, grille-challenge.md, exemple-bonne-us.md,
+exemple-mauvaise-us.md) et agents/jira-story-publisher.md.
+Enregistre-les ensuite sur la branche main (commit et push), sans créer
+d'autre branche, puis liste le contenu de .cursor/.
 ```
 
 La copie écrase vos fichiers de même nom. Pour ne remplacer qu'une
-brique, copiez seulement son fichier (par exemple
-`.cursor/agents/jira-story-publisher.md`).
+brique, ne citez que son fichier (par exemple
+`agents/jira-story-publisher.md`).
 
 ## Vérifier
 
-1. Ouvrez un nouveau chat Agent (ou rechargez Cursor).
-2. Tapez `/` : `refinement-us` apparaît.
+1. Démarrez un nouveau chat cloud sur votre dépôt et la branche `main`.
+2. Tapez `/` : `refinement-us` apparaît. Sinon, écrivez « Utilise la skill
+   définie dans .cursor/skills/refinement-us/SKILL.md ».
 3. `/refinement-us` puis « Bonjour, je suis prêt. » : la skill liste les
    epics AS2 qui vous sont assignées ou dont vous êtes le rapporteur, et
    vous demande laquelle
