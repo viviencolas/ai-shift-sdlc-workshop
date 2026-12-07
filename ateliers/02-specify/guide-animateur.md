@@ -44,6 +44,7 @@ premier test à 01:10 reçoit la skill de référence
 - [ ] Le logigramme de Humanizing Work s'affiche dans le support de la première partie (il est chargé depuis le site de l'auteur).
 - [ ] Le canal de partage des briques est créé.
 - [ ] Le lien du projet Jira [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2) est prêt à coller dans le chat de la visioconférence, avec celui du guide participant.
+- [ ] Le mode présentateur (touche P ou S) est testé sur les deux écrans, avec les deux supports : [`supports/README.md`](supports/README.md).
 - [ ] Le guide participant publié est la version à jour : [`../../guide-participant/jour-2-specify.html`](../../guide-participant/jour-2-specify.html).
 
 ## Test de sortie
