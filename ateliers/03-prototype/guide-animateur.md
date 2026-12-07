@@ -18,6 +18,7 @@ Page participant : [`../../guide-participant/jour-3-prototype.html`](../../guide
 - Labels : `prete` seulement ; `brouillon` est refusée et retourne au jour 2.
 - Filtre : `reporter = currentUser()`. Requête du jour 3 : `project = AS2 AND reporter = currentUser() AND labels = prete`, puis, pour l'agent, `parent = <EPIC>`.
 - Epic de démonstration : **AS2-20** « Gestion des commentaires », story **AS2-23** « US-01 · Commenter une page ». À ne pas prendre en lab.
+- **Attention, rapporteur** : AS2-20 a été créée par Vivien COLAS. Si le compte Jira connecté en démo n'est pas le rapporteur, la skill ne trouve aucune epic (essai du 7 décembre) et l'agent refuse l'epic. Deux issues : lancer la démo avec le compte rapporteur, ou donner explicitement la dérogation `Dérogation : traiter AS2-20 malgré son rapporteur`, que la skill transmet mot pour mot à l'agent et qui est tracée dans la section « Décisions » du brief.
 - Le modèle de story du jour 2 contient déjà la section « Écrans, données et états (pour le prototype) » : c'est l'entrée de l'agent.
 
 ## Checklist pré-session (J-1, 60 min max)
@@ -47,8 +48,8 @@ Page participant : [`../../guide-participant/jour-3-prototype.html`](../../guide
 
 1. **Choisir l'epic et la story** : `/prototyper-epic` liste les epics de l'animateur qui ont des stories prêtes ; choix de AS2-20 puis de AS2-23.
 2. **Aperçu** : l'agent rend les 7 REQ prévus, les états (chargement, vide, saisie, erreurs, droits), la carte de réutilisation (barre latérale, page « Plan de lancement » et boutons du produit réutilisés ; panneau de commentaires nouveau) et les questions ouvertes. Montrer **OQ-19** : le produit n'a ni compte ni droit, alors que AC-1, AC-5 et AC-6 en supposent. L'animateur tranche une ou deux questions.
-3. **GO** : `GO prototype AS2-20 AS2-23`. Production.
-4. **Résultat** : ouvrir `design-output/AS2-20/prototype/index.html`, parcourir AC-1, AC-2 et AC-7 avec le panneau Scénario, puis montrer `handoff/` : traçabilité, manifeste `review_required`, questions bloquantes. Si la production dure trop, ouvrir [`exemple/`](exemple/README.md).
+3. **GO** : `GO prototype AS2-20 AS2-23`. Production. Une ou deux stories au plus : si quelqu'un demande « toutes », la skill refuse et propose des lots de deux.
+4. **Résultat** : en fin de production, l'agent ouvre lui-même `design-output/AS2-20/prototype/index.html` dans le navigateur par défaut (Chrome, Safari ou autre) ; sinon, double-clic. Parcourir AC-1, AC-2 et AC-7 avec le panneau Scénario, puis montrer `handoff/` : traçabilité, manifeste `review_required`, questions bloquantes. Si la production dure trop, ouvrir [`exemple/`](exemple/README.md).
 
 ## Moments-clés et seuils de secours
 
@@ -70,6 +71,8 @@ Page participant : [`../../guide-participant/jour-3-prototype.html`](../../guide
 
 ## Pièges fréquents
 
+- **Le navigateur ne s'ouvre pas** : l'ouverture automatique est le dernier pas de l'agent, après ses contrôles. Si un défaut est resté non corrigé, ou si la commande système échoue, l'agent donne le chemin : double-clic sur `index.html`.
+- **Plus de deux stories demandées** : la skill et l'agent refusent et proposent des lots de deux. Ce n'est pas une panne.
 - **Retour à Figma** : il n'y a plus de fichier Figma. Si un participant ouvre Figma, revenir à `design-output/`.
 - **Prototype sans style** : la feuille commence par `@import` ou charge plusieurs fichiers. Une seule feuille liée, la copie de `produit/public/style.css` suivie des ajouts.
 - **Prototype qui ne réagit à rien** : `type="module"` ou `fetch` depuis un fichier local. Scripts classiques uniquement.

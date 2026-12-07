@@ -30,6 +30,6 @@ Deux garde-fous humains : l'**aperçu** (l'agent n'écrit rien) et le **GO** exa
 
 ## À savoir
 
-- L'agent et la skill n'ont pas encore été rejoués dans Cursor avec le MCP Atlassian : voir « Ce qui n'a pas été éprouvé » dans [`solutions/README.md`](solutions/README.md). À répéter en J-1.
+- L'agent a été essayé le 7 décembre avec le MCP Atlassian (aperçu et production sur AS2-20) ; la skill a été suivie pas à pas, sans commande `/prototyper-epic`. L'ouverture automatique du navigateur n'a pas été rejouée. Voir « État des essais » dans [`solutions/README.md`](solutions/README.md) et répéter en J-1.
 - L'exemple de sortie provient d'un ancien essai en trois agents, réorganisé selon le contrat actuel.
 - La lecture du dossier par les jours 4 et 5 est à confirmer avec leurs animateurs.
