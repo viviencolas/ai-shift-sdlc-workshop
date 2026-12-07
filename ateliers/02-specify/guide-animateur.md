@@ -15,7 +15,7 @@ exploitables par un agent, avec trois briques qu'il écrit lui-même : la
 rule `us-redaction`, la skill `refinement-us` et le subagent
 `jira-story-publisher`, qui contrôle à froid chaque story, décide de
 son label (`prete` ou `brouillon`) et la publie dans Jira. Aucune
-estimation n'est produite. La commande `/publier` est le seul bonus.
+estimation n'est produite.
 
 ## Déroulé
 

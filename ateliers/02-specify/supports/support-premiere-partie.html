@@ -800,10 +800,7 @@ AND labels = prete</pre></div>
 <div class="ar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
 <div class="st"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r="1.1"/><circle cx="14.5" cy="13" r="1.1"/><path d="M9.5 16.3h5"/></svg></span><span class="tag">Subagent</span><h3>jira-story-publisher</h3><p>Ne reçoit que le texte. Il contrôle à froid, décide du label, montre un aperçu puis publie, et une relance ne crée pas de doublon.</p><p class="small" style="margin-top:8px">Un contexte isolé, un contrat d’entrée et de sortie, aucune publication en double.</p></div>
 </div>
-<div class="grid g2" style="margin-top:12px">
-<div class="card soft"><h3>Pourquoi un subagent pour contrôler ?</h3><p style="font-size:14px">Il travaille dans un contexte séparé : il ne connaît pas votre échange. Il lit la story comme l’agent du jour 3. Une décision restée dans le chat, il ne la voit pas.</p></div>
-<div class="card soft"><h3>Bonus pour les plus rapides</h3><p style="font-size:14px"><span class="ic">/publier</span> : une commande qui lance un publieur par story, en parallèle, sans jamais deux publieurs sur la même story.</p></div>
-</div>
+<div class="card soft" style="margin-top:12px"><h3>Pourquoi un subagent pour contrôler ?</h3><p style="font-size:14px">Il travaille dans un contexte séparé : il ne connaît pas votre échange. Il lit la story comme l’agent du jour 3. Une décision restée dans le chat, il ne la voit pas.</p></div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
@@ -818,7 +815,7 @@ AND labels = prete</pre></div>
 <li>La skill : une méthode pas à pas, avec vous dans la boucle.</li>
 <li>Le GO : c’est vous, le PO, qui décidez de ce qui part.</li>
 <li>Le subagent : un contexte isolé. Il contrôle à froid et publie sans doublon.</li>
-<li>Ordre : rule, skill, affinage, publieur. Bonus : <code>/publier</code>.</li>
+<li>Ordre : rule, skill, affinage, publieur.</li>
 </ul>
 </aside>
 </section>
@@ -830,13 +827,13 @@ AND labels = prete</pre></div>
 <div class="eyebrow">Rule, skill, subagent · quand choisir quoi</div>
 <h2>Trois briques, <span class="em">trois façons d’entrer dans le contexte</span></h2>
 <table class="cmp" style="font-size:13px;line-height:1.45;margin-top:8px">
-<thead><tr><th style="width:15%"></th><th>Rule</th><th>Skill</th><th>Subagent</th><th>Commande <span class="small">(bonus)</span></th></tr></thead>
+<thead><tr><th style="width:15%"></th><th>Rule</th><th>Skill</th><th>Subagent</th><th>Commande</th></tr></thead>
 <tbody>
 <tr><td class="k">Ce que c’est</td><td>Une consigne courte et permanente</td><td>Une méthode en étapes, avec ses fichiers de référence</td><td>Un agent à part, avec sa propre mission</td><td>Un prompt enregistré</td></tr>
 <tr><td class="k">Quand elle se charge</td><td><strong>Toujours</strong>, dans chaque conversation</td><td><strong>Selon sa description</strong>, ou quand vous tapez son nom</td><td><strong>Sur délégation</strong> de l’agent principal</td><td><strong>Quand vous tapez</strong> la commande</td></tr>
 <tr><td class="k">Ce qu’elle voit</td><td>L’agent l’applique à toute la conversation</td><td>Toute la conversation : vos réponses et vos décisions</td><td>Seulement ce qu’on lui transmet, jamais le chat</td><td>La conversation en cours</td></tr>
 <tr><td class="k">À quoi elle sert</td><td>Langue, format, interdits</td><td>Dialoguer, questionner, attendre une décision</td><td>Travailler à froid, seul ou en parallèle, et rendre un résultat</td><td>Lancer un enchaînement au moment choisi</td></tr>
-<tr><td class="k">Au jour 2</td><td><span class="ic">us-redaction.mdc</span></td><td><span class="ic">refinement-us</span></td><td><span class="ic">jira-story-publisher</span></td><td><span class="ic">/publier</span></td></tr>
+<tr><td class="k">Au jour 2</td><td><span class="ic">us-redaction.mdc</span></td><td><span class="ic">refinement-us</span></td><td><span class="ic">jira-story-publisher</span></td><td>Aucune : on n’en écrit pas aujourd’hui</td></tr>
 </tbody></table>
 <div class="notebox" style="margin-top:14px"><strong>Règle pratique.</strong> Une consigne qui vaut partout et tient en une phrase va dans une rule. Un travail qui demande un dialogue avec vous va dans une skill. Un travail qui doit se faire sans le chat, d’un œil neuf ou en parallèle, va dans un subagent. Et quand vous voulez décider vous-même du moment, écrivez une commande.</div>
 </div>
@@ -877,14 +874,11 @@ AND labels = prete</pre></div>
     │           ├── grille-challenge.md
     │           ├── exemple-bonne-us.md
     │           └── exemple-mauvaise-us.md
-    ├── agents/
-    │   └── <span class="w">jira-story-publisher.md</span>   <span class="cm">ex. 4 · à écrire</span>
-    └── commands/
-        └── publier.md                <span class="cm">bonus</span></pre></div>
+    └── agents/
+        └── <span class="w">jira-story-publisher.md</span>   <span class="cm">ex. 4 · à écrire</span></pre></div>
 <div class="grid" style="gap:12px">
 <div class="card hl"><span class="tag">À écrire vous-même</span><p style="font-size:14px">La rule <span class="ic">us-redaction.mdc</span>, la skill <span class="ic">SKILL.md</span> et le subagent <span class="ic">jira-story-publisher.md</span>.</p></div>
 <div class="card"><span class="tag">À copier depuis le kit</span><p style="font-size:14px">Les cinq fichiers de <span class="ic">references/</span> : DoR, modèle de story, grille C1 à C10 et deux exemples. Leurs noms exacts font foi.</p></div>
-<div class="card soft"><span class="tag">Bonus</span><p style="font-size:14px"><span class="ic">commands/publier.md</span> : un publieur par story, en parallèle.</p></div>
 <p class="small">Une rule ignorée ? Vérifiez l’extension <span class="ic">.mdc</span>. Une skill introuvable ? Son dossier doit porter le même nom que son champ <span class="ic">name</span>.</p>
 </div>
 </div>
@@ -900,7 +894,6 @@ AND labels = prete</pre></div>
 <li>Voici où tout cela vit : le dossier <code>.cursor</code> de votre projet du jour 1.</li>
 <li>À écrire vous-même : la rule, <code>SKILL.md</code>, le subagent.</li>
 <li>À copier du kit : les cinq fichiers de référence. Leurs noms exacts font foi.</li>
-<li>En bonus : la commande <code>publier</code>.</li>
 <li>Les slides 14 à 16 tiennent en deux minutes ; la démo en huit.</li>
 </ul>
 </aside>

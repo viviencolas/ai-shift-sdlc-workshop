@@ -17,8 +17,7 @@ versions de référence sont dans [`../solutions/`](../solutions/README.md).
 │       ├── grille-challenge.md       contrôles C1 à C10 et leurs questions
 │       ├── exemple-bonne-us.md       bonne story annotée
 │       └── exemple-mauvaise-us.md    mauvaise story annotée
-├── agents/jira-story-publisher.md    squelette du contrôleur-publieur (exercice 4)
-└── commands/publier.md               squelette de la commande bonus /publier
+└── agents/jira-story-publisher.md    squelette du contrôleur-publieur (exercice 4)
 ```
 
 | Brique | Rôle | Ce que le kit fournit |
@@ -26,7 +25,6 @@ versions de référence sont dans [`../solutions/`](../solutions/README.md).
 | Rule `us-redaction` | Consigne permanente : français, mots-clés Gherkin en anglais, rien d'inventé, aucune estimation. | L'en-tête et ce que la rule doit garantir. |
 | Skill `refinement-us` | Découper l'epic avec le product owner (PO), affiner story par story, attendre son GO. | L'en-tête, les sections attendues et les fichiers de référence. |
 | Subagent `jira-story-publisher` | Contrôler à froid chaque story, décider du label `prete` ou `brouillon`, montrer un aperçu, publier sans doublon. | L'en-tête, les sections attendues et le contrat avec le jour 3. |
-| Commande `/publier` (bonus) | Lancer un publieur par story, en parallèle. | Ce que la commande doit couvrir. |
 
 Chaque squelette contient des lignes `<à rédiger : …>` qui disent ce
 que la section doit couvrir, pas ce qu'il faut y écrire. Le guide
@@ -61,8 +59,7 @@ jalons, ses tests et deux indices par étape.
    par un point : il peut être masqué dans votre explorateur de fichiers.
 2. Ouvrez un nouveau chat Agent.
 3. Écrivez les briques dans l'ordre des exercices du guide : la rule,
-   la skill, puis le contrôleur-publieur. La commande `/publier` est
-   un bonus.
+   la skill, puis le contrôleur-publieur.
 
 ## 3. Le contrat avec le jour 3
 
