@@ -55,7 +55,6 @@ Fichiers à la racine : [`CONTRIBUTING.md`](CONTRIBUTING.md) (où chaque animate
 │   ├── 02-specify/               guide-animateur.md, guide-participant.html (redirection)
 │   │   ├── supports/             2 présentations HTML
 │   │   ├── solutions/            .cursor/ de référence + README
-│   │   ├── package/              .cursor/ + README + specify-cursor-kit.zip
 │   │   └── captures/
 │   ├── 03-prototype/             guide-animateur.md
 │   │   ├── solutions/            .cursor/ de référence (rule, skill, agent) + README

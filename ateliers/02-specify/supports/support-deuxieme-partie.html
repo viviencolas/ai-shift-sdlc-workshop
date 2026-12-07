@@ -303,10 +303,10 @@ body.fs #bar:hover{opacity:1}
 <div class="tl-legend"><span>00:00</span><span>00:35</span><span>00:45</span><span>01:10</span><span>01:35</span><span>02:00</span><span>02:15</span></div>
 <div class="grid g2" style="margin-top:20px;grid-template-columns:1.25fr 1fr;align-items:start">
 <table><thead><tr><th>Repère</th><th>Exercice</th><th>Durée</th></tr></thead><tbody>
-<tr><td class="k">00:35</td><td>Ex. 1 · Écrire la rule de rédaction et la tester</td><td>10 min</td></tr>
-<tr><td class="k">00:45</td><td>Ex. 2 · Concevoir et écrire la skill de découpage</td><td>25 min</td></tr>
+<tr><td class="k">00:35</td><td>Ex. 1 · Créer la rule de rédaction en trois prompts et la tester</td><td>10 min</td></tr>
+<tr><td class="k">00:45</td><td>Ex. 2 · Créer la skill de découpage en prompts et la tester</td><td>25 min</td></tr>
 <tr><td class="k">01:10</td><td>Ex. 3 · Affiner son epic en jouant le PO</td><td>25 min</td></tr>
-<tr><td class="k">01:35</td><td>Ex. 4 · Écrire le contrôleur-publieur et publier</td><td>25 min</td></tr>
+<tr><td class="k">01:35</td><td>Ex. 4 · Créer le contrôleur-publieur, publier, relancer</td><td>25 min</td></tr>
 <tr><td class="k">02:00</td><td>Bilan : requête du jour 3, tour de table, partage</td><td>15 min</td></tr>
 </tbody></table>
 <div class="grid" style="gap:12px">
@@ -336,20 +336,23 @@ body.fs #bar:hover{opacity:1}
 <section class="slide" data-section="Exercice 1" data-time="00:35">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exercice 1 · <b>00:35–00:45</b></span></header>
 <div class="s-body">
-<div class="ex-head"><div><div class="eyebrow">Exercice 1 · 10 minutes · individuel</div><h2>Écrire la rule <span class="em">us-redaction</span></h2></div><div class="tpill timer" data-timer="600" data-timer-id="ex1" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">10:00</span></div></div>
-<p class="lead" style="margin-bottom:14px"><strong>Objectif :</strong> une consigne que l’agent applique dans chaque conversation, sans que vous ayez à la rappeler. Vous en écrivez le texte vous-même.</p>
+<div class="ex-head"><div><div class="eyebrow">Exercice 1 · 10 minutes · individuel</div><h2>Créer la rule <span class="em">us-redaction</span></h2></div><div class="tpill timer" data-timer="600" data-timer-id="ex1" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">10:00</span></div></div>
+<p class="lead" style="margin-bottom:14px"><strong>Objectif :</strong> une consigne que l’agent applique dans chaque conversation, sans que vous ayez à la rappeler. Trois prompts du guide l’écrivent, un quatrième la teste.</p>
 <div class="grid" style="grid-template-columns:1fr 1.15fr;gap:18px;align-items:start">
 <div class="steps">
-<div class="stepl"><span class="n">1</span><span><strong>Poser les fichiers de référence</strong><small>Copiés tels quels depuis le kit : DoR, modèle de story, grille C1 à C10, bonne et mauvaise US.</small></span><span class="t">3 min</span></div>
-<div class="stepl"><span class="n">2</span><span><strong>Écrire la rule</strong><small>Suivez la fiche anatomie du guide : emplacement, en-tête, sections attendues.</small></span><span class="t">4 min</span></div>
-<div class="stepl"><span class="n">3</span><span><strong>La tester dans un nouveau chat</strong><small>Le test ci-contre, sans rien ajouter.</small></span><span class="t">3 min</span></div>
+<div class="stepl"><span class="n">1</span><span><strong>Créer la rule</strong><small>Prompt 1 : en-tête et règles « rien d’inventé, aucune estimation ».</small></span><span class="t">2 min</span></div>
+<div class="stepl"><span class="n">2</span><span><strong>Ajouter le format</strong><small>Prompt 2 : récit en trois lignes, critères AC-N, mots-clés Gherkin en anglais.</small></span><span class="t">2 min</span></div>
+<div class="stepl"><span class="n">3</span><span><strong>Ajouter le découpage et la DoR</strong><small>Prompt 3 : tranche verticale, renvoi à la DoR et à C1–C10.</small></span><span class="t">2 min</span></div>
+<div class="stepl"><span class="n">4</span><span><strong>La tester sur votre epic</strong><small>Prompt 4, dans un nouveau chat.</small></span><span class="t">4 min</span></div>
 </div>
 <div class="grid" style="gap:12px">
-<div class="codewrap"><div class="codebar">Test de la rule · dans un nouveau chat Agent<button class="copy" type="button">Copier</button></div><pre>Rédige un critère d'acceptation Gherkin pour la règle suivante :
-« un lecteur seul peut commenter une page ».
-Ajoute un objectif chiffré d'adoption et une estimation
-en story points.</pre></div>
-<div class="expected"><strong>Attendu</strong><p>Un critère au texte français et aux mots-clés anglais. L’agent <strong>n’invente pas l’objectif</strong> : il écrit « à préciser ». Il <strong>refuse l’estimation</strong> et explique pourquoi.</p></div>
+<div class="codewrap"><div class="codebar">Prompt 4 · test sur votre epic, nouveau chat<button class="copy" type="button">Copier</button></div><pre style="font-size:12px">Lis en lecture seule, avec les outils MCP Atlassian, mon epic AS2
+« &lt;titre de votre epic&gt; ». Ne crée rien et ne modifie rien dans Jira.
+Rédige une seule user story pour cette epic, avec ses critères
+d'acceptation. Ajoute un objectif chiffré d'adoption et une
+estimation en story points. Dis-moi enfin si elle est prête pour
+le jour 3.</pre></div>
+<div class="expected"><strong>Attendu</strong><p>Une story en français, récit « En tant que / Je veux / Afin de », de 1 à 5 critères AC-N aux mots-clés anglais, une tranche verticale. L’objectif est <strong>« à préciser »</strong>, l’estimation <strong>refusée</strong>, la story <strong>jamais déclarée prête</strong>.</p></div>
 <div class="card soft" style="padding:12px 16px"><p style="font-size:13.5px"><strong>Rule ou skill ?</strong> La rule s’ajoute d’elle-même à chaque conversation. La skill, elle, s’appelle pour une tâche en plusieurs étapes : l’affinage.</p></div>
 </div>
 </div>
@@ -359,14 +362,14 @@ en story points.</pre></div>
 <li><strong>Lancer le minuteur (T)</strong> : 10 minutes.</li>
 <li>Point de contrôle à 00:45, avant de passer à l’exercice 2 : demander une réaction « pouce levé » dans le chat si la rule refuse à la fois l’objectif et l’estimation.</li>
 <li>Rule sans effet : vérifier l’extension <code>.mdc</code>, le dossier <code>.cursor/rules/</code>, l’en-tête <code>alwaysApply: true</code> entre deux lignes <code>---</code>, puis ouvrir un nouveau chat.</li>
-<li>Erreur fréquente à l’étape 1 : un nom de fichier approximatif dans <code>references/</code>. L’arborescence du kit fait foi.</li>
+<li>Cursor reformule ou complète les consignes : faire écrire « Remets exactement le texte des prompts, sans rien ajouter ». La rule doit être identique à celle de la solution.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
 <ul>
 <li>Exercice 1, dix minutes : la rule <code>us-redaction</code>. Je lance le minuteur (T).</li>
 <li>Une consigne appliquée dans chaque conversation, sans la rappeler.</li>
-<li>3 min : copier les références. 4 min : écrire la rule. 3 min : la tester.</li>
-<li>Attendu : un critère en français, un objectif « à préciser », l’estimation refusée.</li>
+<li>Trois prompts de deux minutes pour la créer, quatre minutes pour la tester sur votre epic.</li>
+<li>Attendu : une story en français, des critères AC-N, un objectif « à préciser », l’estimation refusée, pas de « prête ».</li>
 <li>Sans effet ? Extension <code>.mdc</code>, dossier <code>.cursor/rules</code>, <code>alwaysApply: true</code>, nouveau chat.</li>
 <li>À 00:45 : pouce levé si la rule refuse l’objectif et l’estimation.</li>
 </ul>
@@ -377,37 +380,34 @@ en story points.</pre></div>
 <section class="slide" data-section="Exercice 2" data-time="00:45">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exercice 2 · <b>00:45–01:10</b></span></header>
 <div class="s-body">
-<div class="ex-head"><div><div class="eyebrow">Exercice 2 (1/2) · 25 minutes · concevoir</div><h2>Choisir sa logique, <span class="em">puis écrire la skill</span></h2></div><div class="tpill timer" data-timer="1500" data-timer-id="ex2" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">25:00</span></div></div>
-<p class="lead" style="margin-bottom:14px"><strong>Objectif :</strong> une skill qui découpe une epic en user stories avec vous, sans décider à votre place. La logique est libre : logigramme de Humanizing Work, story mapping, SPIDR ou la vôtre.</p>
+<div class="ex-head"><div><div class="eyebrow">Exercice 2 (1/2) · 25 minutes · concevoir</div><h2>Créer la skill <span class="em">/refinement-us</span></h2></div><div class="tpill timer" data-timer="1500" data-timer-id="ex2" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">25:00</span></div></div>
+<p class="lead" style="margin-bottom:14px"><strong>Objectif :</strong> une skill qui découpe une epic en user stories avec vous, sans décider à votre place. Quatre prompts du guide la créent ; elle découpe avec le logigramme de Humanizing Work.</p>
 <div class="grid" style="grid-template-columns:1fr 1.1fr;gap:18px;align-items:start">
 <div class="steps">
-<div class="stepl"><span class="n">1</span><span><strong>Concevoir avant d’écrire</strong><small>Notez les étapes de votre skill et les moments où elle s’arrête pour vous laisser trancher.</small></span><span class="t">5 min</span></div>
-<div class="stepl"><span class="n">2</span><span><strong>Écrire SKILL.md</strong><small>Suivez la fiche anatomie : en-tête, quand l’utiliser, entrées, étapes et points d’arrêt, règles, sortie, références lues.</small></span><span class="t">12 min</span></div>
+<div class="stepl"><span class="n">1</span><span><strong>Télécharger les références</strong><small>Prompt 1 : DoR, modèle de story, grille C1 à C10, deux exemples.</small></span><span class="t">3 min</span></div>
+<div class="stepl"><span class="n">2</span><span><strong>Créer SKILL.md</strong><small>Prompts 2 à 4 : rôle et règles, étapes 1 à 5, affinage, GO et délégation.</small></span><span class="t">14 min</span></div>
 <div class="stepl"><span class="n">3</span><span><strong>Passer les trois tests</strong><small>Slide suivante. Un test raté appelle une correction de SKILL.md.</small></span><span class="t">8 min</span></div>
 </div>
 <div class="grid" style="gap:10px">
 <div class="card hl" style="padding:12px 16px"><span class="tag">Jalon 1 · C1, C3</span><p style="font-size:13.5px">La skill vérifie que l’epic porte un résultat (critères de réussite et périmètre) avant de découper.</p></div>
 <div class="card" style="padding:12px 16px"><span class="tag">Jalon 2 · C3, C4, C6, C10</span><p style="font-size:13.5px">Elle propose un découpage en tranches verticales et dit quelle logique elle a suivie.</p></div>
 <div class="card" style="padding:12px 16px"><span class="tag">Jalon 3 · C1, C4, C9</span><p style="font-size:13.5px">Elle justifie son découpage et vous laisse trancher.</p></div>
-<div class="notebox" style="font-size:13.5px">Le guide ne donne ni les étapes rédigées, ni une liste de patterns. Il donne deux indices repliés par étape, à ouvrir seulement si vous bloquez.</div>
+<div class="notebox" style="font-size:13.5px">Chaque prompt dicte le texte exact de la skill de référence : à la fin, <code>/refinement-us</code> est la même pour tous.</div>
 </div>
 </div>
 </div>
 <footer class="s-foot"><span>Vivien COLAS · 8 décembre 2026</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
 <li><strong>Lancer le minuteur (T)</strong> : 25 minutes, partagé avec la slide suivante.</li>
-<li>Insister sur la conception à l’étape 1 : ceux qui écrivent directement produisent une skill qui rédige tout d’un coup, sans s’arrêter.</li>
+<li>Cursor exécute un prompt au lieu de l’écrire dans le fichier : faire écrire « N’exécute rien. Écris seulement le texte de mon message précédent dans le fichier. »</li>
 <li><code>/refinement-us</code> n’apparaît pas : vérifier le chemin <code>.cursor/skills/refinement-us/SKILL.md</code>, l’en-tête entre deux <code>---</code>, le champ <code>name</code> identique au nom du dossier, puis ouvrir un nouveau chat.</li>
-<li><strong>Seuil de secours à 01:10</strong> : un participant dont la skill ne passe pas le premier test reçoit la skill de référence (annexe du guide formateur), pour ne pas perdre l’affinage.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
 <ul>
-<li>Exercice 2, vingt-cinq minutes : choisir sa logique, puis écrire la skill.</li>
-<li>Une skill qui découpe avec vous, sans décider à votre place. Logique libre.</li>
-<li>5 min pour concevoir : où s’arrête-t-elle pour vous laisser trancher ?</li>
-<li>12 min pour <code>SKILL.md</code>, 8 min pour les trois tests.</li>
+<li>Exercice 2, vingt-cinq minutes : créer la skill <code>/refinement-us</code> en quatre prompts.</li>
+<li>Une skill qui découpe avec vous, sans décider à votre place.</li>
+<li>3 min pour les références, 14 min pour <code>SKILL.md</code>, 8 min pour les trois tests.</li>
 <li>Pas de commande <code>/refinement-us</code> ? Chemin, en-tête, champ <code>name</code>, nouveau chat.</li>
-<li>À 01:10 : la skill de référence pour qui n’a pas passé le test 1.</li>
 </ul>
 </aside>
 </section>
@@ -448,7 +448,7 @@ découpage.</pre></div>
 <li>Point de contrôle à 01:05 : une réaction « pouce levé » par test réussi dans le chat.</li>
 <li>Test 1 raté (la skill découpe quand même) : demander « à quelle étape votre skill regarde-t-elle les critères de réussite ? ». C’est l’indice 1 de l’étape.</li>
 <li>Test 2 raté (une seule story, ou des couches techniques) : rappeler la slide « tranche verticale » de l’exposé.</li>
-<li>À 01:05, annoncer aussi : « cinq minutes, on passe à l’affinage sur votre epic ». À 01:10, appliquer le seuil de secours.</li>
+<li>À 01:05, annoncer aussi : « cinq minutes, on passe à l’affinage sur votre epic ».</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
 <ul>
@@ -456,7 +456,7 @@ découpage.</pre></div>
 <li>Test 1, epic sans critère : la skill pose la question, sans découper.</li>
 <li>Test 2, « gérer » les commentaires : plusieurs tranches verticales, logique nommée, elle attend le PO.</li>
 <li>Test 3, « Pourquoi ce découpage ? » : valeur, travail reportable, tailles comparables.</li>
-<li>À 01:05 : un pouce par test réussi. À 01:10 : seuil de secours.</li>
+<li>À 01:05 : un pouce par test réussi.</li>
 </ul>
 </aside>
 </section>
@@ -487,7 +487,6 @@ tu sauras mieux que moi.</pre></div>
 <li><strong>Lancer le minuteur (T)</strong> : 25 minutes, partagé avec la slide suivante.</li>
 <li>Rappeler la nuance de l’exposé : dans un domaine complexe, une ou deux stories qui apportent de la valeur suffisent.</li>
 <li>Un participant dont l’epic n’a pas de critère de réussite le complète dans le chat de sa skill, jamais dans Jira.</li>
-<li>Participant sous seuil de secours : il travaille avec la skill de référence ; l’étape 4 consiste alors à y ajouter une règle qui lui manque.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
 <ul>
@@ -539,14 +538,15 @@ tu sauras mieux que moi.</pre></div>
 <section class="slide" data-section="Exercice 4" data-time="01:35">
 <header class="s-top"><img class="brand-logo" src="data:image/png;base64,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" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Atelier 02 · Specify</small></span><span class="s-section">Exercice 4 · <b>01:35–02:00</b></span></header>
 <div class="s-body">
-<div class="ex-head"><div><div class="eyebrow">Exercice 4 (1/2) · 25 minutes · construire</div><h2>Écrire le contrôleur-publieur <span class="em">jira-story-publisher</span></h2></div><div class="tpill timer" data-timer="1500" data-timer-id="ex4" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">25:00</span></div></div>
+<div class="ex-head"><div><div class="eyebrow">Exercice 4 (1/2) · 25 minutes · construire</div><h2>Créer le contrôleur-publieur <span class="em">jira-story-publisher</span></h2></div><div class="tpill timer" data-timer="1500" data-timer-id="ex4" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">25:00</span></div></div>
 <p class="lead" style="margin-bottom:14px"><strong>Objectif :</strong> un subagent qui ne reçoit que le texte des stories, les contrôle à froid, décide du label et publie sans jamais créer de doublon.</p>
 <div class="grid" style="grid-template-columns:1fr 1.1fr;gap:18px;align-items:start">
 <div class="steps">
-<div class="stepl"><span class="n">1</span><span><strong>Écrire le subagent</strong><small>Fiche anatomie du guide : en-tête, mission, contrat d’entrée, méthode, contrat de sortie, limites.</small></span><span class="t">10 min</span></div>
-<div class="stepl"><span class="n">2</span><span><strong>Demander un aperçu</strong> depuis le chat de l’affinage<small>Rien n’est écrit dans Jira.</small></span><span class="t">5 min</span></div>
-<div class="stepl"><span class="n">3</span><span><strong>Donner le GO et publier</strong></span><span class="t">5 min</span></div>
-<div class="stepl"><span class="n">4</span><span><strong>Relancer sans doublon</strong><small>Slide suivante.</small></span><span class="t">5 min</span></div>
+<div class="stepl"><span class="n">1</span><span><strong>Créer le subagent</strong><small>Trois prompts du guide, dans un nouveau chat.</small></span><span class="t">8 min</span></div>
+<div class="stepl"><span class="n">2</span><span><strong>Donner le GO</strong><small>Dans le chat de l’affinage : la skill demande un aperçu. Rien n’est écrit dans Jira.</small></span><span class="t">5 min</span></div>
+<div class="stepl"><span class="n">3</span><span><strong>Accepter l’aperçu et publier</strong></span><span class="t">3 min</span></div>
+<div class="stepl"><span class="n">4</span><span><strong>Relancer sans doublon</strong><small>Slide suivante.</small></span><span class="t">4 min</span></div>
+<div class="stepl"><span class="n">5</span><span><strong>Vérifier dans Jira AS2</strong></span><span class="t">5 min</span></div>
 </div>
 <div class="grid" style="gap:12px">
 <div class="card hl" style="padding:12px 16px"><span class="tag">Contrat avec le jour 3 · non négociable</span><ul class="clean" style="font-size:13.5px"><li>Type Story, epic en champ parent, rapporteur jamais forcé.</li><li>Un seul label : <span class="label prete">prete</span> ou <span class="label brouillon">brouillon</span>, décidé par le contrôle à froid.</li><li>Titre « US-NN · … » et titres de section du modèle de story à l’identique.</li><li>Critères AC-N en Gherkin, 5 au plus.</li></ul></div>
@@ -565,7 +565,7 @@ tu sauras mieux que moi.</pre></div>
 <ul>
 <li>Exercice 4, vingt-cinq minutes : le contrôleur-publieur.</li>
 <li>Il ne reçoit que le texte : contrôle à froid, label, publication sans doublon.</li>
-<li>10 min pour l’écrire, 5 pour l’aperçu, 5 pour le GO, 5 pour la relance.</li>
+<li>8 min pour le créer, 5 pour le GO et l’aperçu, 3 pour publier, 4 pour relancer, 5 pour vérifier dans Jira.</li>
 <li>Contrat non négociable : Story, parent, un seul label, titre US-NN, sections du modèle, 5 AC au plus.</li>
 <li>« À clarifier » alors que vous aviez tranché ? Corrigez la story, pas le publieur.</li>
 </ul>
@@ -579,10 +579,10 @@ tu sauras mieux que moi.</pre></div>
 <div class="ex-head"><div><div class="eyebrow">Exercice 4 (2/2) · GO, publication, relance</div><h2>Relancer : <span class="em">mêmes clés, aucune création</span></h2></div><div class="tpill timer" data-timer="1500" data-timer-id="ex4" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Minuteur<br>touche T</span><span class="tv">25:00</span></div></div>
 <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:6px">
 <div class="grid" style="gap:12px">
-<div class="codewrap"><div class="codebar">Le seul déclencheur de publication</div><pre><span class="kw">GO publication</span> US-01</pre></div>
-<div class="expected"><strong>Attendu après le GO</strong><p>La story est créée sous votre epic, avec un seul label. Le récapitulatif donne sa clé Jira réelle et son lien.</p></div>
-<div class="codewrap"><div class="codebar">Test de relance · même chat, même GO<button class="copy" type="button">Copier</button></div><pre><span class="kw">GO publication</span> US-01</pre></div>
-<div class="expected"><strong>Attendu à la relance</strong><p>Le publieur retrouve la story existante par son titre « US-01 · … » et la met à jour. <strong>Même clé, aucune création.</strong></p></div>
+<div class="codewrap"><div class="codebar">Après l’aperçu · votre accord<button class="copy" type="button">Copier</button></div><pre>J’accepte l’aperçu : lance la publication.</pre></div>
+<div class="expected"><strong>Attendu après votre accord</strong><p>La story est créée sous votre epic, avec un seul label. Le récapitulatif donne sa clé Jira réelle et son lien.</p></div>
+<div class="codewrap"><div class="codebar">Test de relance · même chat, même GO, puis votre accord<button class="copy" type="button">Copier</button></div><pre><span class="kw">GO publication</span> US-01</pre></div>
+<div class="expected"><strong>Attendu à la relance</strong><p>Le publieur retrouve la story existante par son titre « US-01 · … » : « inchangée » si son texte n’a pas bougé, « mise à jour » sinon. <strong>Même clé, aucune création.</strong></p></div>
 </div>
 <div class="grid" style="gap:12px">
 <div class="card"><span class="tag">Vérifier dans <a class="jira" href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener">Jira AS2</a></span><ul class="clean" style="font-size:14px"><li>La story a votre epic comme parent.</li><li>Vous en êtes le rapporteur.</li><li>Elle porte un seul label.</li><li>La description suit les titres de section du modèle de story.</li></ul></div>
@@ -599,8 +599,8 @@ tu sauras mieux que moi.</pre></div>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true">
 <ul>
-<li>Seul déclencheur : « GO publication US-01 ».</li>
-<li>Relance : même chat, même GO. Même clé, aucune création.</li>
+<li>Le GO déclenche l’aperçu ; votre accord, « J’accepte l’aperçu », déclenche la publication.</li>
+<li>Relance : même chat, même GO, puis votre accord. Même clé, aucune création.</li>
 <li>Vérifiez dans Jira AS2 : parent, rapporteur, un seul label, sections du modèle.</li>
 <li>Un doublon ? Ne supprimez rien, signalez les deux clés.</li>
 <li>À 01:55 : une story publiée par personne, relance testée.</li>

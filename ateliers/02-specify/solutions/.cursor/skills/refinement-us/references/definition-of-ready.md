@@ -45,8 +45,8 @@ du publieur, qui ne lit que le texte de la story.
 
 Rattachement : chaque story est créée dans Jira avec l'epic source en
 champ parent. Cette epic est une epic du participant, retrouvée parce
-qu'il en est le rapporteur (reporter = currentUser()), jamais par une
-clé saisie. Le rapporteur de la story n'est jamais forcé : c'est le
+qu'elle lui est assignée ou qu'il en est le rapporteur (assignee =
+currentUser() OR reporter = currentUser()), jamais par une clé saisie. Le rapporteur de la story n'est jamais forcé : c'est le
 compte de la connexion MCP. Le jour 3 lit les stories directement dans
 Jira, sans export de fichier.
 

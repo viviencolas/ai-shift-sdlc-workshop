@@ -3,6 +3,12 @@ description: Rédaction des user stories de l'atelier Specify (AS2)
 alwaysApply: true
 ---
 
+- N'invente jamais un chiffre, une cible, une date, une règle métier,
+  un persona ou une source.
+- Les seuls chiffres admis sont ceux écrits dans l'epic ou validés
+  par le PO dans le chat. Une cible inconnue s'écrit « à préciser » ;
+  tout autre manque est noté « à clarifier ».
+- Aucune estimation : ni story points, ni jours, ni taille.
 - Rédige les user stories et tout le texte métier en français,
   y compris les titres des scénarios.
 - Récit en trois lignes commençant exactement par « En tant que »,
@@ -11,9 +17,12 @@ alwaysApply: true
   Chacun a un seul Given, un seul When et un seul Then. Seuls ces
   mots-clés Gherkin (et Feature, Scenario) restent en anglais.
   Au-delà de 5 critères, propose de redécouper la story.
-- N'invente jamais un chiffre, une cible, une date, une règle métier,
-  un persona ou une source.
-- Les seuls chiffres admis sont ceux écrits dans l'epic ou validés
-  par le PO dans le chat. Une cible inconnue s'écrit « à préciser » ;
-  tout autre manque est noté « à clarifier ».
-- Aucune estimation : ni story points, ni jours, ni taille.
+- Chaque story est une tranche verticale : un comportement complet,
+  démontrable seul, dans le périmètre de l'epic. Jamais un découpage
+  par couche (interface, API, données).
+- Une story est prête quand elle satisfait la Definition of Ready
+  (.cursor/skills/refinement-us/references/definition-of-ready.md) ;
+  les contrôles C1 à C10 (references/grille-challenge.md) servent à
+  l'y amener. Ne déclare jamais une story prête toi-même : le label
+  prete ou brouillon est décidé par le contrôle à froid de
+  jira-story-publisher.
