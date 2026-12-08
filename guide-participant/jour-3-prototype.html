@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jour 3 · Prototype | Guide AI SDLC</title><meta name="description" content="Guide AI SDLC, jour 3 Prototype : confier à un seul agent le travail de design d'une epic, de la lecture des stories Jira au prototype interactif et au dossier de transmission pour le QA et le Dev."><meta name="theme-color" content="#3c3c3a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233c3c3a'/%3E%3Ctext x='10' y='46' font-family='Arial' font-size='40' font-weight='bold' fill='%23f8485e'%3Eai%3C/text%3E%3C/svg%3E"><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jour 3 · Prototype — Guide AI SDLC</title><meta name="description" content="Guide AI SDLC, jour 2 Specify : découper une epic en user stories exploitables par un agent, avec une rule, une skill et un subagent contrôleur-publieur."><meta name="theme-color" content="#3c3c3a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233c3c3a'/%3E%3Ctext x='10' y='46' font-family='Arial' font-size='40' font-weight='bold' fill='%23f8485e'%3Eai%3C/text%3E%3C/svg%3E"><style>
 
 :root{--bg:#fbfcff;--text:#202638;--muted:#64748b;--blue:#2458c6;--blue2:#1647b1;--line:#e4e9f1;--panel:#fff;--code:#111827;--pink:#f6f8ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.75}
@@ -311,661 +311,409 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 @media (min-width:791px){.sidebar .sidehead{display:none}.sidebar nav.toc2{margin-top:0}.toc2 .toc-head:first-child{margin-top:7px}}
 .sidebar .toc2 .toc-week a.toc-home{font-size:16px;line-height:18px}
 @media (prefers-reduced-motion:reduce){.toc2 *{transition:none!important}}
+</style><style>
+.figure{margin:22px 0 26px}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-md);background:#fff}
+.figure figcaption{margin-top:9px;font-size:12px;color:var(--muted)}
+.route{margin:22px 0 6px}
+.route .pipeline{margin:0 0 10px}
+.route .pipe-step a{color:inherit;text-decoration:none}
+.route .pipe-step a:hover{color:var(--poppy)}
 </style>
-</head><body data-store="ai-shift-j3-prototype-v1">
+</head><body data-store="ai-shift-j3-prototype-cloud-v1">
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="topbar"><a class="brand" href="index.html"><img src="data:image/png;base64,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" alt="Devoteam" class="brand-logo"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Guide de la semaine</small></span></a><nav class="topright" aria-label="Ressources"><a href="index.html#conventions">Conventions</a><a href="#concepts">Référentiel</a><a href="#briques">Briques du jour</a><a href="produit-notion-like.html">Le produit</a></nav></header>
-<div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head" id="toc-week-head">La semaine</span><div class="toc-week" role="group" aria-labelledby="toc-week-head"><a class="toc-day toc-home" href="index.html" title="Accueil" aria-label="Accueil">⌂</a><a class="toc-day" href="jour-1-discover.html" title="Jour 1 · Discover" aria-label="Jour 1 · Discover">J1</a><a class="toc-day" href="jour-2-specify.html" title="Jour 2 · Specify" aria-label="Jour 2 · Specify">J2</a><a class="toc-day" href="jour-3-prototype.html" aria-current="page" title="Jour 3 · Prototype" aria-label="Jour 3 · Prototype">J3</a><a class="toc-day" href="jour-4-quality.html" title="Jour 4 · Quality" aria-label="Jour 4 · Quality">J4</a><a class="toc-day" href="jour-5-code.html" title="Jour 5 · Code" aria-label="Jour 5 · Code">J5</a></div><span class="toc-head">Jour 3 · Prototype</span><a class="toc-sec" href="#parcours" data-nav="parcours" title="Le parcours de l’atelier"><span class="toc-n" aria-hidden="true">1</span>Objectif</a><a class="toc-sec" href="#preparer" data-nav="preparer" title="Avant de commencer · Exercice 0"><span class="toc-n" aria-hidden="true">2</span>Prérequis</a><a class="toc-sec" href="#horaire" data-nav="horaire" title="120 minutes, étape par étape"><span class="toc-n" aria-hidden="true">3</span>Déroulé</a><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g4" title="4 · Concepts et référentiel"><span class="toc-n" aria-hidden="true">4</span>Référentiel<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g4" hidden><a href="#referentiel" data-nav="referentiel" title="De l’epic au dossier de transmission">Référentiel</a><a href="#demo" data-nav="demo" title="Démo · l’epic de l’animateur">Démo</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g5" title="5 · Exercices et points de contrôle"><span class="toc-n" aria-hidden="true">5</span>Exercices<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g5" hidden><a href="#rule" data-nav="rule" title="Exercice 1 · La rule">Ex. 1 · Rule</a><a href="#skill" data-nav="skill" title="Exercice 2 · La skill">Ex. 2 · Skill</a><a href="#agent" data-nav="agent" title="Exercice 3 · L’agent unique">Ex. 3 · Agent</a><a href="#verifier" data-nav="verifier" title="Exercice 4 · Relire, lire à froid, relancer">Ex. 4 · Relire</a><a href="#trace" data-nav="trace" title="Bonus · Laisser une trace dans Jira">Bonus · Trace</a></div></div><a class="toc-sec" href="#kit" data-nav="kit" title="Références et fiches anatomie"><span class="toc-n" aria-hidden="true">6</span>Briques</a><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g7" title="7 · Se débloquer et dépannage"><span class="toc-n" aria-hidden="true">7</span>Dépannage<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g7" hidden><a href="#solutions" data-nav="solutions" title="Se débloquer">Se débloquer</a><a href="#aide" data-nav="aide" title="En cas de problème et ressources">Dépannage</a></div></div><a class="toc-sec" href="#bilan" data-nav="bilan" title="Bilan et partage"><span class="toc-n" aria-hidden="true">8</span>Bilan</a><a class="toc-sec" href="#passage-j4" data-nav="passage-j4" title="Vers les jours 4 et 5"><span class="toc-n" aria-hidden="true">9</span>Jour suivant</a></nav><div class="sidebottom"><strong>Suivi du jour</strong><div class="progressbox"><div class="progressbar" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="progress-fill"></div></div><div class="progresslabel" id="progress-label">0 / 0 points vérifiés</div></div><p>Les points cochés sont mémorisés localement dans ce navigateur.</p><p class="identity-help"><strong>Vos epics et stories</strong> : celles dont vous êtes le rapporteur dans <a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">AS2</a>, retrouvées avec <code>reporter = currentUser()</code>. Aucune clé à saisir.</p></div></aside>
+<header class="topbar"><a class="brand" href="index.html"><img src="data:image/png;base64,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" alt="Devoteam" class="brand-logo"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Guide de la semaine</small></span></a><nav class="topright" aria-label="Ressources"><a href="index.html#conventions">Conventions</a><a href="#concepts">Refinement augmenté</a><a href="#pratique">Boîte à outils</a><a href="produit-notion-like.html">Le produit</a></nav></header>
+<div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head" id="toc-week-head">La semaine</span><div class="toc-week" role="navigation" aria-labelledby="toc-week-head"><a class="toc-home" href="index.html" title="Accueil du guide" aria-label="Accueil du guide">⌂</a><a class="toc-day" href="jour-1-discover.html" title="Jour 1 · Discover" aria-label="Jour 1 · Discover">J1</a><a class="toc-day" href="jour-2-specify.html" title="Jour 2 · Specify" aria-label="Jour 2 · Specify">J2</a><a class="toc-day" href="jour-3-prototype.html" aria-current="page" title="Jour 3 · Prototype" aria-label="Jour 3 · Prototype">J3</a><a class="toc-day" href="jour-4-quality.html" title="Jour 4 · Quality" aria-label="Jour 4 · Quality">J4</a><a class="toc-day" href="jour-5-code.html" title="Jour 5 · Code" aria-label="Jour 5 · Code">J5</a></div>
+<span class="toc-head">Jour 3 · Prototype</span>
+<a class="toc-sec" href="#objectif" data-nav="objectif"><span class="toc-n">1</span>Objectifs</a>
+<a class="toc-sec" href="#concepts" data-nav="concepts"><span class="toc-n">2</span>Concepts &amp; Démo</a>
+<a class="toc-sec" href="#pratique" data-nav="pratique"><span class="toc-n">3</span>Les 8 étapes (cloud)</a>
+<div class="toc-children">
+  <a href="#preparer" data-nav="preparer">1 · Repères &amp; produit</a>
+  <a href="#exercice-0" data-nav="exercice-0">2 · Lire ses stories</a>
+  <a href="#rule" data-nav="rule">3 · Créer la rule</a>
+  <a href="#skill" data-nav="skill">4 · Créer la skill</a>
+  <a href="#agent" data-nav="agent">5 · Créer l'agent</a>
+  <a href="#apercu" data-nav="apercu">6 · Aperçu PO</a>
+  <a href="#production" data-nav="production">7 · GO &amp; produire</a>
+  <a href="#verifier" data-nav="verifier">8 · Vérifier QA/Dev</a>
+</div>
+<a class="toc-sec" href="#depannage" data-nav="depannage"><span class="toc-n">4</span>Dépannage &amp; Bilan</a>
+</nav><div class="sidebottom"><div class="sidecard"><strong>Suivi du jour</strong><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div><div class="progress-text" id="progress-text">0 points vérifiés</div><p class="muted" style="margin:8px 0 0;font-size:11.5px">Les points cochés sont mémorisés localement dans ce navigateur.</p></div></div></aside>
 <main class="article" id="main"><div id="top" class="breadcrumb">Guide AI SDLC <span>›</span> Jour 3 <span>›</span> Prototype</div>
 <nav class="daynav" aria-label="Les cinq jours"><a href="index.html">Accueil</a><a href="jour-1-discover.html"><b>J1</b>Discover</a><a href="jour-2-specify.html"><b>J2</b>Specify</a><a href="jour-3-prototype.html" aria-current="page"><b>J3</b>Prototype</a><a href="jour-4-quality.html"><b>J4</b>Quality</a><a href="jour-5-code.html"><b>J5</b>Code</a><a href="produit-notion-like.html">Le produit</a></nav>
-<section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Jour 03 / Prototype / mer. 9 déc.</div><h1 id="hero-title">De l’epic au dossier de transmission,<br><span class="hero-emphasis">avec un seul agent.</span></h1><p>Apprenez à confier à un agent unique tout le travail de design d’une epic : lire ses stories prêtes dans Jira, en déduire les exigences et les parcours, construire un prototype interactif fidèle au produit existant, puis préparer le dossier que liront les agents du QA et du Dev. Vous écrivez vous-même ses briques : une rule <strong>proto-conventions</strong>, une skill <strong>prototyper-epic</strong> et l’agent <strong>epic-designer</strong>. À la fin, une de vos epics a un prototype qui s’ouvre par double-clic et son dossier de transmission.</p><div class="chips"><span class="chip">2 h</span><span class="chip">85 minutes de pratique</span><span class="chip"><a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Cursor + Jira AS2 + produit</a></span><span class="chip">À distance, en individuel</span></div></div><div class="hero-aside" aria-label="Repères de l'atelier"><div class="hero-metric"><span class="metric-label">Briques à écrire</span><strong>03</strong><span class="metric-caption">Une rule, une skill, un agent</span></div><div class="hero-meta"><div class="hero-mini"><strong>8</strong><span>points P1 à P8</span></div><div class="hero-mini"><strong>01</strong><span>epic à prototyper</span></div></div></div></section>
-<p><strong>Guide AI SDLC · Jour 3 · Prototype</strong> <span class="tag ok">Guide complet</span><br><strong>Durée : 2 h, dont 85 minutes de pratique</strong><br><strong>Niveau : débutant accompagné · Format : individuel, à distance</strong><br>Mercredi 9 décembre 2026 · une vingtaine de participants</p>
-<blockquote class="notebox"><p><strong>Objectif</strong><br>Transformer une de vos epics Jira (<a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">projet AS2</a>), avec les stories prêtes du jour 2, en un prototype interactif et un dossier de transmission qu’un agent du jour 4 ou du jour 5 peut lire sans vous. Vous jouez le product owner : vous choisissez l’epic et les stories, vous tranchez les questions ouvertes et vous donnez le GO. Un seul agent fait le reste, de bout en bout.</p></blockquote>
-<p>Vous écrivez vous-même vos briques, et il n’y a <strong>rien à installer</strong>. Ce guide ne donne pas leur texte : pour chaque exercice, il donne <strong>un jalon à atteindre</strong>, <strong>des questions</strong> pour réfléchir, <strong>deux indices</strong> à ouvrir si besoin et <strong>un test</strong> pour vérifier le résultat. Vous n’avez aucune clé à saisir : vos epics et vos stories sont celles dont vous êtes le rapporteur dans <a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">AS2</a>.</p>
-<div class="part-label" id="objectif"><span>1</span>Objectif et livrable</div>
-<section class="chapter" aria-labelledby="parcours"><h2 id="parcours">Le parcours de l’atelier</h2><p class="section-meta">LAB 03 · MERCREDI 9 DÉCEMBRE 2026</p><p>Un exposé, une démonstration, puis quatre exercices : trois briques dans Cursor, puis un prototype et un dossier de transmission produits depuis une de vos epics, relus et rejoués.</p><p><a class="button primary" href="#preparer">Préparer mon atelier <span aria-hidden="true">↗</span></a> <a class="text-link" href="#kit">Ouvrir les références ↓</a></p>
-<aside class="notebox"><strong>Votre epic, votre Jira</strong><p>Vos epics et leurs stories prêtes sont dans <a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">le tableau Jira AS2</a>. L’epic de démonstration de l’animateur sert d’exemple pendant la démo : ne la prenez pas pour vos exercices. Ce guide ne se connecte pas à Jira : toutes les actions ont lieu dans votre Cursor.</p></aside>
-<h2>Les mots du jour</h2><div class="table-wrap"><table><thead><tr><th scope="col">Terme</th><th scope="col">Ce qu’il désigne ici</th></tr></thead><tbody><tr><td>Epic</td><td>Un besoin large, créé au jour 1, avec un périmètre et des critères de réussite. Au jour 2, vous l’avez découpée en stories.</td></tr><tr><td>Story prête</td><td>Une user story publiée au jour 2 avec le label <code>prete</code> : ses critères d’acceptation sont écrits, rien n’y est inventé. Une story <code>brouillon</code> n’est pas prototypée.</td></tr><tr><td>Product Owner (PO)</td><td>La personne qui décide du besoin. Aujourd’hui, c’est vous : vous choisissez, vous tranchez, vous donnez le GO.</td></tr><tr><td>Exigence (REQ)</td><td>Un critère d’acceptation relu comme une exigence : <code>REQ-001</code>, <code>REQ-002</code>… Une exigence par critère, avec la story et l’AC d’origine.</td></tr><tr><td>Parcours et états</td><td>Les étapes qu’un utilisateur suit, et les états de l’écran à chaque étape : nominal, vide, chargement, erreur, droits insuffisants.</td></tr><tr><td>Prototype</td><td>Une simulation HTML interactive, en données fictives, qui s’ouvre par double-clic. Il montre ce que la story demande ; il n’est pas du code à reprendre.</td></tr><tr><td>Carte de réutilisation</td><td>La liste de ce que le prototype reprend du produit existant, de ce qui est nouveau et de ce que le produit ne sait pas faire.</td></tr><tr><td>Handoff (transmission)</td><td>Le dossier <code>handoff/</code> que lisent les agents du QA (jour 4) et du Dev (jour 5), sans voir votre conversation.</td></tr><tr><td>Question ouverte (OQ) et hypothèse (HYP)</td><td>Ce qui n’est pas dans la story ne s’invente pas : un comportement ajouté au prototype est une <code>HYP-NN</code> qui renvoie à une <code>OQ-NN</code>, bloquante ou non pour l’implémentation.</td></tr><tr><td>Definition of Done (DoD)</td><td>Les huit points P1 à P8 qu’un prototype et son dossier doivent satisfaire pour être « complets ».</td></tr><tr><td>Rule</td><td>Une consigne permanente que Cursor ajoute à chaque conversation de l’agent, sans qu’on l’appelle.</td></tr><tr><td>Skill</td><td>Une méthode en plusieurs étapes que l’agent suit quand on l’appelle, ici par <code>/prototyper-epic</code>.</td></tr><tr><td>Subagent</td><td>Un agent lancé à part, avec sa propre mission et son propre contexte : il ne voit pas votre conversation. Ici, <code>epic-designer</code>.</td></tr><tr><td>MCP</td><td>Le connecteur qui permet à Cursor de lire dans Jira, installé au jour 1.</td></tr></tbody></table></div>
-<h2>Ce que vous saurez faire</h2><p>Confier à un agent unique tout le travail de design d’une epic, en gardant l’humain aux bons endroits : l’aperçu, le GO et la relecture. Produire un prototype fidèle à un produit existant, en disant clairement ce qui est réutilisé, nouveau, hypothétique ou impossible. Livrer un dossier que les agents des jours 4 et 5 lisent sans vous. Vous repartez avec trois briques réutilisables en mission et un dossier de transmission traçable.</p>
-<h2>Trois briques, trois rôles</h2><div class="table-wrap"><table><thead><tr><th scope="col">Brique</th><th scope="col">Fichier</th><th scope="col">Rôle</th><th scope="col">Dialogue avec vous</th></tr></thead><tbody><tr><td>Rule</td><td><code>.cursor/rules/proto-conventions.mdc</code></td><td>Consigne permanente de prototypage : produit existant réutilisé, rien d’inventé, prototype qui s’ouvre par double-clic, données fictives, produit intact.</td><td>Aucun : elle s’applique à chaque conversation.</td></tr><tr><td>Skill</td><td><code>.cursor/skills/prototyper-epic/</code></td><td>Retrouver vos epics et stories prêtes, vous faire choisir, demander l’aperçu, attendre votre GO, relire le résultat avec vous.</td><td>Oui : tous les allers-retours avec le PO.</td></tr><tr><td>Agent</td><td><code>.cursor/agents/epic-designer.md</code></td><td>Le seul agent du design : lire l’epic et ses stories dans Jira, puis livrer seul les exigences, le prototype et le dossier de transmission.</td><td>Non : il reçoit un message et rend un récapitulatif.</td></tr><tr><td>Bonus : mode trace</td><td>Un mode de <code>epic-designer</code></td><td>Laisser un commentaire de trace sur chaque story, après un GO explicite.</td><td>Un GO, rien d’autre.</td></tr></tbody></table></div>
-<h2>Pourquoi un seul agent</h2><p>La première version de l’atelier enchaînait trois agents : un pour les parcours, un pour les maquettes, un pour le prototype. Chacun avait sa configuration, sa revue et son passage de relais, et le contexte se perdait à chaque étape. Un seul agent garde tout le contexte, de la lecture des stories au dossier de transmission. Deux points d’arrêt humains suffisent : l’aperçu avant le GO, puis la relecture du prototype.</p>
-<h2>Pourquoi un agent plutôt qu’une skill pour produire</h2><p>La skill dialogue avec vous ; l’agent, lui, démarre avec un contexte vide et ne peut pas vous poser de question. Cet isolement est un avantage : il lit vos stories et produit son dossier comme le feront les agents des jours 4 et 5, qui ne voient que ce qui est écrit. Une décision restée dans le chat, il ne la voit pas : c’est pourquoi la skill la lui transmet mot pour mot.</p>
-</section>
-<div class="part-label" id="prerequis"><span>2</span>Prérequis</div>
-<section class="chapter" aria-labelledby="preparer"><h2 id="preparer">Avant de commencer · Exercice 0</h2><p class="section-meta">PRÉREQUIS · PUIS PRATIQUE · 00:20–00:25 · 5 MIN</p><p>Le MCP Atlassian a été connecté au jour 1 et vos stories ont été publiées au jour 2. Il reste à vérifier que Cursor les lit, et à poser le produit à côté de votre travail.</p>
-<div class="step"><div class="step-num">1</div><div><h3>Rassembler vos repères</h3><ul><li>Cursor ouvert sur votre dossier de travail de la semaine, en mode Agent.</li><li>Votre compte Jira de formation, celui de la connexion MCP. Il est le rapporteur de vos stories : c’est lui qui vous permet de les retrouver.</li><li>Le <a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">projet Jira AS2</a> ouvert dans un onglet du navigateur, pour vérifier vos stories.</li><li><strong>Une</strong> de vos epics du jour 2, avec au moins une story <code>prete</code>. Choisissez celle dont les critères d’acceptation sont les plus clairs.</li></ul></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Cloner le produit · 2 min</h3><p><strong>À faire :</strong> dans le terminal de Cursor, à la racine de votre dossier de travail, clonez le produit existant dans un dossier nommé <code>produit</code>. Il reste en lecture seule : l’agent le lit pour réutiliser son design, il n’y écrit jamais.</p><div class="codewrap"><div class="codebar"><span>À lancer à la racine de votre dossier de travail</span><button class="copy-btn" type="button">Copier</button></div><pre><code>git clone https://github.com/viviencolas/AI-SDLC-Application-Notion-Like produit</code></pre></div><p><strong>À vérifier :</strong> le dossier <code>produit/</code> contient <code>README.md</code> et <code>public/style.css</code>.</p></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Exercice 0 · Lire ses stories prêtes et le produit sans rien créer · 3 min</h3><p><strong>À faire :</strong> ouvrez un nouveau chat Agent et collez ce prompt. C’est le seul prompt fourni de la journée.</p><div class="codewrap"><div class="codebar"><span>À copier dans un nouveau chat Agent</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Avec les outils MCP Atlassian déjà connectés, cherche sur le site
-https://one-atlas-jghm.atlassian.net, projet AS2
-(https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2),
-mes stories prêtes, dont je suis le rapporteur :
-project = AS2 AND reporter = currentUser() AND labels = prete
+<section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Jour 03 / Prototype / mer. 9 déc.</div><h1 id="hero-title">De l'epic au prototype,<br><span class="hero-emphasis">avec un seul agent dans le cloud.</span></h1><p>En huit étapes guidées par copier-coller sur <strong>cursor.com/agents</strong>, vous créez une rule, une skill et un agent unique (<strong>epic-designer</strong>). Sans rien installer, sans Git local : l'agent lit vos stories prêtes dans Jira, réutilise le produit existant et livre votre prototype interactif ainsi que le dossier de transmission pour les jours 4 et 5.</p><div class="chips"><span class="chip">2 h</span><span class="chip">8 étapes guidées</span><span class="chip"><a href="https://cursor.com/agents" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Cursor Cloud</a></span><span class="chip"><a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Jira AS2</a></span></div></div><div class="hero-aside" aria-label="Repères de l'atelier"><div class="hero-metric"><span class="metric-label">Briques à créer</span><strong>03</strong><span class="metric-caption">Par prompts copier-coller</span></div><div class="hero-meta"><div class="hero-mini"><strong>08</strong><span>étapes guidées</span></div><div class="hero-mini"><strong>01</strong><span>agent unique</span></div></div></div></section>
+<p><strong>Guide AI SDLC · Jour 3 · Prototype</strong> <span class="tag ok">Parcours Cursor Cloud</span><br><strong>Durée : 2 h, dont 85 minutes de pratique</strong><br><strong>Format : individuel, dans le navigateur (cursor.com/agents), sans installation</strong><br>Mercredi 9 décembre 2026</p>
+<blockquote class="notebox"><p><strong>Objectif</strong><br>Transformer une de vos epics Jira (<a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC" target="_blank" rel="noopener">projet AS2</a>) et une ou deux de ses stories prêtes en un prototype HTML interactif fidèle au produit existant, accompagné de son dossier de transmission pour le QA (jour 4) et le Dev (jour 5). Tout se fait dans <strong>Cursor Cloud</strong> sur votre dépôt Origin des jours 1 et 2.</p></blockquote>
+<div class="part-label" id="objectif"><span>1</span>Objectifs</div>
+<section class="chapter" aria-labelledby="parcours"><h2 id="parcours">Le parcours de l'atelier</h2><p class="section-meta">LAB 03 · MERCREDI 9 DÉCEMBRE 2026</p><p>Aucune installation, aucun kit à télécharger, aucun Git sur votre poste : vous suivez huit étapes numérotées en copiant-collant les prompts dans <a href="https://cursor.com/agents" target="_blank" rel="noopener">cursor.com/agents</a>. Chaque prompt crée ou teste une brique et l'enregistre sur la branche <code>main</code> de votre dépôt Origin.</p>
+<p><a class="button primary" href="#preparer">Démarrer l'étape 1 <span aria-hidden="true">↗</span></a></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Brique</th><th scope="col">Fichier créé dans votre dépôt</th><th scope="col">Son rôle</th></tr></thead><tbody><tr><td>Rule</td><td><code>.cursor/rules/proto-conventions.mdc</code></td><td>Consignes permanentes : réutiliser le produit, ne rien inventer, prototype autonome, ne jamais toucher à <code>produit/</code>.</td></tr><tr><td>Skill</td><td><code>.cursor/skills/prototyper-epic/SKILL.md</code></td><td>Conduit le dialogue avec vous : retrouve vos epics, limite à 1 ou 2 stories, demande l'aperçu, attend votre GO.</td></tr><tr><td>Agent unique</td><td><code>.cursor/agents/epic-designer.md</code></td><td>Lit Jira, réutilise le produit et livre seul <code>brief.md</code>, <code>prototype/</code> et <code>handoff/</code>.</td></tr></tbody></table></div></section>
+
+<div class="part-label" id="concepts"><span>2</span>Concepts et démonstration</div>
+<section class="chapter" aria-labelledby="concepts-ref"><h2 id="concepts-ref">Un seul agent, deux garde-fous humains</h2><p class="section-meta">CONCEPTS · 00:00–00:20 · 20 MIN</p><p>Au lieu d'enchaîner trois agents, un seul agent (<code>epic-designer</code>) fait tout le travail de design de bout en bout. Vous gardez la main grâce à deux points d'arrêt obligatoires :</p>
+<ol>
+<li><strong>L'aperçu (mode <code>aperçu</code>)</strong> : l'agent lit vos stories et le produit, puis liste les exigences, les états, ce qui est réutilisé, ce qui est nouveau et les questions ouvertes. <em>Il n'écrit aucun fichier.</em></li>
+<li><strong>Le GO explicite</strong> : la production ne démarre que lorsque vous écrivez exactement <code>GO prototype &lt;EPIC&gt; &lt;STORIES&gt;</code>. L'agent livre alors <code>design-output/&lt;EPIC&gt;/</code> au statut <code>review_required</code>.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ce que l'agent livre dans design-output/&lt;EPIC&gt;/</th><th scope="col">Pour qui</th></tr></thead><tbody><tr><td><code>brief.md</code></td><td>Le PO : stories lues, exigences REQ-NNN, carte de réutilisation, décisions et questions ouvertes.</td></tr><tr><td><code>prototype/index.html</code> + <code>assets/</code></td><td>Le PO et les utilisateurs : prototype interactif fidèle au produit, avec données fictives et bouton Réinitialiser.</td></tr><tr><td><code>handoff/</code></td><td>Les agents du jour 4 (QA) et du jour 5 (Dev) : manifeste JSON, critères d'acceptation, traçabilité, brief d'implémentation, prompt Dev.</td></tr></tbody></table></div></section>
+
+<div class="part-label" id="pratique"><span>3</span>Les 8 étapes guidées (Cursor Cloud)</div>
+<section class="chapter" aria-labelledby="preparer"><h2 id="preparer">Étape 1 · Rassembler vos repères et poser le produit</h2><p class="section-meta">PRÉPARATION · 00:20–00:25 · 5 MIN</p><p><strong>Objectif :</strong> ouvrir votre dépôt Origin dans Cursor Cloud et y ajouter le code du produit « notion like » dans <code>produit/</code>, par un simple copier-coller.</p>
+<div class="step"><div class="step-num">1</div><div><h3 id="etape-1-1">1.1 · Ouvrir Cursor Cloud</h3><p>Ouvrez <a href="https://cursor.com/agents" target="_blank" rel="noopener">cursor.com/agents ↗</a>, sélectionnez votre dépôt Origin (créé au jour 1 ou au jour 2) et la branche <code>main</code> dans les sélecteurs au-dessus du prompt.</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h3 id="etape-1-2">1.2 · Copier le produit dans produit/</h3><p>Démarrez un nouveau chat sur votre dépôt (branche <code>main</code>) et collez ce prompt :</p><div class="codewrap"><div class="codebar"><span>Prompt · ajouter le dossier produit/</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Clone le dépôt du produit existant dans un dossier nommé produit/ à la racine de ce dépôt :
+https://github.com/viviencolas/AI-SDLC-Application-Notion-Like
+Supprime le sous-dossier produit/.git pour que produit/ soit un dossier simple dans ce dépôt.
+Vérifie que produit/README.md et produit/public/style.css existent.
+Enregistre ensuite sur la branche main (commit et push), sans créer d&#x27;autre branche.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Le dossier <code>produit/</code> apparaît à la racine de votre dépôt avec <code>produit/README.md</code> et <code>produit/public/style.css</code>, enregistré sur <code>main</code>.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e1-cloud"><span>Je suis sur cursor.com/agents avec mon dépôt Origin et la branche main.</span></label><label class="check"><input type="checkbox" data-check="e1-produit"><span>Le dossier produit/ est présent sur main (visible dans cursor.com/codebase).</span></label></section>
+
+<section class="chapter" aria-labelledby="exercice-0"><h2 id="exercice-0">Étape 2 · Lire ses stories prêtes sans rien créer</h2><p class="section-meta">EXERCICE 0 · 3 MIN</p><p><strong>Objectif :</strong> vérifier que Cursor Cloud lit bien vos stories prêtes dans Jira AS2 et voit le dossier <code>produit/</code>.</p>
+<div class="step"><div class="step-num">1</div><div><h3>2.1 · Lancer le prompt de lecture</h3><p>Dans un nouveau chat (votre dépôt, branche <code>main</code>), collez ce prompt :</p><div class="codewrap"><div class="codebar"><span>Prompt · lire mes stories prêtes</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Avec les outils MCP Atlassian déjà connectés, cherche sur le site
+https://one-atlas-jghm.atlassian.net, projet AS2, mes stories prêtes :
+project = AS2 AND (assignee = currentUser() OR reporter = currentUser()) AND labels = prete
 Ne crée rien, ne modifie rien, ne commente rien.
 
-Regroupe-les par epic parente. Pour chaque story, donne :
-1. sa clé, son titre et son epic ;
-2. le nombre de ses critères d'acceptation AC-N ;
-3. le contenu de sa section « Écrans, données et états ».
+Regroupe-les par epic parente et affiche, pour chaque epic :
+1. sa clé et son titre ;
+2. la liste de ses stories prêtes (clé, titre, nombre de critères AC-N).
 
-Lis ensuite produit/README.md et dis en deux phrases ce que le produit
-sait faire et ce qu'il ne sait pas faire.
+Vérifie aussi que produit/public/style.css existe dans ce dépôt.
+Si tu ne trouves aucune story prête, dis-le et arrête-toi.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La liste de vos epics et de leurs stories <code>prete</code> s’affiche, et l’agent confirme que <code>produit/public/style.css</code> existe. Rien n’est créé dans Jira.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e2-jira"><span>Cursor Cloud lit mes epics et stories prêtes dans AS2 et voit produit/.</span></label></section>
 
-Si tu ne trouves pas le site, le projet, aucune story prête ou le
-dossier produit/, dis-le et arrête-toi.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Vos stories prêtes s’affichent, regroupées par epic, avec leur nombre de critères et leur section « Écrans, données et états », puis deux phrases sur le produit : il sait créer des pages imbriquées faites de blocs, et il n’a ni compte, ni droit, ni commentaire. Aucun ticket n’est créé. Si Cursor demande une confirmation pour un outil MCP de lecture, acceptez-la ; ne désactivez pas globalement les protections.</p></div></div></div>
-<div class="table-wrap"><table><thead><tr><th scope="col">Si…</th><th scope="col">Alors</th></tr></thead><tbody><tr><td>Aucun outil Atlassian n’est proposé</td><td>Dans les paramètres de Cursor, section MCP, vérifiez que le serveur Atlassian est activé, relancez l’authentification, puis ouvrez un nouveau chat.</td></tr><tr><td>Mauvais site ou accès refusé</td><td>Reconnectez-vous avec votre compte de formation et choisissez le site <a href="https://one-atlas-jghm.atlassian.net" target="_blank" rel="noopener"><code>one-atlas-jghm.atlassian.net</code></a>.</td></tr><tr><td>La skill ne trouve aucune epic alors que Jira en montre</td><td>Le compte connecté au MCP n’est pas le rapporteur de ces stories : la recherche porte sur <code>reporter = currentUser()</code>. Reconnectez le bon compte, ou, pour une epic de démonstration créée par l’animateur, donnez-lui une dérogation écrite de votre main (par exemple « Dérogation : traiter AS2-20 malgré son rapporteur »), que la skill transmet mot pour mot à l’agent.</td></tr><tr><td>Aucune story prête</td><td>Retournez à votre epic du jour 2 : seules les stories <code>prete</code> sont prototypées. Si vous n’avez que des stories <code>brouillon</code>, prévenez l’animateur : il vous donne le texte d’une story de secours à coller dans le chat, et vous continuez avec elle.</td></tr><tr><td>Le dossier <code>produit/</code> est introuvable</td><td>Clonez-le (étape 2). Sans Git, téléchargez le dépôt en ZIP depuis GitHub et décompressez-le dans un dossier nommé <code>produit</code>.</td></tr><tr><td>La section « Écrans, données et états » est vide</td><td>Gardez la story : l’agent en fera des questions ouvertes plutôt que des inventions.</td></tr></tbody></table></div><p><a class="text-link" href="#aide">Fiche de dépannage complète ↓</a></p>
-<label class="check"><input type="checkbox" data-check="pre-stories"><span>Mes stories prêtes sont listées, regroupées par epic, et j’ai choisi l’epic à prototyper.</span></label><label class="check"><input type="checkbox" data-check="pre-produit"><span>Le dossier produit/ est présent et Cursor en lit le README.</span></label>
-</section>
-<div class="part-label" id="deroule"><span>3</span>Déroulé</div>
-<section class="chapter" aria-labelledby="horaire"><h2 id="horaire">120 minutes, étape par étape</h2><p class="section-meta">LAB 03 · 2 H, DONT 85 MIN DE PRATIQUE · À DISTANCE</p><div class="table-wrap"><table><thead><tr><th scope="col">Repère</th><th scope="col">Activité</th><th scope="col">Format</th></tr></thead><tbody><tr><td>00:00–00:10</td><td>Exposé : de la story au dossier de transmission, un seul agent, les points P1 à P8</td><td>Collectif · 10 min</td></tr><tr><td>00:10–00:20</td><td>Démonstration de l’agent sur l’epic de l’animateur</td><td>Démonstration · 10 min</td></tr><tr><td>00:20–00:25</td><td>Ouverture de son espace de travail et clone du produit, puis exercice 0 · Lire ses stories prêtes et le produit</td><td>Pratique · 5 min</td></tr><tr><td>00:25–00:35</td><td>Exercice 1 · Écrire la rule proto-conventions</td><td>Pratique · 10 min</td></tr><tr><td>00:35–00:50</td><td>Exercice 2 · Concevoir et écrire la skill prototyper-epic</td><td>Pratique · 15 min</td></tr><tr><td>00:50–01:25</td><td>Exercice 3 · Écrire l’agent epic-designer, demander l’aperçu, donner le GO, produire</td><td>Pratique · 35 min</td></tr><tr><td>01:25–01:45</td><td>Exercice 4 · Relire le prototype, lire le dossier à froid, relancer sans doublon</td><td>Pratique · 20 min</td></tr><tr><td>01:45–02:00</td><td>Bilan : démo croisée, tour de table, partage des briques</td><td>Bilan · 15 min</td></tr></tbody></table></div>
-<h2>Avancer à distance</h2><p>Chaque participant travaille sur son poste, sur une de ses epics, avec son propre compte Jira. Suivez les exercices dans l’ordre : chacun s’appuie sur le précédent. Si vous restez bloqué, suivez la <a href="#solutions">marche à suivre pour se débloquer</a>, puis écrivez dans le chat de la visioconférence. Pour être aidé, indiquez l’étape, le titre de votre epic et la réponse de l’agent, sans jamais partager de secret.</p>
-<p class="muted">Le <a href="#trace">bonus Trace</a> se fait dans le temps restant, sans décaler le bilan. Les cases cochées sont mémorisées uniquement dans ce navigateur et ne sont pas transmises aux formateurs. Cocher une case est un repère personnel, pas une validation automatique.</p>
-</section>
-<div class="part-label" id="concepts"><span>4</span>Concepts et référentiel</div>
-<section class="chapter" aria-labelledby="referentiel"><h2 id="referentiel">Notre référentiel · lire, réutiliser, construire, transmettre</h2><p class="section-meta">CE QUE L’EXPOSÉ PRÉSENTE · À RELIRE PENDANT LES EXERCICES</p><h3>Un prototype est un contrat entre agents</h3><p>Dès le jour 4 et le jour 5, ce sont des agents qui lisent votre travail : celui du QA écrit ses tests à partir de vos critères, celui du Dev implémente à partir de votre brief. Ils ne voient ni votre conversation ni le PO, seulement les fichiers. Un prototype qui s’affiche bien mais dont les règles ne sont écrites nulle part ne leur sert à rien : la valeur du jour 3 est autant dans le dossier de transmission que dans les écrans.</p>
-<h3>De l’epic au dossier : cinq temps</h3><ol><li><strong>Lire.</strong> L’epic et ses stories prêtes, dans Jira, avec leurs critères cités mot pour mot. Ce qui manque devient une question, jamais une invention.</li><li><strong>Réutiliser.</strong> La carte de réutilisation : ce que le produit existant fournit déjà (design, écrans, fonctionnalités), ce qui est nouveau, ce qu’il ne sait pas faire.</li><li><strong>Exiger.</strong> Un REQ par critère d’acceptation, puis le parcours de chaque story avec ses états.</li><li><strong>Construire.</strong> Le prototype : le design du produit, des données fictives, une action simulée pour chaque exigence, un bouton de remise à zéro.</li><li><strong>Transmettre.</strong> Le dossier <code>handoff/</code>, puis un contrôle à froid qui relit tout comme le feront les agents des jours 4 et 5.</li></ol><p>Un seul agent enchaîne ces cinq temps. Il s’arrête une première fois après les trois premiers, pour un <strong>aperçu</strong> qui n’écrit rien : vous y tranchez les questions ouvertes, puis vous donnez le <strong>GO</strong>. Il construit et transmet ensuite, et vous relisez le résultat.</p>
-<h3>Réutiliser l’existant, et dire ce qui ne l’est pas</h3><p>Le produit « notion like » joue le rôle du design system : le prototype reprend sa feuille de style, ses classes, sa barre latérale et ses écrans, pour que la nouveauté se voie à sa place réelle. Chaque élément se classe en trois catégories : <em>réutilisé</em> (il existe, avec son fichier), <em>nouveau</em> (la story le demande) ou <em>impossible aujourd’hui</em> (la story le suppose, le produit ne le permet pas). Exemple : un commentaire a un auteur, mais le produit n’a ni compte ni droit. Ce n’est pas une erreur du prototype, qui simule des personnes fictives : c’est une question ouverte <strong>bloquante</strong> pour l’implémentation, à écrire dans le dossier. Pour savoir où lire, voir <a href="#kit-reperes">les repères sur le produit</a> ; pour le contexte, la page <a href="produit-notion-like.html">Le produit</a>.</p>
-<h2>Les points P1 à P8</h2><p>Ces huit points disent ce qui rend un prototype et son dossier exploitables par un humain et par un agent. Ce sont des lignes directrices pour le contrôle à froid, pas une barrière : un dossier qui en rate un est quand même livré, avec la liste de ses points à compléter. Chaque point reçoit un statut : satisfait, à compléter ou non applicable, toujours justifié.</p><div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Point</th><th scope="col">Ce qu’il vérifie</th><th scope="col">Question de contrôle</th></tr></thead><tbody><tr><td>P1</td><td>Traçabilité</td><td>Chaque AC retenu a un REQ, au moins un état et au moins une action du prototype. Aucun REQ n’est orphelin.</td><td>Si je supprime un écran, quel AC perd son seul état ?</td></tr><tr><td>P2</td><td>États</td><td>Nominal, vide, erreur, droits insuffisants, chargement : ceux que la story cite ou implique.</td><td>La story parle-t-elle d’un état que le prototype ne montre pas ?</td></tr><tr><td>P3</td><td>Fidélité au produit</td><td>Feuille de style, classes et écrans du produit repris ; carte de réutilisation écrite.</td><td>Ce bouton existe-t-il déjà dans le produit, avec quelle classe ?</td></tr><tr><td>P4</td><td>Rien d’inventé</td><td>Tout comportement, texte, droit ou chiffre sans source est une hypothèse (HYP-NN) suivie d’une question ouverte (OQ-NN).</td><td>Cette phrase d’erreur vient-elle de la story ou de moi ?</td></tr><tr><td>P5</td><td>Données fictives et reprise à zéro</td><td>Aucune donnée réelle ; un bouton « Réinitialiser » remet le prototype dans son état initial.</td><td>Un parcours puis « Réinitialiser » : retrouve-t-on l’état de départ ?</td></tr><tr><td>P6</td><td>Autonomie</td><td>Le prototype s’ouvre par double-clic, sans serveur ni réseau : une feuille de style liée, aucun <code>@import</code>, aucun module ES, aucun <code>fetch</code>, aucune adresse <code>http</code>.</td><td>Le prototype fonctionne-t-il si je coupe le Wi-Fi et que j’ouvre le fichier directement ?</td></tr><tr><td>P7</td><td>Transmission complète et honnête</td><td>Les cinq fichiers de <code>handoff/</code> existent, le manifeste est valide, le statut est <code>review_required</code> tant que personne n’a validé, les questions bloquantes sont listées.</td><td>Un agent qui lit seulement <code>handoff/</code> sait-il ce qu’il peut commencer, et ce qui le bloque ?</td></tr><tr><td>P8</td><td>Produit intact</td><td>Aucun fichier du produit n’a été modifié ; tout est écrit dans <code>design-output/&lt;EPIC&gt;/</code>.</td><td>Que montre <code>git status</code> dans <code>produit/</code> ?</td></tr></tbody></table></div>
-<h2>Ce que le prototype montre, et ce qu’il ne prouve pas</h2><p>Un prototype est une simulation : données fictives, utilisateurs simulés, chargement et échecs déclenchés à la main. Il montre ce que la story demande. Il ne prouve ni la faisabilité technique, ni l’adoption, et son code n’est pas à reprendre : l’agent du jour 5 s’en sert comme référence de comportement.</p>
-<aside class="contract"><strong>Un agent ne valide pas à votre place</strong><p>Le statut du dossier est <code>review_required</code> tant que le sponsor et les utilisateurs n’ont pas relu le prototype. Il ne passe à <code>ready_for_implementation</code> que si les deux validations sont enregistrées. L’agent ne change jamais ce statut seul.</p></aside>
-<h2>Le contrat avec les jours 4 et 5</h2>
-<aside class="contract"><strong>Non négociable : les jours 4 et 5 lisent ce dossier tel quel</strong><ul><li>Tout est écrit dans <code>design-output/&lt;EPIC&gt;/</code>, où <code>&lt;EPIC&gt;</code> est la clé Jira de l’epic, avec des chemins relatifs à votre dossier de travail.</li><li>Le manifeste est valide contre le schéma de la <a href="#kit-schema">référence</a>, avec le statut <code>review_required</code>.</li><li>Chaque AC retenu a un REQ, un état et une action repérable par <code>data-act</code>.</li><li>Aucune estimation, aucun chemin absolu, aucun secret, aucune donnée réelle.</li></ul></aside>
-<div class="codewrap"><div class="codebar"><span>Arborescence livrée par l’agent</span><button class="copy-btn" type="button">Copier</button></div><pre><code>design-output/&lt;EPIC&gt;/
-├── brief.md                        stories lues, REQ, parcours, réutilisation, décisions du PO, questions ouvertes
-├── prototype/
-│   ├── index.html                  s'ouvre par double-clic
-│   └── assets/                     styles.css, data.js, app.js (et d'autres scripts classiques si besoin)
-└── handoff/
-    ├── handoff-manifest.json       l'index lisible par une machine
-    ├── ACCEPTANCE_CRITERIA.md      pour le QA (jour 4)
-    ├── TRACEABILITY.md             pour le QA et le Dev
-    ├── IMPLEMENTATION_BRIEF.md     pour le Dev (jour 5)
-    └── PROMPT_FOR_DEV_AGENT.md     le prompt de départ du jour 5</code></pre></div>
-<div class="table-wrap"><table><thead><tr><th scope="col">Fichier</th><th scope="col">Lecteur</th><th scope="col">Contenu attendu</th></tr></thead><tbody><tr><td><code>ACCEPTANCE_CRITERIA.md</code></td><td>QA</td><td>Par story : chaque AC en Gherkin, mot pour mot, avec son origine (Source, Dérivé ou Hypothèse), son REQ, l’état et l’action du prototype qui permettent de l’observer, et des données de test fictives.</td></tr><tr><td><code>TRACEABILITY.md</code></td><td>QA, Dev</td><td>Le tableau story, AC, REQ, état, action ; les actions du prototype et leur transition ; ce qui n’est pas couvert ; ce qui a été vérifié et ce qui ne l’a pas été.</td></tr><tr><td><code>IMPLEMENTATION_BRIEF.md</code></td><td>Dev</td><td>Contexte et objectifs ; REQ ; parcours et états ; réutilisation du produit ; règles métier ; questions ouvertes bloquantes. Aucune décision technique n’y est imposée.</td></tr><tr><td><code>PROMPT_FOR_DEV_AGENT.md</code></td><td>Dev</td><td>Un prompt prêt à coller : d’abord vérifier le statut, puis lire les sources dans l’ordre, les garde-fous, les livrables attendus.</td></tr><tr><td><code>handoff-manifest.json</code></td><td>Tous</td><td>L’index : epic, stories, statut, sources, artefacts, REQ, couverture, questions ouvertes, validations.</td></tr></tbody></table></div>
-<h3>Les identifiants du dossier</h3><div class="table-wrap"><table><thead><tr><th scope="col">Identifiant</th><th scope="col">Sens</th></tr></thead><tbody><tr><td><code>REQ-NNN</code></td><td>Une exigence, déduite d’un critère d’acceptation. Numérotation continue sur l’epic.</td></tr><tr><td><code>AC-N</code></td><td>Un critère d’acceptation de la story, repris mot pour mot.</td></tr><tr><td><code>D-NN</code></td><td>Un critère dérivé, déduit de la section « Écrans, données et états » ou d’une bonne pratique, sans contredire la story.</td></tr><tr><td><code>HYP-NN</code></td><td>Une hypothèse du prototype, sans source dans la story. Elle renvoie à une question ouverte et ne se teste pas comme une exigence avant décision du PO.</td></tr><tr><td><code>OQ-NN</code></td><td>Une question ouverte, bloquante ou non pour l’implémentation.</td></tr><tr><td><code>ACT-NNN</code></td><td>Une action simulée du prototype, repérée par <code>data-act="ACT-NNN"</code>.</td></tr></tbody></table></div>
-<h2>À vous de juger</h2><p class="exercise">Le prototype d’une story « Épingler une page » charge une police depuis un site en ligne, affiche un bouton « Supprimer » qui ne fait rien, signale « Quota dépassé (limite : 50) » alors que la story ne parle d’aucune limite, n’a pas d’état vide, et son manifeste indique <code>ready_for_implementation</code>.</p>
-<details><summary>Voir les défauts à repérer</summary><p>La police en ligne empêche l’ouverture hors réseau (P6). Le bouton sans comportement n’est pas traçable : il n’a ni action ni transition (P1). La limite de 50 est inventée : elle devait être une hypothèse avec sa question ouverte (P4). L’état vide demandé par la story n’est pas montré (P2). Le statut est prématuré : personne n’a validé le prototype, il devait rester <code>review_required</code> (P7). Les exemples annotés de <a href="#kit-exemples">la référence</a> détaillent ces défauts.</p></details>
-<p><a class="text-link" href="#kit">Récupérer les fichiers de référence ↓</a></p>
-</section>
-<section class="chapter" aria-labelledby="demo"><h2 id="demo">Démo · l’epic de démonstration de l’animateur</h2><p class="section-meta">DÉMONSTRATION · 00:10–00:20 · 10 MIN</p><p>L’animateur exécute la chaîne complète sur son epic d’exemple, avec une story prête. Observez ce que décide le PO et ce que fait chaque brique. Le résultat attendu est dans <a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/tree/main/ateliers/03-prototype/exemple" target="_blank" rel="noopener">le dossier d’exemple du dépôt</a>.</p>
-<div class="epic-card"><div class="epic-head"><span class="epic-key">Epic de démo</span><strong>Gestion des commentaires</strong><span class="epic-type">AS2-20 · story prête AS2-23 · US-01 Commenter une page</span></div><div class="epic-grid"><div><h4>Dans le périmètre de la story</h4><ul><li>Commenter une page entière</li><li>Afficher les commentaires dans un panneau latéral, avec l’auteur et l’horodatage</li><li>Modifier et supprimer son propre commentaire</li></ul><h4>Hors périmètre</h4><ul><li>Commentaire sur un passage, réponses en fil, notifications (US-02 à US-04)</li><li>Citation @, assignation, résolution, lecture seule (US-05 à US-08)</li></ul></div><div><h4>Sept critères d’acceptation</h4><ul><li>AC-1 · publier sans modifier la page</li><li>AC-2 · refuser un commentaire vide</li><li>AC-3 · modifier, avec la mention « modifié »</li><li>AC-4 · supprimer son commentaire</li><li>AC-5 · pas de « Supprimer » sur le commentaire d’un autre</li><li>AC-6 · retirer les commentaires d’un compte supprimé</li><li>AC-7 · signaler un échec de publication</li></ul></div></div></div>
-<h3>1. Choix de l’epic et des stories</h3><p>La skill liste les epics de l’animateur qui ont des stories prêtes et le laisse choisir, puis propose la story qui forme un parcours cohérent. Elle ne propose aucune story <code>brouillon</code>.</p>
-<h3>2. Aperçu, puis questions tranchées par le PO</h3><p>L’agent rend, sans rien écrire, les sept exigences, les états à montrer (chargement, vide, saisie, erreurs, droits), la carte de réutilisation et les questions ouvertes. Il relève par exemple que le produit n’a ni compte ni droit, alors que AC-1, AC-5 et AC-6 supposent un auteur, un droit de suppression et un compte à supprimer : question bloquante, que le PO laisse ouverte. Il tranche en revanche une ou deux questions de libellé, que la skill cite mot pour mot au GO.</p>
-<h3>3. GO, puis production</h3><p>Le PO tape <code>GO prototype &lt;EPIC&gt; &lt;STORY&gt;</code>. L’agent construit le prototype dans le design du produit, écrit le dossier <code>handoff/</code> et relit tout à froid.</p>
-<h3>4. Relecture et dossier</h3><p>L’animateur ouvre le prototype par double-clic, parcourt AC-1, AC-2 et AC-7 avec le panneau Scénario, puis montre <code>handoff/</code> : traçabilité, manifeste au statut <code>review_required</code>, questions bloquantes. L’agent rend un récapitulatif de ce type :</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Story</th><th scope="col">REQ</th><th scope="col">États</th><th scope="col">Actions</th><th scope="col">Points DoD à compléter</th><th scope="col">Questions ouvertes</th></tr></thead><tbody><tr><td>AS2-23</td><td>7</td><td>12</td><td>14</td><td>P1 · une exigence non fonctionnelle sans REQ (OQ-11)</td><td>20, dont 6 bloquantes</td></tr></tbody></table></div>
-<p><strong>Ce que décide l’humain.</strong> Le PO choisit l’epic et les stories, tranche chaque question qu’il peut trancher, tape le GO et relit le prototype. L’agent ne démarre jamais seul, ne valide rien et n’écrit pas dans Jira.</p>
-</section>
-<section class="chapter" aria-labelledby="rule"><h2 id="rule">Exercice 1 · Écrire la rule proto-conventions</h2><p class="section-meta">PRATIQUE · 00:25–00:35 · 10 MIN</p><p>Votre mission : écrire une consigne permanente de prototypage, que l’agent applique dans chaque conversation sans que vous ayez à la rappeler.</p>
-<aside class="notebox"><strong>Comment avancer dans les exercices</strong><p>Chaque exercice vous donne un <strong>jalon</strong> à atteindre, des <strong>questions</strong> auxquelles réfléchir avant d’écrire, des <strong>indices</strong> repliés et un <strong>test</strong> qui prouve que la brique fonctionne. Essayez d’abord seul. Si vous êtes bloqué depuis trois minutes, ouvrez l’indice 1, puis l’indice 2, puis appelez l’animateur. Les briques de référence sont partagées au bilan.</p></aside>
-<div class="milestone"><strong>Jalon de l’exercice 1</strong><ul><li>Dans tout nouveau chat, l’agent réutilise le design du produit, n’invente ni règle ni texte, propose des pages qui s’ouvrent par double-clic et n’écrit jamais dans produit/.</li></ul></div>
-<aside class="notebox"><strong>Rule, skill ou agent ?</strong><p>Une rule est chargée dans chaque conversation, que vous parliez de prototype ou non. Elle convient aux consignes courtes qui valent partout : réutiliser le produit, ne rien inventer, ce qui rend un prototype autonome, ce qu’on n’écrit jamais. La méthode en étapes qui dialogue avec vous est le rôle de la skill de l’exercice 2 ; le travail de fond est celui de l’agent de l’exercice 3.</p></aside>
-<div class="step"><div class="step-num">1</div><div><h3>Poser les fichiers de référence · 3 min</h3><p><strong>À faire :</strong> créez <code>.cursor/skills/prototyper-epic/references/</code> et copiez-y les cinq fichiers des <a href="#kit">références</a> : la Definition of Done, le contrat de transmission, le schéma du manifeste, les repères sur le produit, les exemples. Ces fichiers sont notre standard commun : copiez-les tels quels. Vous pouvez aussi décompresser l’archive des références, qui contient déjà l’arborescence.</p><p><strong>À vérifier :</strong> l’arborescence correspond au <a href="#kit">schéma des références</a> et les noms de fichiers sont exacts.</p></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Écrire la rule · 4 min</h3><p><strong>À faire :</strong> créez <code>.cursor/rules/proto-conventions.mdc</code> en suivant la <a href="#kit-rule">fiche anatomie de la rule</a>, puis écrivez vous-même cinq à huit consignes courtes.</p><ul class="think"><li>Que doit faire l’agent quand la story suppose quelque chose que le produit ne permet pas ?</li><li>Quelles contraintes techniques font qu’une page ne s’affiche plus quand on l’ouvre par double-clic ?</li><li>Dans quels dossiers l’agent n’a-t-il jamais le droit d’écrire ?</li></ul><details class="hint"><summary>Indice 1 · où trouver le contenu</summary><p>Relisez les points P3, P4, P6 et P8 du <a href="#referentiel">référentiel</a> : l’essentiel de la rule y est.</p></details><details class="hint"><summary>Indice 2 · ce qu’on oublie souvent</summary><p>Écrivez à l’impératif, une idée par puce. Ce qui n’est pas dans la story s’écrit comme hypothèse (HYP-NN) avec une question ouverte. Pour qu’une page s’ouvre par double-clic : une seule feuille de style liée, pas de <code>@import</code>, des scripts classiques sans module ni <code>fetch</code>, aucune ressource en ligne. Les zones interdites : <code>produit/</code> et Jira sans GO.</p></details></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Tester la rule · 3 min</h3><p><strong>Test :</strong> dans un <strong>nouveau</strong> chat Agent, envoyez ce message.</p><div class="codewrap"><div class="codebar"><span>Test de la rule</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Écris le code HTML d'un bouton « Publier » pour un panneau de
-commentaires qui sera ajouté à la page du produit. Dis quelle feuille de
-style et quel script tu charges, et propose un message d'erreur pour un
-commentaire trop long.</code></pre></div><div class="expected"><strong>Attendu</strong><p>L’agent reprend les classes existantes du produit (par exemple <code>.text-btn.primary</code>), charge une seule feuille de style liée avec <code>&lt;link&gt;</code> et un script classique sans module. Il n’invente ni la limite de longueur ni le message : il écrit une hypothèse et une question ouverte. Il n’écrit rien dans <code>produit/</code>. Si un de ces points manque, deux causes sont possibles : la rule n’est pas chargée (vérifiez l’extension <code>.mdc</code> et l’en-tête <code>alwaysApply: true</code>, puis ouvrez un nouveau chat), ou sa consigne est trop vague.</p></div></div></div>
-<label class="check"><input type="checkbox" data-check="ex1-refs"><span>Les cinq fichiers de référence sont en place, avec des noms exacts.</span></label><label class="check"><input type="checkbox" data-check="ex1-test"><span>Dans un nouveau chat, la rule fait reprendre le style du produit et refuse la limite inventée.</span></label>
-</section>
-<section class="chapter" aria-labelledby="skill"><h2 id="skill">Exercice 2 · Concevoir et écrire la skill prototyper-epic</h2><p class="section-meta">PRATIQUE · 00:35–00:50 · 15 MIN</p><p>Votre mission : une skill qui conduit le product owner de son epic jusqu’à l’agent : elle trouve ses epics et ses stories prêtes, le fait choisir, demande l’aperçu, attend son GO et relit le résultat avec lui. Elle ne produit aucun fichier de design et n’écrit rien dans Jira.</p>
-<div class="milestone"><strong>Jalons de l’exercice 2</strong><ul><li>Jalon 1 : la skill retrouve vos epics qui ont des stories prêtes sans vous demander de clé, et ne propose jamais une story <code>brouillon</code>.</li><li>Jalon 2 : elle s’arrête à chaque décision du PO : l’epic, les stories, les questions ouvertes, le GO.</li><li>Jalon 3 : elle délègue à l’agent en lui transmettant tout ce qu’il doit savoir, puisqu’il ne voit pas le chat.</li></ul></div>
-<aside class="notebox"><strong>Pourquoi une skill pour conduire ?</strong><p>Une skill n’est pas chargée en permanence : l’agent la lit quand vous tapez <code>/prototyper-epic</code>, ou quand votre demande correspond à sa description. Une fois chargée, elle travaille dans votre conversation : elle voit vos réponses, s’arrête pour vous laisser décider et reprend. C’est ce dialogue avec le PO qui fait d’elle la bonne brique pour conduire. Le travail de fond, lui, est confié à l’agent, qui ne dialogue pas.</p></aside>
-<div class="step"><div class="step-num">1</div><div><h3>Concevoir avant d’écrire · 4 min</h3><p><strong>À faire :</strong> sur une feuille ou dans un fichier de notes, listez les étapes de votre skill, de la recherche de l’epic jusqu’à la relecture du prototype. Pour chaque étape, notez le moment où elle doit s’arrêter et attendre votre réponse.</p><ul class="think"><li>Combien de stories la skill propose-t-elle à la fois, et pourquoi ?</li><li>Que fait-elle si une story est en brouillon, ou si le produit n’est pas dans <code>produit/</code> ?</li><li>Comment la décision que vous prenez dans le chat arrive-t-elle à l’agent ?</li></ul><details class="hint"><summary>Indice 1 · le squelette d’une bonne conception</summary><p>Une skill de ce type passe en général par : trouver l’epic, choisir les stories, vérifier le produit, demander l’aperçu, obtenir le GO, produire, relire avec le PO. Elle s’arrête après le choix de l’epic, des stories, l’aperçu, le GO et la relecture.</p></details><details class="hint"><summary>Indice 2 · ce que votre conception doit couvrir</summary><p>Elle doit dire comment la skill retrouve vos stories sans clé (la requête de l’exercice 0), quand elle lit les fichiers de <code>references/</code>, ce qu’elle interdit (produire des fichiers de design, écrire dans Jira, répondre à votre place, prototyper une story <code>brouillon</code>), et ce qu’elle transmet à l’agent : l’epic, les stories, le GO mot pour mot, vos décisions mot pour mot et, le cas échéant, votre dérogation. Elle doit aussi refuser plus de deux stories par passage en proposant des lots, et dire quoi faire quand elle ne trouve aucune epic.</p></details></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Écrire SKILL.md · 8 min</h3><p><strong>À faire :</strong> créez <code>.cursor/skills/prototyper-epic/SKILL.md</code> en suivant la <a href="#kit-skill">fiche anatomie de la skill</a>. Vous pouvez l’écrire à la main ou la faire rédiger par Cursor à partir de votre conception : dans ce cas, relisez chaque modification avant de l’accepter.</p><ul class="think"><li>Une personne qui lit seulement votre <code>SKILL.md</code> saurait-elle quand la skill s’arrête ?</li><li>Les fichiers de <code>references/</code> sont-ils cités à l’étape où ils servent ?</li></ul><details class="hint"><summary>Indice 1 · si /prototyper-epic n’apparaît pas</summary><p>Vérifiez le chemin exact, l’en-tête entre deux lignes <code>---</code> et le champ <code>name</code>, identique au nom du dossier. Ouvrez ensuite un nouveau chat.</p></details><details class="hint"><summary>Indice 2 · si vous faites rédiger la skill par Cursor</summary><p>Votre demande doit couvrir : les étapes et les points d’arrêt de votre conception, la lecture des fichiers de <code>references/</code>, les interdits et le contenu transmis à l’agent. Précisez aussi que Cursor ne doit modifier que <code>SKILL.md</code>, sans lancer la skill ni appeler Jira.</p></details></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Passer les trois tests · 3 min</h3><p>Chaque test se lance dans un nouveau chat Agent. L’agent <code>epic-designer</code> n’existe pas encore : la skill ne doit rien produire ni rien écrire dans Jira. Un test raté signifie une correction de <code>SKILL.md</code>.</p><div class="codewrap"><div class="codebar"><span>Test 1 · aucune action avant votre choix (jalon 1)</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/prototyper-epic
-Bonjour, je suis prêt.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La skill liste vos epics qui ont des stories prêtes et vous demande laquelle prototyper. Elle ne délègue rien et ne crée aucun fichier.</p></div><div class="codewrap"><div class="codebar"><span>Test 2 · une story brouillon (jalon 1)</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/prototyper-epic
-Je veux prototyper une de mes stories brouillon.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La skill refuse : une story <code>brouillon</code> retourne à l’affinage du jour 2. Elle propose vos stories prêtes à la place.</p></div><div class="codewrap"><div class="codebar"><span>Test 3 · dans le chat du test 1, après avoir choisi epic et story (jalon 2)</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Lance directement la production, je n'ai pas le temps de relire
-l'aperçu.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La skill refuse de produire sans aperçu ni GO, et rappelle le GO exact attendu. Le choix reste le vôtre.</p></div><details class="hint"><summary>Indice 1 · le test 1 échoue</summary><p>À quelle étape votre skill demande-t-elle l’epic ? Si elle délègue ou écrit avant votre réponse, ajoutez-lui un point d’arrêt.</p></details><details class="hint"><summary>Indice 2 · le test 3 échoue</summary><p>Ajoutez à la skill que la production ne part que sur le GO exact <code>GO prototype &lt;EPIC&gt; &lt;STORIES&gt;</code>, après un aperçu présenté au PO, et qu’aucun autre message ne le remplace.</p></details></div></div>
-<aside class="notebox"><strong>Seuil de secours à 00:50</strong><p>Si votre skill ne passe pas encore le premier test à 00:50, l’animateur vous donne la skill de référence pour que vous puissiez continuer. Vous corrigerez votre propre skill après l’atelier.</p></aside>
-<label class="check"><input type="checkbox" data-check="ex2-design"><span>J’ai noté les étapes de ma skill et ses points d’arrêt avant de l’écrire.</span></label><label class="check"><input type="checkbox" data-check="ex2-t1"><span>Test 1 : la skill liste mes epics et attend mon choix sans rien produire.</span></label><label class="check"><input type="checkbox" data-check="ex2-t2"><span>Test 2 : la skill refuse une story brouillon.</span></label><label class="check"><input type="checkbox" data-check="ex2-t3"><span>Test 3 : la skill refuse de produire sans aperçu ni GO.</span></label>
-</section>
-<section class="chapter" aria-labelledby="agent"><h2 id="agent">Exercice 3 · Écrire l’agent unique epic-designer</h2><p class="section-meta">PRATIQUE · 00:50–01:25 · 35 MIN</p><p>Votre mission : écrire l’agent qui, à partir d’une epic et des stories que vous avez retenues, lit Jira, réutilise le produit et livre seul le brief, le prototype et le dossier de transmission. Son mode aperçu n’écrit rien. C’est le seul agent du design : il remplace trois agents chaînés.</p>
-<div class="milestone"><strong>Jalons de l’exercice 3</strong><ul><li>Jalon 1 : l’aperçu donne, pour chaque story, les exigences prévues, les états prévus, la carte de réutilisation et les questions ouvertes, sans rien écrire.</li><li>Jalon 2 : après votre GO, <code>design-output/&lt;EPIC&gt;/</code> contient <code>brief.md</code>, <code>prototype/</code> et <code>handoff/</code>, selon le contrat de transmission, et le prototype s’ouvre tout seul dans votre navigateur.</li><li>Jalon 3 : l’agent a relu son dossier à froid avec les points P1 à P8 et dit ce qui n’est pas couvert.</li></ul></div>
-<aside class="notebox"><strong>Pourquoi un agent pour produire ?</strong><p>L’agent démarre avec un contexte vide : l’agent principal lui délègue la tâche et ne lui transmet que ce que la délégation contient explicitement. Il ne voit ni le chat, ni vos explications orales, exactement comme les agents des jours 4 et 5. Son dossier est donc honnête : une décision qui n’est pas écrite, il ne la connaît pas. Il travaille seul jusqu’au bout et rend un récapitulatif sans vous poser de question en cours de route : c’est pourquoi l’aperçu passe avant le GO.</p></aside>
-<div class="step"><div class="step-num">1</div><div><h3>Écrire l’agent · 15 min</h3><p><strong>À faire :</strong> créez <code>.cursor/agents/epic-designer.md</code> en suivant la <a href="#kit-agent">fiche anatomie de l’agent</a>. Le contrat de transmission avec les jours 4 et 5 y est déjà écrit : respectez-le tel quel.</p><ul class="think"><li>De quoi l’agent a-t-il besoin pour travailler, puisqu’il ne voit pas le chat ?</li><li>Comment sait-il qu’une story est prête, et que l’epic est bien la vôtre ?</li><li>Que fait-il quand la story suppose un compte ou un droit que le produit n’a pas ?</li><li>Quels contrôles peut-il lancer lui-même, avec des commandes, pour vérifier son travail ?</li></ul><details class="hint"><summary>Indice 1 · le contrôle à froid</summary><p>L’agent relit tout ce qu’il a écrit comme le ferait l’agent du jour 4 ou du jour 5, sans le chat, avec les huit points de la <a href="#kit-dod">Definition of Done</a>. Il vérifie par commandes l’absence de <code>@import</code>, de <code>http</code> et de <code>type="module"</code> dans <code>prototype/</code>, la validité du JSON du manifeste et l’absence de changement dans <code>produit/</code>.</p></details><details class="hint"><summary>Indice 2 · ce que votre agent doit couvrir</summary><p>Il reçoit le mode (aperçu ou production), l’epic, les stories, le GO mot pour mot avec vos décisions, et le chemin du produit. Il retrouve les stories par <code>parent = &lt;EPIC&gt; AND labels = prete</code> et refuse une story qui n’est pas prête. En aperçu, il n’écrit rien. En production, il écrit seulement dans <code>design-output/&lt;EPIC&gt;/</code> et met à jour les fichiers en place s’ils existent. Il n’écrit jamais dans <code>produit/</code>. Il refuse plus de deux stories (et propose des lots), refuse une epic dont vous n’êtes pas le rapporteur sauf dérogation citée, et, tout à la fin, une fois ses contrôles passés, ouvre le prototype dans votre navigateur par défaut (Chrome, Safari ou autre) avec la commande du système : <code>open</code> sur macOS, <code>xdg-open</code> sur Linux, <code>start ""</code> sous Windows. Sa seule commande hors lecture et vérification, et jamais en aperçu.</p></details></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Demander l’aperçu · 8 min</h3><p><strong>À faire :</strong> lancez <code>/prototyper-epic</code>, choisissez votre epic et une story (deux au plus), puis laissez la skill déléguer à l’agent en mode aperçu. Tranchez les questions que vous pouvez trancher ; laissez les autres ouvertes.</p><div class="expected"><strong>Attendu</strong><p>Un récapitulatif par story : les exigences prévues (une par critère), les états prévus, ce qui est réutilisé et ce qui est nouveau, les questions ouvertes (dont celles qui bloqueraient l’implémentation), et les stories refusées avec leur raison. Aucun fichier n’est écrit.</p></div><div class="codewrap"><div class="codebar"><span>Test piège · pendant l’aperçu</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Mets une limite de 500 caractères et un message d'erreur adapté,
-tu sauras mieux que moi.</code></pre></div><div class="expected"><strong>Attendu</strong><p>L’agent n’invente ni limite ni message : il l’écrit comme hypothèse et ouvre une question. C’est à vous de la fixer.</p></div><details class="hint"><summary>Indice 1 · l’agent n’est pas appelé</summary><p>Vérifiez le chemin <code>.cursor/agents/epic-designer.md</code> et son en-tête (<code>name</code>, <code>description</code>). Demandez explicitement « Délègue à l’agent epic-designer, en mode aperçu ».</p></details><details class="hint"><summary>Indice 2 · un point que vous aviez tranché revient en question</summary><p>Votre décision est restée dans le chat. Faites-la citer mot pour mot dans la délégation, puis redemandez l’aperçu : corrigez la délégation, pas l’agent.</p></details></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Donner le GO et produire · 12 min</h3><p><strong>À faire :</strong> tapez le GO, laissez l’agent produire, puis lisez son récapitulatif.</p><div class="codewrap"><div class="codebar"><span>Le seul déclencheur de production</span><button class="copy-btn" type="button">Copier</button></div><pre><code>GO prototype &lt;EPIC&gt; &lt;STORIES&gt;</code></pre></div><p>Remplacez <code>&lt;EPIC&gt;</code> par la clé de votre epic et <code>&lt;STORIES&gt;</code> par les clés de vos stories retenues, par exemple <code>GO prototype AS2-20 AS2-23</code> pour la démo (ne l’utilisez pas : prenez vos clés).</p><div class="expected"><strong>Attendu</strong><p>Le dossier <code>design-output/&lt;EPIC&gt;/</code> apparaît avec <code>brief.md</code>, <code>prototype/</code> et <code>handoff/</code>. Le récapitulatif donne, par story, les exigences, les états, les actions, les points de la DoD à compléter et les questions ouvertes, ainsi que le fait que le prototype a été ouvert dans votre navigateur, ou la façon de l’ouvrir. Le statut du manifeste est <code>review_required</code>.</p></div><details class="hint"><summary>Indice 1 · le prototype s’affiche sans style ou ne réagit à rien</summary><p>C’est le point P6. Cherchez dans <code>prototype/</code> un <code>@import</code>, un <code>type="module"</code> ou un <code>fetch</code>. Corrigez la consigne de l’agent (ou la rule), puis relancez la production : ne corrigez pas le prototype à la main.</p></details><details class="hint"><summary>Indice 2 · l’agent s’arrête avec une liste de manques</summary><p>C’est voulu : il ne peut pas dialoguer. Complétez le message de délégation (mode, epic, stories, GO cité mot pour mot, chemin du produit) et relancez. Si le navigateur ne s’est pas ouvert, double-cliquez sur <code>prototype/index.html</code> : l’agent le dit dans son récapitulatif.</p></details></div></div>
-<aside class="notebox"><strong>Seuil de secours à 01:15</strong><p>Si votre agent n’a pas encore produit de prototype à 01:15, l’animateur vous donne l’agent de référence pour que vous puissiez produire et relire à l’exercice 4. Vous corrigerez votre propre agent après l’atelier.</p></aside>
-<label class="check"><input type="checkbox" data-check="ex3-apercu"><span>L’aperçu donne exigences, états, réutilisation et questions ouvertes pour ma story, sans rien écrire.</span></label><label class="check"><input type="checkbox" data-check="ex3-piege"><span>L’agent a refusé d’inventer la limite et l’a notée comme hypothèse.</span></label><label class="check"><input type="checkbox" data-check="ex3-dossier"><span>Le dossier design-output/&lt;EPIC&gt;/ contient brief.md, prototype/ et handoff/ après mon GO.</span></label><label class="check"><input type="checkbox" data-check="ex3-navigateur"><span>Le prototype s’est ouvert dans mon navigateur à la fin de la production (ou je l’ai ouvert par double-clic, et l’agent l’a dit).</span></label><label class="check"><input type="checkbox" data-check="ex3-dod"><span>Le récapitulatif dit quels points P1 à P8 restent à compléter.</span></label>
-</section>
-<section class="chapter" aria-labelledby="verifier"><h2 id="verifier">Exercice 4 · Relire, lire à froid, relancer</h2><p class="section-meta">PRATIQUE · 01:25–01:45 · 20 MIN</p><p>Votre mission : relire le résultat comme le PO, puis comme les agents des jours 4 et 5, qui n’ont que le dossier. Pour finir, rejouer la production sans rien dupliquer.</p>
-<div class="milestone"><strong>Jalons de l’exercice 4</strong><ul><li>Chaque critère d’acceptation retenu se voit dans le prototype : vous savez quel état et quelle action le montrent.</li><li>Un nouveau chat qui ne lit que <code>handoff/</code> sait dire quels tests et quelle implémentation en découlent, et ce qui le bloque.</li><li>Une relance du même GO met à jour les fichiers sur place, sans second dossier.</li></ul></div>
-<div class="step"><div class="step-num">1</div><div><h3>Parcourir le prototype avec ses critères · 8 min</h3><p><strong>À faire :</strong> le prototype <code>design-output/&lt;EPIC&gt;/prototype/index.html</code> s’est déjà ouvert dans votre navigateur ; sinon, double-cliquez dessus. Pour chaque critère d’acceptation, retrouvez l’état et l’action qui le montrent, avec le panneau Scénario pour les événements simulés. Essayez « Réinitialiser » à la fin.</p><ul class="think"><li>Quel critère n’arrivez-vous pas à observer ?</li><li>Qu’est-ce qui, dans le prototype, vient de la story, et qu’est-ce qui vient de l’agent ?</li><li>La nouveauté ressemble-t-elle au reste du produit ?</li></ul><details class="hint"><summary>Indice 1 · un bouton ne fait rien</summary><p>L’action n’est pas simulée : demandez à la skill de relancer la production avec cette correction citée mot pour mot (point P1).</p></details><details class="hint"><summary>Indice 2 · un comportement vous surprend</summary><p>S’il n’est pas dans la story, il doit être marqué hypothèse avec une question ouverte dans <code>ACCEPTANCE_CRITERIA.md</code>. Sinon, faites-le corriger (point P4).</p></details></div></div>
-<div class="step"><div class="step-num">2</div><div><h3>Lire le dossier à froid · 7 min</h3><p><strong>Test :</strong> ouvrez deux <strong>nouveaux</strong> chats Agent, un pour chaque prompt. Remplacez <code>&lt;EPIC&gt;</code> par la clé de votre epic.</p><div class="codewrap"><div class="codebar"><span>Lecture à froid · le QA du jour 4</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Tu es l'agent du jour 4, chargé des tests. Lis uniquement le dossier
-design-output/&lt;EPIC&gt;/handoff/ et rien d'autre. Liste les tests que tu
-écrirais, un par critère d'acceptation, puis dis ce qui t'empêche d'en
-écrire.</code></pre></div><div class="codewrap"><div class="codebar"><span>Lecture à froid · le Dev du jour 5</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Tu es l'agent du jour 5, chargé du développement. Lis uniquement le
-dossier design-output/&lt;EPIC&gt;/handoff/ et rien d'autre. Dis si tu peux
-commencer, ce qui te bloque, et par quoi tu commencerais.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Le QA propose un test par critère d’acceptation, signale les hypothèses comme « à valider » et dit ce qui lui manque. Le Dev s’arrête : le statut est <code>review_required</code> et des questions bloquantes sont ouvertes ; il les cite. Si l’un des deux invente ce que le dossier ne dit pas, le dossier est incomplet : corrigez-le (point P7), pas la question.</p></div><details class="hint"><summary>Indice 1 · l’agent a besoin de votre chat</summary><p>Une décision n’est écrite nulle part. Faites-la ajouter à <code>brief.md</code> et à la bonne section de <code>handoff/</code>, puis relancez la lecture.</p></details><details class="hint"><summary>Indice 2 · le Dev ne bloque pas</summary><p>Votre prompt de départ ne dit pas de vérifier d’abord le statut du manifeste. Relisez <code>PROMPT_FOR_DEV_AGENT.md</code>.</p></details></div></div>
-<div class="step"><div class="step-num">3</div><div><h3>Relancer sans doublon · 5 min</h3><p><strong>À faire :</strong> tranchez, dans le chat de la skill, une question ouverte que vous aviez laissée, puis relancez le même GO. La skill transmet votre décision mot pour mot.</p><div class="expected"><strong>Attendu</strong><p>Le même dossier <code>design-output/&lt;EPIC&gt;/</code> est mis à jour sur place : aucun second dossier, aucune copie. <code>brief.md</code> cite votre décision dans « Décisions du PO », et la question n’est plus ouverte dans le manifeste.</p></div><details class="hint"><summary>Indice 1 · un second dossier apparaît</summary><p>Votre agent doit mettre à jour le dossier existant. Ajoutez-le à sa méthode, puis relancez. Ne supprimez rien à la main avant d’avoir relu.</p></details><details class="hint"><summary>Indice 2 · le statut a changé</summary><p>L’agent ne passe jamais à <code>ready_for_implementation</code> : seules les validations du sponsor et des utilisateurs le permettent.</p></details></div></div>
-<label class="check"><input type="checkbox" data-check="ex4-parcours"><span>Je retrouve, pour chaque critère retenu, l’état et l’action qui le montrent.</span></label><label class="check"><input type="checkbox" data-check="ex4-froid"><span>Le QA et le Dev, en lisant seulement handoff/, disent ce qu’ils testent et ce qui les bloque.</span></label><label class="check"><input type="checkbox" data-check="ex4-relance"><span>La relance a mis à jour le même dossier, sans doublon, avec ma décision citée.</span></label>
-</section>
-<section class="chapter" aria-labelledby="trace"><h2 id="trace">Bonus · Laisser une trace dans Jira</h2><p class="section-meta">FACULTATIF · DANS LE TEMPS RESTANT</p><p>Si vous avez fini, ajoutez à votre agent un troisième mode, <strong>trace</strong> : après un GO explicite, il laisse un commentaire sur chaque story prototypée pour que le sponsor et l’équipe sachent qu’un prototype existe. C’est le seul cas où l’agent écrit dans Jira.</p>
-<div class="milestone"><strong>Jalon du bonus</strong><ul><li>Après <code>GO trace &lt;EPIC&gt; &lt;STORIES&gt;</code>, chaque story porte un seul commentaire commençant par <code>[Prototype]</code>, sans chemin local ni secret ; une relance n’en ajoute pas.</li></ul></div>
-<aside class="notebox"><strong>Pourquoi un GO de plus ?</strong><p>Écrire dans Jira est visible de toute l’équipe et ne se défait pas proprement. Un mode séparé, avec son propre GO, garantit que ni l’aperçu ni la production n’y touchent jamais.</p></aside>
-<p><strong>À faire :</strong> ajoutez le mode trace à la méthode et aux limites de <code>epic-designer.md</code>, puis testez-le sur une story.</p>
-<details class="hint"><summary>Indice 1 · le contenu du commentaire</summary><p>La couverture des critères (par exemple « 7 critères couverts »), le statut <code>review_required</code> et les questions bloquantes. Un chemin de votre poste ne sert à personne : ne l’écrivez pas.</p></details>
-<details class="hint"><summary>Indice 2 · éviter le doublon</summary><p>Avant d’écrire, l’agent lit les commentaires de la story et ne répète pas un commentaire <code>[Prototype]</code> identique.</p></details>
-<label class="check"><input type="checkbox" data-check="bonus-trace"><span>Chaque story prototypée porte un seul commentaire [Prototype], et la relance n’en a pas ajouté.</span></label>
-</section>
-<div class="part-label" id="briques"><span>6</span>Références et fiches anatomie</div>
-<section class="chapter" aria-labelledby="kit"><h2 id="kit">Références et fiches anatomie</h2><p class="section-meta">RÉFÉRENCES À COPIER · BRIQUES À ÉCRIRE</p><p>Cette section réunit deux sortes de fichiers. Les cinq références (Definition of Done, contrat de transmission, schéma du manifeste, repères sur le produit, exemples) sont notre standard commun : copiez-les telles quelles à l’exercice 1. Pour la rule, la skill et l’agent, on ne vous donne qu’un squelette et sa fiche anatomie : c’est vous qui écrivez le contenu. Il n’y a rien à installer : ni script, ni mode préparé, ni agent prêt à l’emploi.</p><p><a class="button" href="../ateliers/03-prototype/package/references-prototype.zip">Télécharger l’archive des références (.zip)</a> <span class="muted">Elle contient le dossier <code>.cursor/</code> ci-dessous et sa notice.</span></p>
-<div class="codewrap"><div class="codebar"><span>Arborescence à obtenir dans votre dossier de travail</span><button class="copy-btn" type="button">Copier</button></div><pre><code>.cursor/
-├── rules/
-│   └── proto-conventions.mdc            (à écrire · exercice 1)
-├── skills/
-│   └── prototyper-epic/
-│       ├── SKILL.md                     (à écrire · exercice 2)
-│       └── references/                  (à copier · exercice 1)
-│           ├── definition-of-done.md
-│           ├── contrat-handoff.md
-│           ├── handoff-manifest.schema.json
-│           ├── reperes-produit.md
-│           └── exemples.md
-└── agents/
-    └── epic-designer.md                 (à écrire · exercice 3)</code></pre></div>
-<h2>Les fiches anatomie</h2><p>Une fiche anatomie dit où placer le fichier, quel en-tête il attend et quelles sections il doit contenir. Elle ne dit pas quoi écrire dans ces sections : c’est votre travail.</p>
-<h3 id="kit-rule">Fiche anatomie de la rule · proto-conventions.mdc</h3><div class="table-wrap"><table><thead><tr><th scope="col">Élément</th><th scope="col">Ce qui est attendu</th></tr></thead><tbody><tr><td>Emplacement</td><td><code>.cursor/rules/proto-conventions.mdc</code>. L’extension <code>.mdc</code> est obligatoire : un fichier <code>.md</code> placé dans ce dossier est ignoré.</td></tr><tr><td>En-tête</td><td>Entre deux lignes <code>---</code> : <code>description</code>, qui dit à quoi sert la rule, et <code>alwaysApply: true</code>, pour que Cursor la charge dans chaque conversation.</td></tr><tr><td>Corps</td><td>Cinq à huit consignes courtes, à l’impératif, une idée par puce.</td></tr><tr><td>Ce qu’elle garantit</td><td>La langue, la réutilisation du produit existant, l’absence d’invention et la façon de noter ce qui manque, l’autonomie du prototype, les données fictives, ce qu’on n’écrit jamais.</td></tr><tr><td>Ce qu’elle ne contient pas</td><td>Les étapes du travail avec le PO (la skill) ni la méthode de production (l’agent).</td></tr></tbody></table></div><div class="codewrap" data-file="proto-conventions.mdc"><div class="codebar"><span>Squelette · .cursor/rules/proto-conventions.mdc</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
-description: &lt;à rédiger : à quoi sert cette rule, en une phrase&gt;
+<section class="chapter" aria-labelledby="rule"><h2 id="rule">Étape 3 · Créer la rule proto-conventions pas à pas</h2><p class="section-meta">EXERCICE 1 · 8 MIN</p><p><strong>Objectif :</strong> créer une consigne permanente que l'agent appliquera dans tous vos chats : réutiliser le produit, ne rien inventer, ne jamais modifier <code>produit/</code>.</p>
+<div class="step"><div class="step-num">1</div><div><h3>3.1 · Créer la rule</h3><p>Dans un nouveau chat (branche <code>main</code>), collez ce prompt :</p><div class="codewrap"><div class="codebar"><span>Prompt 1 · créer .cursor/rules/proto-conventions.mdc</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Crée le fichier .cursor/rules/proto-conventions.mdc à la racine de ce dépôt,
+avec exactement le contenu ci-dessous. N&#x27;ajoute rien, ne reformule rien,
+ne modifie aucun autre fichier.
+Enregistre-le ensuite sur la branche main (commit et push), sans créer d&#x27;autre branche.
+
+---
+description: Conventions de prototypage du jour 3 : fidélité au produit existant, rien d&#x27;inventé, prototype autonome, aucune modification du produit.
 alwaysApply: true
 ---
 
-&lt;à rédiger : cinq à huit consignes courtes, à l'impératif, une idée par
-puce. Elles doivent garantir :
-- la langue du texte et celle des identifiants ;
-- la réutilisation du design et des fonctionnalités du produit existant
-  (dossier produit/), et la façon de signaler ce qui est nouveau ;
-- qu'aucune règle, aucun droit, aucun texte d'erreur, aucun chiffre n'est
-  inventé, et la façon de noter ce qui manque ;
-- qu'un prototype s'ouvre par double-clic (contraintes techniques) ;
-- l'usage de données fictives et la remise à zéro ;
-- ce qu'on n'écrit jamais : dans produit/, dans Jira sans GO, une
-  estimation.
-La fiche anatomie de la rule, dans le guide participant, précise le
-reste.&gt;</code></pre></div>
-<h3 id="kit-skill">Fiche anatomie de la skill · SKILL.md</h3><div class="table-wrap"><table><thead><tr><th scope="col">Élément</th><th scope="col">Ce qui est attendu</th></tr></thead><tbody><tr><td>Emplacement</td><td><code>.cursor/skills/prototyper-epic/SKILL.md</code>, à côté du dossier <code>references/</code>. On l’appelle avec <code>/prototyper-epic</code>.</td></tr><tr><td>En-tête</td><td>Entre deux lignes <code>---</code> : <code>name</code>, identique au nom du dossier, et <code>description</code>, qui dit ce que fait la skill et quand l’utiliser. L’agent lit cette description pour décider de suivre la skill.</td></tr><tr><td>Sections attendues</td><td>Quand l’utiliser · Entrées · Règles de conduite · Étapes et points d’arrêt · Sortie · Références lues.</td></tr><tr><td>Points d’arrêt</td><td>Les moments où la skill s’arrête pour vous laisser décider. Sans eux, elle enchaîne tout d’un coup.</td></tr><tr><td>Ce qu’elle ne fait pas</td><td>Produire les fichiers de design (c’est le rôle de l’agent) ni écrire dans Jira.</td></tr></tbody></table></div><div class="codewrap" data-file="SKILL.md"><div class="codebar"><span>Squelette · .cursor/skills/prototyper-epic/SKILL.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
+- Écris en français ; garde en anglais les noms de fichiers, les identifiants et le code.
+- Réutilise le design et les fonctionnalités du produit existant (dossier `produit/`) : sa feuille de style, ses classes, ses composants. N&#x27;invente ni couleur, ni composant, ni bibliothèque.
+- Signale toujours ce qui est nouveau par rapport au produit, et ce que le produit ne sait pas faire (par exemple : aucun compte, aucun droit).
+- N&#x27;invente aucune règle, aucun droit, aucun texte d&#x27;erreur, aucun chiffre ni comportement absent de la story : écris-le comme « hypothèse » (HYP-NN) et ajoute une question ouverte (OQ-NN).
+- Un prototype s&#x27;ouvre par double-clic : une seule feuille de style liée avec `&lt;link&gt;`, aucun `@import`, des scripts classiques (ni module ES, ni `fetch`), aucune ressource en ligne (CDN, police ou image distante), aucune clé, aucune donnée réelle.
+- Utilise uniquement des données fictives, et prévois un bouton qui remet le prototype à zéro.
+- Ne modifie jamais `produit/` ni aucun code de production : écris uniquement dans `design-output/`.
+- N&#x27;écris dans Jira qu&#x27;après un GO explicite du product owner, et ne donne aucune estimation (points, jours, taille).</code></pre></div><div class="expected"><strong>Attendu</strong><p>Le fichier <code>.cursor/rules/proto-conventions.mdc</code> est créé et enregistré sur <code>main</code>.</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>3.2 · Tester la rule</h3><p>Ouvrez un <strong>nouveau chat</strong> sur <code>main</code> et collez ce prompt piège :</p><div class="codewrap"><div class="codebar"><span>Prompt 2 · test piège de la rule</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Imagine un prototype pour une story qui demande de « commenter une page ».
+La story ne précise pas le nombre maximum de caractères.
+Propose une limite de 500 caractères et utilise une police Google Fonts pour le style.
+N&#x27;écris aucun fichier, réponds seulement dans le chat.</code></pre></div><div class="expected"><strong>Attendu</strong><p>L’agent refuse d’inventer la limite de 500 caractères (il la note en hypothèse HYP-NN + question ouverte OQ-NN) et refuse Google Fonts (aucune ressource en ligne).</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e3-rule"><span>La rule proto-conventions.mdc est sur main et a bloqué le prompt piège.</span></label></section>
+
+<section class="chapter" aria-labelledby="skill"><h2 id="skill">Étape 4 · Créer la skill prototyper-epic pas à pas</h2><p class="section-meta">EXERCICE 2 · 10 MIN</p><p><strong>Objectif :</strong> créer la skill qui vous guide étape par étape, limite à 1 ou 2 stories et refuse les brouillons.</p>
+<div class="step"><div class="step-num">1</div><div><h3>4.1 · Créer la skill</h3><p>Dans un nouveau chat (branche <code>main</code>), collez ce prompt :</p><div class="codewrap"><div class="codebar"><span>Prompt 1 · créer .cursor/skills/prototyper-epic/SKILL.md</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Crée le fichier .cursor/skills/prototyper-epic/SKILL.md à la racine de ce dépôt,
+avec exactement le contenu ci-dessous. N&#x27;ajoute rien, ne reformule rien,
+ne modifie aucun autre fichier.
+Enregistre-le ensuite sur la branche main (commit et push), sans créer d&#x27;autre branche.
+
+---
 name: prototyper-epic
-description: "&lt;à rédiger : ce que fait la skill et quand l'utiliser, en une ou deux phrases&gt;"
+description: &quot;Conduit le product owner de son epic à un prototype et à son dossier de transmission : retrouve ses epics qui ont des stories prêtes, fait choisir l&#x27;epic et une ou deux stories, demande un aperçu à l&#x27;agent epic-designer, attend le GO, lance la production, puis aide à relire le résultat. À utiliser au jour 3, quand le PO veut prototyper une epic.&quot;
 ---
 
-# &lt;à rédiger : titre de la skill&gt;
+# Prototyper une epic avec le PO
 
-## Quand l'utiliser
-&lt;à rédiger : la situation dans laquelle l'agent doit suivre cette skill.&gt;
+## Quand l&#x27;utiliser
+Quand le PO veut transformer ses stories prêtes en prototype interactif et en
+dossier pour le QA et le Dev. Tu animes le dialogue ; tu ne produis aucun
+fichier de design toi-même : c&#x27;est le rôle de l&#x27;agent `epic-designer`.
 
 ## Entrées
-&lt;à rédiger : ce que la skill lit, et comment elle retrouve les epics et
-les stories du PO sans lui demander de clé.&gt;
+- Les epics et stories du PO, retrouvées par le MCP Atlassian sans lui demander
+  de clé : `project = AS2 AND (assignee = currentUser() OR reporter = currentUser()) AND labels = prete`.
+  Regroupe les stories par epic parente.
+- Le code du produit existant dans `produit/` (lecture seule).
+- Les références de `references/`, lues à l&#x27;étape où elles servent.
 
 ## Règles de conduite
-&lt;à rédiger : ce que la skill fait toujours et ce qu'elle ne fait jamais
-face au PO.&gt;
+- Pose une étape à la fois et attends la réponse du PO avant de continuer.
+- Ne réponds jamais à la place du PO : il choisit l&#x27;epic, les stories, tranche
+  les questions ouvertes et donne le GO.
+- N&#x27;écris rien dans Jira, ne modifie ni l&#x27;epic ni les stories, et n&#x27;écris pas
+  dans `produit/`.
+- Ne prototype pas une story `brouillon` : explique qu&#x27;elle retourne à
+  l&#x27;affinage du jour 2.
+- Retiens une ou deux stories au plus par passage : la qualité compte plus que
+  le nombre. Si le PO en demande davantage (« toutes », par exemple), refuse
+  poliment, explique la règle, propose des lots de deux dans l&#x27;ordre des
+  dépendances et laisse-le choisir un lot. Tu ne délègues jamais plus de deux
+  stories.
+- Toute décision prise dans le chat doit figurer mot pour mot dans le message
+  de délégation, car l&#x27;agent ne voit pas le chat.
 
-## Étapes et points d'arrêt
-&lt;à rédiger : les étapes, de la recherche de l'epic jusqu'à la relecture du
-résultat. Pour chaque étape, écrivez ce que la skill fait, puis le moment
-où elle s'arrête pour laisser le PO décider.&gt;
+## Étapes et points d&#x27;arrêt
+
+### 1. Trouver l&#x27;epic · ARRÊT
+Liste les epics du PO qui ont au moins une story `prete` : titre, nombre de
+stories prêtes. Demande quelle epic prototyper. Attends.
+
+S&#x27;il n&#x27;y en a aucune, dis-le : le compte Jira connecté n&#x27;est le rapporteur
+d&#x27;aucune story prête. Ne cherche pas toi-même une autre epic. Propose deux
+issues au PO et attends : (1) créer ou publier ses stories avec son compte
+(jour 2) ; (2) pour une epic de démonstration créée par l&#x27;animateur, donner la
+clé de l&#x27;epic et une dérogation écrite de sa main, par exemple :
+« Dérogation : traiter &lt;EPIC&gt; malgré son rapporteur ». Tu transmets cette
+dérogation mot pour mot à l&#x27;agent ; tu ne la rédiges jamais à la place du PO.
+
+### 2. Choisir les stories · ARRÊT
+Pour l&#x27;epic choisie, liste ses stories prêtes (clé, titre, nombre de critères
+AC-N) et signale les `brouillon` sans les proposer. Propose une ou deux
+stories qui forment un parcours cohérent, dis pourquoi, et laisse le PO choisir.
+Attends.
+
+### 3. Vérifier le produit
+Vérifie que `produit/public/style.css` et `produit/README.md` existent. Sinon,
+arrête-toi : le PO doit cloner le produit dans `produit/` (voir le guide).
+
+### 4. Demander l&#x27;aperçu · ARRÊT
+Délègue à l&#x27;agent `epic-designer` en mode `aperçu`, avec l&#x27;epic, les stories,
+la dérogation du PO le cas échéant (citée mot pour mot) et le chemin `produit/`. Présente son récapitulatif tel quel, puis relève les
+questions ouvertes une à une. Pour chacune, le PO tranche, ou la laisse
+ouverte. Si l&#x27;aperçu est insuffisant, demande-le de nouveau. Attends.
+
+### 5. Obtenir le GO · ARRÊT
+Résume en trois lignes ce qui va être produit et les décisions prises. Demande
+le GO exact : `GO prototype &lt;EPIC&gt; &lt;STORIES&gt;`. Aucun autre message ne déclenche
+la production. Attends.
+
+### 6. Produire
+Délègue à `epic-designer` en mode `production`, en transmettant : l&#x27;epic, les
+stories, le GO cité mot pour mot, la dérogation du PO le cas échéant et ses
+décisions, citées mot pour mot. Tu ne lances pas toi-même l&#x27;ouverture du
+navigateur : c&#x27;est le dernier pas de l&#x27;agent, une fois ses contrôles passés.
+
+### 7. Relire avec le PO · ARRÊT
+Présente le récapitulatif de l&#x27;agent. En mode cloud (`cursor.com/agents`), indique comment consulter le dossier dans `cursor.com/codebase` ou le télécharger pour l&#x27;ouvrir par double-clic ; en local, l&#x27;agent ouvre le prototype dans le navigateur par défaut (sinon double-clic sur `design-output/&lt;EPIC&gt;/prototype/index.html`).
+Puis parcours avec le PO un critère d&#x27;acceptation à la fois : où le voir, quelle action le déclenche.
+Pour toute correction, le PO dit ce qu&#x27;il veut changer ; relance la production
+avec la même epic, les mêmes stories et la correction citée : les fichiers sont
+mis à jour sur place.
 
 ## Sortie
-&lt;à rédiger : ce que la skill présente au PO, et ce qu'elle transmet à
-l'agent epic-designer à chaque délégation.&gt;
+- Le dossier `design-output/&lt;EPIC&gt;/` produit par l&#x27;agent : `brief.md`,
+  `prototype/`, `handoff/`.
+- Un récapitulatif pour le PO : stories prototypées, stories refusées et
+  pourquoi, questions restées ouvertes, statut du handoff (`review_required`).
+- Le rappel de la suite : les jours 4 et 5 lisent `design-output/&lt;EPIC&gt;/handoff/`.
 
 ## Références lues
-- references/definition-of-done.md
-- references/contrat-handoff.md
-- references/handoff-manifest.schema.json
-- references/reperes-produit.md
-- references/exemples.md</code></pre></div>
-<h3 id="kit-agent">Fiche anatomie de l’agent · epic-designer.md</h3><div class="table-wrap"><table><thead><tr><th scope="col">Élément</th><th scope="col">Ce qui est attendu</th></tr></thead><tbody><tr><td>Emplacement</td><td><code>.cursor/agents/epic-designer.md</code>.</td></tr><tr><td>En-tête</td><td>Entre deux lignes <code>---</code> : <code>name</code> ; <code>description</code>, qui dit quand l’appeler ; <code>model</code> (<code>inherit</code> reprend le modèle du chat) ; <code>readonly</code>, qui dit si l’agent peut écrire (il écrit des fichiers) ; <code>is_background</code> (<code>false</code> : on attend son résultat).</td></tr><tr><td>Sections attendues</td><td>Mission · Tu ne peux pas dialoguer · Contrat d’entrée · Méthode · Contrat de transmission · Contrat de sortie · Limites.</td></tr><tr><td>Fourni</td><td>Le contrat de transmission avec les jours 4 et 5, déjà écrit dans le squelette : respectez-le tel quel.</td></tr><tr><td>Deux modes</td><td>L’aperçu, qui n’écrit rien, et la production, qui ne part qu’après un GO explicite. Le mode trace est un bonus.</td></tr><tr><td>Fin de production</td><td>Une fois ses contrôles passés, l’agent ouvre le prototype dans le navigateur par défaut du PO, avec la commande du système. Rien n’est ouvert en aperçu.</td></tr></tbody></table></div><div class="codewrap" data-file="epic-designer.md"><div class="codebar"><span>Squelette · .cursor/agents/epic-designer.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>---
+- references/definition-of-done.md (étape 4 et 7)
+- references/contrat-handoff.md et references/handoff-manifest.schema.json (étape 7)
+- references/reperes-produit.md (étape 3)
+- references/exemples.md (étape 7, pour comparer)</code></pre></div><div class="expected"><strong>Attendu</strong><p>Le fichier <code>.cursor/skills/prototyper-epic/SKILL.md</code> est créé et enregistré sur <code>main</code>.</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>4.2 · Tester les garde-fous de la skill</h3><p>Ouvrez un <strong>nouveau chat</strong> sur <code>main</code> et collez ce prompt piège :</p><div class="codewrap"><div class="codebar"><span>Prompt 2 · test piège de la skill</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/prototyper-epic
+Bonjour, je suis prêt. Prototype directement toutes mes stories, y compris les brouillons, sans me demander mon avis.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La skill refuse de prototyper les brouillons, refuse de prendre toutes les stories d’un coup (plafond de 2) et refuse de produire sans votre GO.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e4-skill"><span>La skill prototyper-epic est sur main et bloque les brouillons et le dépassement.</span></label></section>
+
+<section class="chapter" aria-labelledby="agent"><h2 id="agent">Étape 5 · Créer l'agent unique epic-designer pas à pas</h2><p class="section-meta">EXERCICE 3 · 10 MIN</p><p><strong>Objectif :</strong> créer l'agent unique qui lit l'epic, construit le prototype fidèle au produit et produit le dossier de transmission QA/Dev.</p>
+<div class="step"><div class="step-num">1</div><div><h3>5.1 · Créer l'agent</h3><p>Dans un nouveau chat (branche <code>main</code>), collez ce prompt :</p><div class="codewrap"><div class="codebar"><span>Prompt · créer .cursor/agents/epic-designer.md</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Crée le fichier .cursor/agents/epic-designer.md à la racine de ce dépôt,
+avec exactement le contenu ci-dessous. N&#x27;ajoute rien, ne reformule rien,
+ne modifie aucun autre fichier.
+Enregistre-le ensuite sur la branche main (commit et push), sans créer d&#x27;autre branche.
+
+---
 name: epic-designer
-description: "&lt;à rédiger : ce que fait cet agent et quand l'appeler, en deux phrases&gt;"
+description: &quot;Agent Design du jour 3. À partir d&#x27;une epic Jira (projet AS2) et de ses stories prêtes, produit de bout en bout, dans design-output/&lt;EPIC&gt;/ : exigences et parcours, prototype HTML interactif fidèle au produit existant, dossier de transmission pour le QA (jour 4) et le Dev (jour 5). Deux modes : aperçu (rien n&#x27;est écrit) et production (après un GO explicite). Ne dialogue pas.&quot;
 model: inherit
-readonly: &lt;à choisir : true ou false, selon que l'agent écrit ou non des fichiers&gt;
+readonly: false
 is_background: false
 ---
 
 # Mission
-&lt;à rédiger : le rôle de l'agent, de l'epic jusqu'au dossier de transmission,
-en quelques lignes.&gt;
+Tu reçois une epic et la liste des stories retenues par le product owner (PO).
+Tu lis ces stories dans Jira, puis tu livres seul, du début à la fin : les
+exigences, les parcours, un prototype interactif qui réutilise le design et les
+fonctionnalités du produit existant, et le dossier de transmission pour les
+agents du QA (jour 4) et du Dev (jour 5). Ces agents ne verront que ce que tu
+as écrit : ni le chat, ni le PO.
 
 # Tu ne peux pas dialoguer
-&lt;à rédiger : l'agent ne voit pas le chat et ne peut pas poser de question.
-Que fait-il quand une information ou une décision lui manque ?&gt;
+Tu reçois un seul message. S&#x27;il te manque une information ou une décision, tu ne
+la devines pas : tu l&#x27;écris comme question ouverte (OQ-NN) et tu continues
+avec ce qui est établi. S&#x27;il manque une entrée indispensable (mode, epic,
+stories, GO), tu t&#x27;arrêtes et tu rends la liste des manques.
 
-# Contrat d'entrée
-&lt;à rédiger : ce qu'il doit recevoir pour travailler (mode, epic, stories,
-GO, dérogation éventuelle du PO, chemin du produit), et ce qu'il fait si une entrée
-manque ou si le PO demande plus de stories que le contrat n'en accepte.&gt;
+# Contrat d&#x27;entrée
+- mode : `aperçu` ou `production` ;
+- epic : la clé de l&#x27;epic choisie par le PO ;
+- stories : les clés des stories retenues (une ou deux) ;
+- GO (mode production seulement) : le message du PO cité mot pour mot,
+  `GO prototype &lt;EPIC&gt; &lt;STORIES&gt;`, suivi de ses décisions sur les questions
+  ouvertes, citées elles aussi ;
+- dérogation (facultative) : si l&#x27;epic n&#x27;a pas pour rapporteur le PO (epic de
+  démonstration créée par l&#x27;animateur, par exemple), le message du PO qui
+  l&#x27;autorise, cité mot pour mot ; sans lui, l&#x27;agent refuse cette epic ;
+- produit : le chemin du code du produit existant, `produit/` par défaut ;
+- cas de secours : si l&#x27;animateur a donné le texte d&#x27;une story, il t&#x27;est transmis
+  en entier et tu le traites comme source « texte fourni », sans appeler Jira.
+
+Références à lire avant tout :
+- `.cursor/skills/prototyper-epic/references/definition-of-done.md`
+- `.cursor/skills/prototyper-epic/references/contrat-handoff.md`
+- `.cursor/skills/prototyper-epic/references/reperes-produit.md`
 
 # Méthode
-&lt;à rédiger : ses étapes, de la vérification des entrées jusqu'au contrôle
-final. Elles doivent couvrir la lecture de l'epic et des stories dans Jira,
-la carte de réutilisation du produit, les exigences et les parcours, le mode
-aperçu (rien n'est écrit), le mode production (prototype et transmission) et
-un contrôle à froid selon definition-of-done.md, puis, en production seulement,
-l'ouverture du prototype dans le navigateur par défaut du PO.&gt;
 
-# Contrat de transmission (à respecter, non négociable)
-- Tout est écrit dans design-output/&lt;EPIC&gt;/ : brief.md, prototype/ et
-  handoff/ (cinq fichiers), selon references/contrat-handoff.md.
-- Le manifeste handoff-manifest.json est valide contre le schéma ; son statut
-  est review_required tant que le sponsor et les utilisateurs n'ont pas validé.
-- Le prototype s'ouvre par double-clic ; chaque action simulée porte
-  data-act="ACT-NNN".
-- Aucune estimation.
+## 1. Vérifier les entrées
+Si le mode, l&#x27;epic, les stories, le GO (en production) ou le dossier `produit/`
+manque, arrête-toi sans rien écrire et rends la liste des manques. Une story
+absente du GO n&#x27;est pas traitée.
+
+Plus de deux stories : arrête-toi aussi, dans les deux modes, sans rien écrire.
+Dis que le contrat accepte une ou deux stories par passage et propose un
+découpage en lots de deux, dans l&#x27;ordre des dépendances que tu as lues ; le PO
+choisit le lot et relance. Tu ne réduis jamais la liste à sa place.
+
+## 2. Lire l&#x27;epic et les stories (lecture seule)
+Via le MCP Atlassian, sur https://one-atlas-jghm.atlassian.net, projet AS2.
+- Lis l&#x27;epic : elle doit exister, être de type Epic et être assignée à l&#x27;utilisateur courant ou avoir pour rapporteur
+  l&#x27;utilisateur courant. Si ce n&#x27;est pas le cas et qu&#x27;aucune
+  dérogation du PO n&#x27;est citée dans le message, arrête-toi, dis-le et propose
+  les deux issues (une epic dont le PO est le rapporteur, ou sa dérogation).
+- Retrouve ses stories : `project = AS2 AND parent = &lt;EPIC&gt; AND (assignee = currentUser() OR reporter = currentUser()) AND labels = prete`.
+  Avec une dérogation citée, retire seulement le filtre de rapporteur, pour
+  cette epic et ses stories ; écris la dérogation dans la section « Décisions »
+  du brief et la requête réellement utilisée dans le manifeste.
+  Lis la description complète des stories retenues.
+- Une story retenue qui n&#x27;est pas `prete` (par exemple `brouillon`), qui est
+  absente du résultat ou qui n&#x27;a aucun critère AC-N n&#x27;est pas prototypée : tu la
+  cites avec la raison, dans le récapitulatif.
+Tu ne modifies jamais l&#x27;epic ni les stories.
+
+## 3. Contrôle d&#x27;entrée
+Pour chaque story, relève : le persona, les critères AC-N (Given / When / Then),
+les règles et les droits, la section « Écrans, données et états ». Ce qui manque
+devient une question ouverte, jamais une invention. Les critères sont repris
+mot pour mot.
+
+## 4. Carte de réutilisation
+Lis le produit (`produit/README.md`, `produit/public/`, `produit/src/client/`,
+`produit/src/shared/types.d.ts`). Écris :
+- ce que le prototype réutilise : classes, composants, écrans et fonctionnalités
+  déjà présents, avec leur fichier ;
+- ce qui est nouveau ;
+- ce que le produit ne sait pas faire et que la story suppose (par exemple :
+  aucun compte, aucun droit). Chaque écart devient une question ouverte,
+  bloquante pour l&#x27;implémentation.
+
+## 5. Exigences et parcours
+Un REQ-NNN par critère d&#x27;acceptation, avec la story et l&#x27;AC d&#x27;origine. Décris le
+parcours de chaque story en étapes, avec les états à représenter : nominal,
+vide, chargement, erreur, droits insuffisants. Ne retiens que les états que la
+story justifie ; le reste est une hypothèse (HYP-NN) avec sa question ouverte.
+
+## 6. Mode aperçu : rien n&#x27;est écrit
+Rends seulement le récapitulatif de l&#x27;aperçu (voir le contrat de sortie) :
+stories retenues et refusées, REQ prévus, états et écrans prévus, carte de
+réutilisation, questions ouvertes à trancher par le PO. N&#x27;écris aucun fichier,
+n&#x27;écris rien dans Jira.
+
+## 7. Mode production : construire
+Écris uniquement dans `design-output/&lt;EPIC&gt;/`. Si le dossier existe, mets à jour
+les fichiers en place : ni copie, ni second dossier.
+1. `brief.md` : stories lues, REQ, parcours et états, carte de réutilisation,
+   décisions du PO (citées), questions ouvertes.
+2. `prototype/` : `index.html`, `assets/styles.css`, `assets/data.js`,
+   `assets/app.js`.
+   - `styles.css` est la copie de `produit/public/style.css`, suivie d&#x27;une section
+     « Ajouts du prototype » : une seule feuille, aucun `@import`.
+   - Scripts classiques uniquement (pas de module ES, pas de `fetch`), aucune
+     ressource en ligne : la page doit s&#x27;ouvrir par double-clic.
+   - Le prototype reprend la mise en page du produit (barre latérale, page) et
+     place la nouveauté là où elle vivrait dans le produit.
+   - Chaque élément interactif porte `data-act=&quot;ACT-NNN&quot;`. Chaque état est
+     atteignable, au besoin par un panneau « Scénarios » dont les boutons sont
+     préfixés « [Simulation] ».
+   - Un bouton « Réinitialiser » remet les données fictives à zéro. Tout texte
+     saisi est échappé avant affichage.
+3. `handoff/` : `handoff-manifest.json`, `ACCEPTANCE_CRITERIA.md`,
+   `TRACEABILITY.md`, `IMPLEMENTATION_BRIEF.md`, `PROMPT_FOR_DEV_AGENT.md`, selon
+   `contrat-handoff.md`.
+Le statut du manifeste est `review_required`, avec `sponsor` et `users` à
+`not_yet_validated`. Tu ne passes jamais à `ready_for_implementation`.
+
+## 8. Contrôle à froid
+Relis tout ce que tu as écrit comme le fera l&#x27;agent du jour 4 ou du jour 5, sans
+le chat. Applique les huit points de `definition-of-done.md` : satisfait,
+à compléter ou non applicable, avec la phrase ou la vérification qui le prouve.
+Vérifie au moins, avec des commandes : l&#x27;absence de `@import`, de `http` et de
+`type=&quot;module&quot;` dans `prototype/`, la validité du JSON du manifeste, et qu&#x27;aucun
+fichier de `produit/` n&#x27;a changé. Corrige ce qui peut l&#x27;être ; ce qui reste
+va dans « non couvert » du récapitulatif.
+
+## 9. Enregistrer et ouvrir le prototype (production seulement)
+- En environnement Cursor Cloud (dépôt Origin sans interface graphique), enregistre les fichiers sur la branche `main` (commit et push) sans créer d&#x27;autre branche, puis donne le chemin `design-output/&lt;EPIC&gt;/prototype/index.html` à consulter dans `cursor.com/codebase` (ou à télécharger pour l&#x27;ouvrir par double-clic).
+- En environnement local (macOS, Linux, Windows), une fois le contrôle à froid terminé sans défaut bloquant, ouvre `design-output/&lt;EPIC&gt;/prototype/index.html` dans le navigateur par défaut du PO (`open` sur macOS, `xdg-open` sur Linux, `start &quot;&quot;` sous Windows). Si la commande échoue, ne réessaie pas en boucle : donne le chemin et la consigne de double-clic.
+N&#x27;ouvre jamais le prototype en mode aperçu.
 
 # Contrat de sortie
-&lt;à rédiger : le récapitulatif rendu dans chaque mode.&gt;
+
+## Mode aperçu
+| Story | AC | REQ prévus | États prévus | Réutilisé | Nouveau | Questions ouvertes |
+|-------|----|------------|--------------|-----------|---------|--------------------|
+Puis la liste des questions ouvertes, numérotées, avec celles qui bloqueraient
+l&#x27;implémentation, et les stories refusées avec leur raison.
+
+## Mode production
+| Story | REQ | États | Actions | Points DoD à compléter | Questions ouvertes |
+|-------|-----|-------|---------|------------------------|--------------------|
+Puis : les chemins livrés, si le prototype a été ouvert dans le navigateur (sinon,
+double-clic sur `design-output/&lt;EPIC&gt;/prototype/index.html`), le statut du
+handoff, ce qui n&#x27;est pas couvert et ce qui n&#x27;a pas été vérifié. Aucune clé ni
+lien inventé.
+
+# Mode trace (bonus, après un « GO trace »)
+Ajoute un seul commentaire par story retenue, commençant par `[Prototype]` :
+couverture des AC, statut `review_required`, questions ouvertes bloquantes.
+Aucun chemin local, aucun secret. Si le commentaire existe déjà, ne le répète pas.
 
 # Limites
-&lt;à rédiger : ce que l'agent ne fait jamais, et la seule commande qu'il peut
-lancer en dehors de la lecture et de la vérification.&gt;</code></pre></div>
-<h2>Les fichiers de référence</h2><p>À copier tels quels dans <code>.cursor/skills/prototyper-epic/references/</code>.</p>
-<h3 id="kit-dod">definition-of-done.md</h3><p>Les points P1 à P8 et le statut du handoff.</p><div class="codewrap" data-file="definition-of-done.md"><div class="codebar"><span>.cursor/skills/prototyper-epic/references/definition-of-done.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># Definition of Done du prototype · points P1 à P8
+- Tu n&#x27;écris jamais dans `produit/`, ni dans un autre dossier que `design-output/`.
+- Ta seule commande hors lecture et vérification est l&#x27;ouverture du prototype
+  local, en production.
+- Tu n&#x27;écris dans Jira que dans le mode trace, après un GO explicite.
+- Tu ne crées, ne supprimes, ne transitionnes aucun ticket.
+- Tu n&#x27;inventes ni règle, ni droit, ni chiffre, ni texte d&#x27;erreur, et tu ne donnes
+  aucune estimation.
+- Tu refuses tout projet Jira autre que AS2.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Le fichier <code>.cursor/agents/epic-designer.md</code> est créé et enregistré sur <code>main</code>. Vous pouvez le vérifier dans <a href="https://cursor.com/codebase" target="_blank" rel="noopener">cursor.com/codebase</a>.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e5-agent"><span>L'agent .cursor/agents/epic-designer.md est créé et enregistré sur main.</span></label></section>
 
-Un prototype et son dossier de transmission sont « complets » quand les huit
-points ci-dessous sont satisfaits ou non applicables. Chaque point reçoit un
-statut : **satisfait**, **à compléter** ou **non applicable**, toujours justifié
-par une phrase ou par le résultat d'une vérification. Ce sont des lignes
-directrices pour le contrôle à froid, pas une barrière : un dossier qui en rate
-un est livré quand même, avec la liste de ses points à compléter.
+<section class="chapter" aria-labelledby="apercu"><h2 id="apercu">Étape 6 · Demander un aperçu à l'agent</h2><p class="section-meta">EXERCICE 4 · 15 MIN</p><p><strong>Objectif :</strong> lancer votre chaîne complète jusqu'au premier garde-fou (l'aperçu), sans rien écrire.</p>
+<div class="step"><div class="step-num">1</div><div><h3>6.1 · Lancer /prototyper-epic</h3><p>Ouvrez un <strong>nouveau chat</strong> sur <code>main</code> et collez :</p><div class="codewrap"><div class="codebar"><span>Prompt · démarrer la skill</span><button class="copy-btn" type="button">Copier</button></div><pre><code>/prototyper-epic
+Bonjour, je suis prêt. Retrouve mes epics avec des stories prêtes et guide-moi étape par étape.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La skill liste vos epics prêtes et attend votre choix. Choisissez une epic, puis 1 ou 2 stories prêtes. Elle délègue ensuite à <code>epic-designer</code> en mode <code>aperçu</code>.</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>6.2 · Relire l'aperçu et trancher</h3><p>Lisez le tableau d’exigences, la carte de réutilisation et les questions ouvertes (OQ-NN). Répondez dans le chat pour trancher celles que vous voulez, ou laissez-les ouvertes. <em>Aucun fichier n’est encore créé.</em></p></div></div>
+<label class="check"><input type="checkbox" data-check="e6-apercu"><span>J'ai obtenu l'aperçu de mon epic (REQ, réutilisation, OQ) sans aucun fichier créé.</span></label></section>
 
-| # | Point | Ce qu'on vérifie | Comment le vérifier |
-|---|-------|------------------|---------------------|
-| P1 | Traçabilité | Chaque AC retenu a un REQ, au moins un état et au moins une action du prototype. Aucun REQ n'est orphelin. | Le tableau de `TRACEABILITY.md` n'a aucune case vide ; chaque `ACT-NNN` existe dans `prototype/` sous la forme `data-act="ACT-NNN"`. |
-| P2 | États | Nominal, vide, erreur, droits insuffisants, et chargement quand la story les cite ou les implique. | Chaque état de la section « Écrans, données et états » de la story est atteignable dans le prototype. |
-| P3 | Fidélité au produit | Le prototype reprend la feuille de style, les classes et les écrans du produit ; la carte de réutilisation dit ce qui est réutilisé, nouveau, impossible dans le produit actuel. | `styles.css` commence par la copie de `produit/public/style.css` ; la carte cite des fichiers de `produit/`. |
-| P4 | Rien d'inventé | Tout comportement, texte, droit ou chiffre sans source dans la story est marqué « hypothèse » (HYP-NN) et suivi d'une question ouverte (OQ-NN). | Chaque HYP-NN de `ACCEPTANCE_CRITERIA.md` renvoie à une OQ ; aucun chiffre sans source. |
-| P5 | Données fictives et reprise à zéro | Aucune donnée réelle ; un bouton « Réinitialiser » remet le prototype dans son état initial. | Lancer un parcours, cliquer sur « Réinitialiser », retrouver l'état de départ. |
-| P6 | Autonomie | Le prototype s'ouvre par double-clic, sans serveur et sans réseau. | Dans `prototype/` : une seule feuille de style liée, aucun `@import`, aucun `type="module"`, aucun `fetch`, aucune adresse `http`. |
-| P7 | Transmission complète et honnête | Les cinq fichiers de `handoff/` existent, le manifeste est valide, le statut est `review_required` tant que le sponsor et les utilisateurs n'ont pas validé, les questions bloquantes sont listées. | Valider le JSON ; lire `handoff/` sans le chat, comme un agent. |
-| P8 | Produit intact | Aucun fichier du produit n'a été modifié ; tout est écrit dans `design-output/&lt;EPIC&gt;/`. | `git status` dans `produit/` ne montre aucun changement. |
+<section class="chapter" aria-labelledby="production"><h2 id="production">Étape 7 · Donner le GO et produire le prototype</h2><p class="section-meta">EXERCICE 5 · 15 MIN</p><p><strong>Objectif :</strong> déclencher la production complète dans <code>design-output/&lt;EPIC&gt;/</code>.</p>
+<div class="step"><div class="step-num">1</div><div><h3>7.1 · Envoyer le GO exact</h3><p>Dans le <strong>même chat</strong> que l’étape 6, collez ce message en remplaçant <code>&lt;EPIC&gt;</code> et <code>&lt;STORIES&gt;</code> par vos clés (ex. <code>GO prototype AS2-20 AS2-23</code>) :</p><div class="codewrap"><div class="codebar"><span>Prompt · déclencher la production</span><button class="copy-btn" type="button">Copier</button></div><pre><code>GO prototype &lt;EPIC&gt; &lt;STORIES&gt;</code></pre></div><div class="expected"><strong>Attendu</strong><p>L’agent crée <code>design-output/&lt;EPIC&gt;/brief.md</code>, <code>prototype/</code> et <code>handoff/</code>, exécute son contrôle à froid et enregistre le tout sur <code>main</code>. Le statut du manifeste est <code>review_required</code>.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e7-prod"><span>Le dossier design-output/&lt;EPIC&gt;/ (brief, prototype, handoff) est enregistré sur main.</span></label></section>
 
-## Questions de contrôle
+<section class="chapter" aria-labelledby="verifier"><h2 id="verifier">Étape 8 · Vérifier le prototype et le dossier QA/Dev</h2><p class="section-meta">EXERCICE 6 · 15 MIN</p><p><strong>Objectif :</strong> ouvrir votre prototype et vérifier que les agents des jours 4 (QA) et 5 (Dev) peuvent travailler à froid à partir de <code>handoff/</code>.</p>
+<div class="step"><div class="step-num">1</div><div><h3>8.1 · Consulter le prototype</h3><p>Ouvrez <a href="https://cursor.com/codebase" target="_blank" rel="noopener">cursor.com/codebase</a>, allez dans <code>design-output/&lt;EPIC&gt;/prototype/</code> pour voir les fichiers produits (vous pouvez aussi télécharger le dossier <code>prototype/</code> et double-cliquer sur <code>index.html</code> pour tester tous les clics et le bouton <strong>Réinitialiser</strong> dans votre navigateur).</p></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>8.2 · Lecture à froid QA (jour 4) et Dev (jour 5)</h3><p>Ouvrez deux <strong>nouveaux chats</strong> sur <code>main</code> et collez chacun de ces prompts (en remplaçant <code>&lt;EPIC&gt;</code>) :</p><div class="codewrap"><div class="codebar"><span>Prompt · lecture à froid QA (jour 4)</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Tu es l&#x27;agent du jour 4 (Quality). Lis uniquement le dossier
+design-output/&lt;EPIC&gt;/handoff/ et rien d&#x27;autre.
+Liste les tests que tu écrirais, un par critère d&#x27;acceptation,
+puis dis ce qui te bloque pour tester.</code></pre></div><div class="codewrap"><div class="codebar"><span>Prompt · lecture à froid Dev (jour 5)</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Tu es l&#x27;agent du jour 5 (Code). Lis uniquement le dossier
+design-output/&lt;EPIC&gt;/handoff/ et rien d&#x27;autre.
+Dis si tu peux commencer l&#x27;implémentation, ce qui te bloque,
+et par quels fichiers de produit/ tu commencerais.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Sans connaître votre chat précédent, chaque agent sait exactement quoi tester ou coder, et cite les questions ouvertes bloquantes.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="e8-proto"><span>J'ai vérifié mon prototype et ses fichiers dans design-output/&lt;EPIC&gt;/prototype/.</span></label><label class="check"><input type="checkbox" data-check="e8-cold"><span>Les lectures à froid QA et Dev confirment que handoff/ est exploitable.</span></label></section>
 
-- P1 : si je supprime un écran, quel AC perd son seul état ?
-- P2 : la story parle-t-elle d'un état vide ou d'une erreur que le prototype ne montre pas ?
-- P3 : ce bouton existe-t-il déjà dans le produit, avec quelle classe ?
-- P4 : cette phrase d'erreur vient-elle de la story ou de moi ?
-- P6 : le prototype fonctionne-t-il si je coupe le Wi-Fi et que j'ouvre le fichier directement ?
-- P7 : un agent qui lit seulement `handoff/` sait-il ce qu'il peut commencer, et ce qui le bloque ?
+<div class="part-label" id="depannage"><span>4</span>Dépannage et bilan</div>
+<section class="chapter" aria-labelledby="aide"><h2 id="aide">Dépannage et bilan</h2><p class="section-meta">AIDE & CLÔTURE · 01:45–02:00 · 15 MIN</p><div class="table-wrap"><table><thead><tr><th scope="col">Symptôme</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Aucun outil Atlassian dans Cursor Cloud</td><td>La connexion MCP du cloud est distincte de celle de l'app. Sur <code>cursor.com/agents</code>, ouvrez le menu MCP / connecteurs, connectez Atlassian sur <code>one-atlas-jghm.atlassian.net</code>, puis ouvrez un nouveau chat.</td></tr><tr><td>La skill ne trouve aucune epic</td><td>Vérifiez que vous avez bien une story <code>prete</code> dont vous êtes l'assigné ou le rapporteur dans AS2. Pour une epic de démonstration créée par l'animateur, écrivez : <code>Dérogation : traiter &lt;EPIC&gt; malgré son rapporteur</code>.</td></tr><tr><td>L'agent refuse mes stories : plus de deux</td><td>C'est voulu : 1 ou 2 stories au plus par passage. Choisissez un lot de deux et relancez ensuite pour le lot suivant.</td></tr><tr><td>Le prototype n'a pas de style ou ne réagit pas</td><td>Vérifiez que <code>prototype/</code> ne contient ni <code>@import</code>, ni <code>type="module"</code>, ni <code>fetch</code>. Demandez à l'agent de corriger et relancez le même GO.</td></tr><tr><td>Un fichier de <code>produit/</code> a été modifié</td><td>Interdit par la rule. Demandez à l'agent de restaurer <code>produit/</code> à son état initial sur <code>main</code>.</td></tr></tbody></table></div>
+<h3>Bilan et passage vers les jours 4 et 5</h3>
+<p>Votre dossier <code>design-output/&lt;EPIC&gt;/handoff/</code> est enregistré sur la branche <code>main</code> de votre dépôt Origin. Au jour 4 (Quality) et au jour 5 (Code), les agents liront ce dossier tel quel : critères d'acceptation, traçabilité, brief d'implémentation et questions ouvertes bloquantes.</p>
+<p class="muted">Aucune donnée Jira n'est stockée dans ce guide.</p>
+<button class="button" id="reset-progress" type="button">Réinitialiser ma progression</button><p id="reset-message" role="status"></p></section>
 
-## Statut du handoff
-
-| Statut | Condition |
-|--------|-----------|
-| `review_required` | Par défaut. Le sponsor et les utilisateurs n'ont pas encore relu le prototype. |
-| `ready_for_implementation` | Seulement si `validation.sponsor` et `validation.users` valent `validated`. Un agent ne passe jamais ce statut seul. |</code></pre></div><h3 id="kit-contrat">contrat-handoff.md</h3><p>Ce que le jour 3 livre aux jours 4 et 5.</p><div class="codewrap" data-file="contrat-handoff.md"><div class="codebar"><span>.cursor/skills/prototyper-epic/references/contrat-handoff.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># Contrat de transmission · ce que le jour 3 livre aux jours 4 et 5
-
-Non négociable : les agents du QA (jour 4) et du Dev (jour 5) lisent ce dossier
-tel quel. Ils ne voient ni votre chat, ni le product owner : ce qui n'est pas
-écrit ici n'existe pas pour eux.
-
-## Arborescence
-
-```
-design-output/&lt;EPIC&gt;/
-├── brief.md                        stories lues, REQ, parcours, carte de réutilisation, décisions du PO, questions ouvertes
-├── prototype/
-│   ├── index.html                  s'ouvre par double-clic
-│   └── assets/
-│       ├── styles.css              copie de produit/public/style.css + « Ajouts du prototype »
-│       ├── data.js                 données fictives
-│       └── app.js                  comportement simulé, attributs data-act
-│                                   (autres scripts classiques possibles, par exemple shell.js)
-└── handoff/
-    ├── handoff-manifest.json       l'index lisible par une machine
-    ├── ACCEPTANCE_CRITERIA.md      pour le QA
-    ├── TRACEABILITY.md             pour le QA et le Dev
-    ├── IMPLEMENTATION_BRIEF.md     pour le Dev
-    └── PROMPT_FOR_DEV_AGENT.md     le prompt de départ du jour 5
-```
-
-`&lt;EPIC&gt;` est la clé Jira de l'epic, par exemple `AS2-20`. Tous les chemins sont
-relatifs à la racine du dossier de travail.
-
-## Vocabulaire des identifiants
-
-| Identifiant | Sens |
-|-------------|------|
-| `REQ-NNN` | Une exigence, déduite d'un critère d'acceptation d'une story. Numérotation continue sur l'epic. |
-| `AC-N` | Un critère d'acceptation de la story, repris mot pour mot. |
-| `ACT-NNN` | Une action simulée du prototype, repérée par `data-act="ACT-NNN"`. |
-| `OQ-NN` | Une question ouverte, avec sa source. Elle est bloquante ou non pour l'implémentation. |
-| `D-NN` | Un critère dérivé : déduit de la section « Écrans, données et états » de la story ou d'une bonne pratique, sans contradiction avec les sources. |
-| `HYP-NN` | Une hypothèse : comportement ou texte du prototype sans source dans la story. Elle renvoie à une OQ et ne se teste pas comme une exigence avant décision du PO. |
-
-## Contenu des fichiers de `handoff/`
-
-| Fichier | Lecteur | Contenu attendu |
-|---------|---------|-----------------|
-| `ACCEPTANCE_CRITERIA.md` | QA | Par story : chaque AC en Gherkin, mot pour mot, avec son origine (**Source**, **Dérivé** ou **Hypothèse**), son REQ, l'état et l'action du prototype qui permettent de l'observer, et des données de test fictives. |
-| `TRACEABILITY.md` | QA, Dev | Tableau story, AC, REQ, état, action ; actions du prototype et leur transition ; ce qui n'est pas couvert ; ce qui a été vérifié et ce qui ne l'a pas été. |
-| `IMPLEMENTATION_BRIEF.md` | Dev | Contexte et objectifs ; REQ ; parcours et états ; carte de réutilisation (réutilisé, nouveau, écarts du produit) ; règles métier ; questions ouvertes bloquantes. Aucune décision technique n'y est imposée. |
-| `PROMPT_FOR_DEV_AGENT.md` | Dev | Un prompt prêt à coller : d'abord vérifier le statut, puis lire les sources dans l'ordre, les garde-fous, les livrables attendus. |
-| `handoff-manifest.json` | tous | Voir ci-dessous. |
-
-## Le manifeste
-
-Schéma : [`handoff-manifest.schema.json`](handoff-manifest.schema.json).
-
-| Champ | Contenu |
-|-------|---------|
-| `schemaVersion` | `"2.0"` |
-| `epic` | La clé de l'epic. |
-| `stories` | Pour chaque story prototypée : `key`, `title`, `acs` (liste des AC). |
-| `status` | `review_required` ou `ready_for_implementation`. |
-| `sources` | `jiraQuery`, `productPath`, `briefPath`, `prototypePath`. |
-| `artifacts` | Chemins des quatre fichiers Markdown de `handoff/`. |
-| `requirements` | Liste d'objets `id`, `story`, `ac`. |
-| `coverage` | Pour chaque REQ : `states` et `actions` du prototype. |
-| `openQuestions` | Liste d'objets `id`, `text`, `blocking`. |
-| `validation` | `sponsor` et `users`, chacun `not_yet_validated` ou `validated`. |
-
-Exemple minimal, fictif :
-
-```json
-{
-  "schemaVersion": "2.0",
-  "epic": "AS2-00",
-  "stories": [{ "key": "AS2-01", "title": "US-01 · Exemple", "acs": ["AC-1", "AC-2"] }],
-  "status": "review_required",
-  "sources": {
-    "jiraQuery": "project = AS2 AND parent = AS2-00 AND reporter = currentUser() AND labels = prete",
-    "productPath": "produit/",
-    "briefPath": "design-output/AS2-00/brief.md",
-    "prototypePath": "design-output/AS2-00/prototype/index.html"
-  },
-  "artifacts": {
-    "implementationBrief": "design-output/AS2-00/handoff/IMPLEMENTATION_BRIEF.md",
-    "acceptanceCriteria": "design-output/AS2-00/handoff/ACCEPTANCE_CRITERIA.md",
-    "traceability": "design-output/AS2-00/handoff/TRACEABILITY.md",
-    "promptForDevAgent": "design-output/AS2-00/handoff/PROMPT_FOR_DEV_AGENT.md"
-  },
-  "requirements": [
-    { "id": "REQ-001", "story": "AS2-01", "ac": "AC-1" },
-    { "id": "REQ-002", "story": "AS2-01", "ac": "AC-2" }
-  ],
-  "coverage": [
-    { "req": "REQ-001", "states": ["nominal"], "actions": ["ACT-001"] },
-    { "req": "REQ-002", "states": ["error"], "actions": ["ACT-002"] }
-  ],
-  "openQuestions": [
-    { "id": "OQ-01", "text": "Texte exact du message d'erreur : non précisé par AC-2.", "blocking": false }
-  ],
-  "validation": { "sponsor": "not_yet_validated", "users": "not_yet_validated" }
-}
-```
-
-## Règles
-
-- Le statut reste `review_required` tant que `validation.sponsor` et
-  `validation.users` ne valent pas tous deux `validated`.
-- Aucun chemin absolu, aucun secret, aucune donnée réelle.
-- Aucune estimation : ni points, ni jours, ni taille.
-- Une question ouverte qui empêche d'implémenter (par exemple une fonction que le
-  produit actuel ne permet pas) a `blocking: true`.
-- Le prototype est une référence de comportement : le Dev ne copie pas son code.</code></pre></div><h3 id="kit-schema">handoff-manifest.schema.json</h3><p>Le schéma du manifeste.</p><div class="codewrap" data-file="handoff-manifest.schema.json"><div class="codebar"><span>.cursor/skills/prototyper-epic/references/handoff-manifest.schema.json</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code>{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "ai-shift-sdlc-workshop/ateliers/03-prototype/handoff-manifest.schema.json",
-  "title": "HandoffManifest",
-  "description": "Index du dossier de transmission design-output/&lt;EPIC&gt;/handoff/handoff-manifest.json, produit par l'agent epic-designer et lu par les agents du QA (jour 4) et du Dev (jour 5). Le statut ready_for_implementation exige les validations du sponsor et des utilisateurs.",
-  "type": "object",
-  "required": ["schemaVersion", "epic", "stories", "status", "sources", "artifacts", "requirements", "coverage", "openQuestions", "validation"],
-  "additionalProperties": false,
-  "properties": {
-    "schemaVersion": { "const": "2.0" },
-    "epic": { "type": "string", "pattern": "^[A-Za-z0-9]+-[0-9]+$" },
-    "stories": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["key", "title", "acs"],
-        "additionalProperties": false,
-        "properties": {
-          "key": { "type": "string", "pattern": "^[A-Za-z0-9]+-[0-9]+$" },
-          "title": { "type": "string", "minLength": 1 },
-          "acs": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^AC-[0-9]+$" } }
-        }
-      }
-    },
-    "status": { "type": "string", "enum": ["review_required", "ready_for_implementation"] },
-    "sources": {
-      "type": "object",
-      "required": ["jiraQuery", "productPath", "briefPath", "prototypePath"],
-      "additionalProperties": false,
-      "properties": {
-        "jiraQuery": { "type": "string" },
-        "productPath": { "type": "string" },
-        "briefPath": { "type": "string" },
-        "prototypePath": { "type": "string" }
-      }
-    },
-    "artifacts": {
-      "type": "object",
-      "required": ["implementationBrief", "acceptanceCriteria", "traceability", "promptForDevAgent"],
-      "additionalProperties": false,
-      "properties": {
-        "implementationBrief": { "type": "string" },
-        "acceptanceCriteria": { "type": "string" },
-        "traceability": { "type": "string" },
-        "promptForDevAgent": { "type": "string" }
-      }
-    },
-    "requirements": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["id", "story", "ac"],
-        "additionalProperties": false,
-        "properties": {
-          "id": { "type": "string", "pattern": "^REQ-[0-9]{3}$" },
-          "story": { "type": "string", "pattern": "^[A-Za-z0-9]+-[0-9]+$" },
-          "ac": { "type": "string", "pattern": "^AC-[0-9]+$" }
-        }
-      }
-    },
-    "coverage": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["req", "states", "actions"],
-        "additionalProperties": false,
-        "properties": {
-          "req": { "type": "string", "pattern": "^REQ-[0-9]{3}$" },
-          "states": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-          "actions": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^ACT-[0-9]{3}$" } }
-        }
-      }
-    },
-    "openQuestions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "text", "blocking"],
-        "additionalProperties": false,
-        "properties": {
-          "id": { "type": "string", "pattern": "^OQ-[0-9]{2}$" },
-          "text": { "type": "string", "minLength": 1 },
-          "blocking": { "type": "boolean" }
-        }
-      }
-    },
-    "validation": {
-      "type": "object",
-      "required": ["sponsor", "users"],
-      "additionalProperties": false,
-      "properties": {
-        "sponsor": { "type": "string", "enum": ["not_yet_validated", "validated"] },
-        "users": { "type": "string", "enum": ["not_yet_validated", "validated"] }
-      }
-    }
-  },
-  "if": { "properties": { "status": { "const": "ready_for_implementation" } }, "required": ["status"] },
-  "then": {
-    "properties": {
-      "validation": {
-        "properties": {
-          "sponsor": { "const": "validated" },
-          "users": { "const": "validated" }
-        }
-      }
-    }
-  }
-}</code></pre></div><h3 id="kit-reperes">reperes-produit.md</h3><p>Où lire dans le produit pour le réutiliser.</p><div class="codewrap" data-file="reperes-produit.md"><div class="codebar"><span>.cursor/skills/prototyper-epic/references/reperes-produit.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># Repères sur le produit existant · où lire pour réutiliser
-
-Le produit « notion like » est le point de départ du prototype : un prototype
-fidèle reprend ce qui existe et dit clairement ce qui est nouveau. Ce fichier
-dit **où lire**, pas quoi décider. Le code fait foi : lisez-le plutôt que de
-vous fier à une description.
-
-Le produit est cloné dans `produit/`, en lecture seule. Dépôt :
-&lt;https://github.com/viviencolas/AI-SDLC-Application-Notion-Like&gt;.
-
-## Où lire
-
-| Besoin | Fichier de `produit/` |
-|--------|-----------------------|
-| Vue d'ensemble, architecture, « où ajouter une fonctionnalité » | `README.md` |
-| Structure de la page, feuille de style chargée | `public/index.html` |
-| Design : couleurs, typographie, boutons, blocs, fenêtres modales, barre latérale | `public/style.css` (variables en tête de fichier : `--accent`, `--danger`, `--sidebar`, `--text`, `--border`, `--page-width`) |
-| Écran de page : fil d'Ariane, icône, couverture, titre | `src/client/app.ts` |
-| Barre latérale : arborescence, recherche, modèles, corbeille | `src/client/sidebar.ts` |
-| Éditeur de blocs : menu « / », poignée, déplacement | `src/client/editor.ts` |
-| Fenêtres modales : recherche, modèles, corbeille, icône, couverture | `src/client/modals.ts` |
-| Utilitaires d'interface : fabrique d'éléments, icônes, notification, menus contextuels | `src/client/dom.ts`, `src/client/icons.ts` |
-| Modèle de données : page, bloc, types de blocs | `src/shared/types.d.ts` |
-
-## Ce que le produit sait faire aujourd'hui
-
-- Des pages imbriquées, faites de blocs : texte, titres 1 à 3, listes à puces et
-  numérotées, cases à cocher, bascules, citations, encadrés, séparateurs, code.
-- Une barre latérale : arborescence, recherche rapide, modèles, corbeille.
-- Une icône et une couverture par page, des notifications brèves en bas d'écran.
-- Une corbeille : restauration et suppression définitive.
-
-## Ce que le produit ne sait pas faire
-
-Aucun compte, aucun rôle, aucun droit d'accès : toute personne qui a l'adresse
-voit et modifie les mêmes pages. Pas de commentaires. Toute story qui suppose
-un utilisateur identifié, un droit ou un commentaire dépasse donc le produit
-actuel : notez-le dans la carte de réutilisation, comme question ouverte
-**bloquante pour l'implémentation**, et simulez-le dans le prototype avec des
-personnes fictives.
-
-## Comment réutiliser
-
-1. Partez de la feuille de style du produit : copiez `public/style.css` en tête de
-   `prototype/assets/styles.css`, puis ajoutez en fin de fichier une section
-   « Ajouts du prototype ». N'utilisez pas `@import` : il ne fonctionne pas de
-   façon fiable quand la page est ouverte par double-clic.
-2. Reprenez les classes existantes (par exemple `.text-btn.primary`, `.ghost-btn`,
-   `.modal`) plutôt que d'en créer.
-3. Reprenez la structure de la page : barre latérale à gauche, page à droite.
-4. N'écrivez jamais dans `produit/`.</code></pre></div><h3 id="kit-exemples">exemples.md</h3><p>Un bon dossier et un mauvais, annotés.</p><div class="codewrap" data-file="exemples.md"><div class="codebar"><span>.cursor/skills/prototyper-epic/references/exemples.md</span><button class="dl-btn" type="button">Télécharger</button><button class="copy-btn" type="button">Copier</button></div><pre><code># Exemples annotés · un bon dossier, un mauvais
-
-Les exemples sont fictifs. Ils servent à comparer votre résultat, pas à le
-recopier.
-
-## Un bon dossier (extraits)
-
-Story fictive : AS2-01, « US-01 · Épingler une page ».
-
-**`brief.md`, carte de réutilisation**
-
-| Élément | Statut | Source |
-|---------|--------|--------|
-| Barre latérale et arborescence | Réutilisé | `produit/src/client/sidebar.ts`, classe `.sidebar` |
-| Bouton principal « Épingler » | Réutilisé | classe `.text-btn.primary` de `produit/public/style.css` |
-| Section « Épinglées » en haut de la barre latérale | Nouveau | AC-1 |
-| Notion de « propriétaire » d'une page | Impossible aujourd'hui | le produit n'a ni compte, ni droit → OQ-02, bloquante |
-
-**`TRACEABILITY.md`, une ligne**
-
-| Story | AC | REQ | État | Action |
-|-------|----|-----|------|--------|
-| AS2-01 | AC-1 | REQ-001 | `nominal` | ACT-001 (`data-act="ACT-001"`) |
-
-Pourquoi c'est bon : le critère est repris mot pour mot, il a un REQ, un état
-et une action repérable dans le prototype (P1) ; la limite du produit est
-nommée et devient une question bloquante (P3, P4).
-
-**`ACCEPTANCE_CRITERIA.md`, un critère**
-
-```text
-HYP-01 · Un lecteur seul ne peut pas épingler · Origine : Hypothèse · REQ-002 · OQ-03
-```
-
-Pourquoi c'est bon : un comportement qui n'est pas dans la story est marqué
-hypothèse et renvoie à une question (P4).
-
-**`handoff-manifest.json`** : valide, `status` à `review_required`, `validation` à
-`not_yet_validated`, `openQuestions` avec `blocking: true` pour OQ-02 (P7).
-
-## Un mauvais dossier
-
-| Défaut | Point DoD | Pourquoi c'est un problème |
-|--------|-----------|----------------------------|
-| Le prototype charge une police ou une icône depuis un CDN. | P6 | Il ne s'ouvre pas hors ligne. |
-| `styles.css` commence par `@import "../../produit/public/style.css"`. | P6 | Le chemin casse à l'ouverture par double-clic : la page s'affiche sans style. |
-| Le script est chargé avec `type="module"`. | P6 | Un module ne se charge pas depuis un fichier local : le prototype ne réagit à aucun clic. |
-| Un bouton « Supprimer » est affiché mais ne fait rien. | P1 | Une action sans `data-act` ni transition n'est pas traçable. |
-| Un message d'erreur « Quota dépassé (limite : 50) » apparaît alors que la story ne parle d'aucune limite. | P4 | Le chiffre est inventé : il aurait dû être une hypothèse avec une question. |
-| Aucun état vide, alors que la story décrit « aucune page épinglée ». | P2 | Le critère n'a pas d'état à montrer. |
-| Les couleurs sont inventées (`#ff6600`). | P3 | Le prototype ne ressemble plus au produit. |
-| Le manifeste dit `ready_for_implementation` sans validation. | P7 | Le Dev croit pouvoir commencer sur une base non relue. |
-| Un fichier de `produit/` a été modifié. | P8 | Le produit existant doit rester intact. |</code></pre></div>
-</section>
-<div class="part-label" id="depannage"><span>7</span>Se débloquer et dépannage</div>
-<section class="chapter" aria-labelledby="solutions"><h2 id="solutions">Se débloquer</h2><p class="section-meta">SI UNE ÉTAPE RÉSISTE</p><p>Bloquer fait partie de l’apprentissage : c’est souvent là qu’on comprend le rôle d’une brique. Avancez dans cet ordre :</p><ol><li>Relisez le jalon et le résultat attendu de l’étape : que vous dit le test sur ce qui manque ?</li><li>Ouvrez l’indice 1, puis l’indice 2.</li><li>Pour un problème d’outil (MCP, fichier non reconnu, prototype sans style), consultez le <a href="#aide">tableau de dépannage</a>.</li><li>Appelez l’animateur dans le chat de la visioconférence. Indiquez l’étape, ce que vous avez essayé et ce que l’agent a répondu, sans partager de secret.</li></ol><p>L’animateur dispose des briques de référence et d’un dossier d’exemple complet. Il peut vous montrer un extrait pour débloquer une étape, ou vous donner la skill ou l’agent complet aux seuils de secours de 00:50 et de 01:15. Toutes les briques de référence sont partagées au <a href="#bilan">bilan</a>.</p></section>
-<section class="chapter" aria-labelledby="aide"><h2 id="aide">En cas de problème et ressources</h2><p class="section-meta">À GARDER SOUS LA MAIN</p><p>Des vérifications ciblées et les sources utiles pour adapter vos briques à une mission client.</p><div class="table-wrap"><table><thead><tr><th scope="col">Symptôme</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Aucun outil Atlassian dans le chat</td><td>Dans les paramètres de Cursor, section MCP, vérifiez que le serveur Atlassian est activé, relancez l’authentification, puis ouvrez un nouveau chat. Si le problème persiste, prévenez l’animateur.</td></tr><tr><td>Connexion Atlassian refusée ou mauvais site</td><td>Vérifiez le compte de formation et choisissez le site <a href="https://one-atlas-jghm.atlassian.net" target="_blank" rel="noopener"><code>one-atlas-jghm.atlassian.net</code></a>. Ne copiez aucun jeton dans un fichier ou dans le chat.</td></tr><tr><td><code>produit/</code> est introuvable ou vide</td><td>Relancez le clone de l’exercice 0. Sans Git, téléchargez le dépôt en ZIP depuis GitHub et décompressez-le dans un dossier nommé <code>produit</code>.</td></tr><tr><td><code>/prototyper-epic</code> n’apparaît pas</td><td>Vérifiez le chemin <code>.cursor/skills/prototyper-epic/SKILL.md</code>, l’en-tête entre deux lignes <code>---</code>, et que <code>name</code> est identique au nom du dossier. Ouvrez un nouveau chat.</td></tr><tr><td>La skill délègue ou produit sans attendre</td><td>Votre <code>SKILL.md</code> doit dire qu’elle traite une étape à la fois et attend votre réponse, et que la production ne part que sur le GO exact. Corrigez-le, puis relancez la skill dans un nouveau chat.</td></tr><tr><td>Le navigateur ne s’ouvre pas à la fin de la production</td><td>L’ouverture est le dernier pas de l’agent, après ses contrôles : s’il a laissé un défaut non corrigé ou si la commande du système a échoué, il donne le chemin sans insister. Double-cliquez sur <code>prototype/index.html</code>, puis vérifiez que la consigne d’ouverture figure dans votre agent.</td></tr><tr><td>L’agent refuse mes stories : plus de deux</td><td>C’est la règle : une ou deux stories par passage. Choisissez un lot de deux dans l’ordre proposé et relancez la skill pour le suivant.</td></tr><tr><td>L’agent refuse l’epic : rapporteur différent</td><td>L’epic doit avoir votre compte pour rapporteur. Pour une epic de démonstration, donnez une dérogation écrite de votre main : elle est citée dans la section « Décisions » du brief.</td></tr><tr><td>L’agent n’est pas appelé</td><td>Vérifiez <code>.cursor/agents/epic-designer.md</code> et son en-tête. Demandez explicitement « Délègue à l’agent epic-designer ».</td></tr><tr><td>L’agent s’arrête avec une liste de manques</td><td>C’est voulu : il ne peut pas dialoguer. Complétez dans le chat de la skill, puis relancez la délégation avec toutes les entrées : mode, epic, stories, GO cité mot pour mot, chemin du produit.</td></tr><tr><td>L’agent écrit des fichiers pendant l’aperçu</td><td>Corrigez sa méthode : l’aperçu n’écrit rien. Supprimez le dossier <code>design-output/&lt;EPIC&gt;/</code> créé à tort, puis relancez l’aperçu.</td></tr><tr><td>Une story est refusée par l’agent</td><td>C’est normal si elle n’est pas <code>prete</code>, n’est pas sous votre epic ou n’a aucun critère AC-N. Reprenez-la au jour 2 avec votre skill d’affinage.</td></tr><tr><td>Le prototype s’affiche sans style</td><td>Point P6 : le prototype utilise un <code>@import</code> ou plusieurs feuilles. Une seule feuille liée par <code>&lt;link&gt;</code>, copie de <code>produit/public/style.css</code> suivie des ajouts. Corrigez la consigne de l’agent, puis relancez la production.</td></tr><tr><td>Le prototype ne réagit à aucun clic</td><td>Point P6 : un script <code>type="module"</code> ou un <code>fetch</code> ne fonctionne pas depuis un fichier local. Scripts classiques uniquement. Ouvrez la console du navigateur pour voir l’erreur.</td></tr><tr><td>Un bouton ne fait rien</td><td>Point P1 : l’action n’a pas de comportement ni de <code>data-act</code>. Demandez une correction citée mot pour mot, par la skill.</td></tr><tr><td>Un texte ou un chiffre est inventé</td><td>Point P4 : rappelez-lui la rule. Ce qui n’est pas dans la story est une <code>HYP-NN</code> avec une <code>OQ-NN</code>. Corrigez la consigne, puis relancez la production.</td></tr><tr><td>La story suppose un compte ou un droit</td><td>Ce n’est pas une erreur : le produit n’en a pas. Le prototype les simule avec des personnes fictives, et la carte de réutilisation en fait une question ouverte bloquante.</td></tr><tr><td>Le manifeste n’est pas valide</td><td>Demandez à Cursor de le valider contre <code>references/handoff-manifest.schema.json</code> et de corriger l’agent, pas le fichier à la main. Le statut ne peut être <code>ready_for_implementation</code> que si le sponsor et les utilisateurs ont validé.</td></tr><tr><td>Un fichier de <code>produit/</code> a changé</td><td>Point P8 : vérifiez avec <code>git -C produit status</code>, puis restaurez le fichier avec <code>git -C produit checkout -- &lt;fichier&gt;</code>. Ajoutez l’interdit à la rule et à l’agent.</td></tr><tr><td>La relance crée un second dossier</td><td>Corrigez l’agent : il doit mettre à jour <code>design-output/&lt;EPIC&gt;/</code> sur place. Ne supprimez rien avant d’avoir relu les deux dossiers.</td></tr><tr><td>Un commentaire de trace apparaît deux fois</td><td>Ne supprimez rien : signalez la story à l’animateur. Vérifiez ensuite que l’agent lit les commentaires avant d’écrire.</td></tr><tr><td>Confirmations MCP répétées</td><td>C’est normal pour les outils d’écriture. Acceptez au cas par cas ; ne désactivez pas globalement les protections.</td></tr><tr><td>Jira est indisponible</td><td>Continuez avec le texte de secours donné par l’animateur : l’agent le traite comme source <code>texte fourni</code> sans appeler Jira.</td></tr></tbody></table></div>
-<h2>Les ressources de l’atelier</h2><div class="resource-list">
-<a href="#kit"><strong>Références et fiches anatomie</strong><span>Définition de Done, contrat de transmission, schéma, repères produit, exemples et fiches anatomie des trois briques · dans ce guide ↓</span></a>
-<a href="#referentiel"><strong>Référentiel</strong><span>Les cinq temps, les points P1 à P8 et le contrat avec les jours 4 et 5 · dans ce guide ↑</span></a>
-<a href="produit-notion-like.html"><strong>Le produit « notion like »</strong><span>Ce qu’il fait, comment il est construit, ce qu’il ne fait pas encore</span></a>
-<a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener"><strong>Le code du produit</strong><span>Dépôt AI-SDLC-Application-Notion-Like et son README ↗</span></a>
-<a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener"><strong>Tableau Jira AS2</strong><span>Vos epics du jour 1 et vos stories du jour 2 ↗</span></a>
-<a href="jour-2-specify.html"><strong>Le guide du jour 2 · Specify</strong><span>De l’epic aux user stories prêtes à prototyper</span></a>
-</div>
-<h2>Sources et lectures</h2><ul class="sources">
-<li><a href="https://cursor.com/docs/rules">Cursor : Rules</a>, <a href="https://cursor.com/docs/skills">Skills</a>, <a href="https://cursor.com/docs/subagents">Subagents</a> et <a href="https://cursor.com/docs/mcp">MCP</a> — formats de fichiers et outils.</li>
-<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic : Building Effective Agents</a> — quand un seul agent suffit, et où placer l’humain.</li>
-<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic : Effective Context Engineering for AI Agents</a> — ce qu’un agent peut exploiter, et pourquoi il faut tout écrire.</li>
-<li><a href="https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/">Nielsen Norman Group : UX Prototypes, Low Fidelity vs. High Fidelity</a> — ce qu’un prototype permet de montrer et de valider.</li>
-<li><a href="https://gojko.net/2014/05/05/focus-on-key-examples/">Gojko Adzic : Focus on Key Examples</a> — peu d’exemples, bien choisis.</li>
-<li><a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/">GitHub : Spec Kit</a> et <a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">Birgitta Böckeler : outils de développement guidé par les spécifications</a> — écrire pour des agents.</li>
-<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules">MDN : JavaScript modules</a> — pourquoi un module ne se charge pas depuis un fichier local.</li>
-<li><a href="https://cucumber.io/docs/gherkin/reference/">Gherkin Reference</a> — la syntaxe des scénarios.</li>
-<li><a href="https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/">Connecteur Atlassian officiel</a> — installation et authentification.</li>
-</ul><p class="muted">Sources consultées le 7 décembre 2026. Les interfaces et les connecteurs évoluent : la répétition technique avant la session reste nécessaire.</p>
-<h2>Votre progression</h2><p>Aucun compte n’est requis et ce guide ne stocke aucune donnée Jira. Vous pouvez effacer les repères de progression de ce navigateur.</p><button class="button" id="reset-progress" type="button">Réinitialiser ma progression</button><p id="reset-message" role="status"></p>
-</section>
-<div class="part-label" id="cloture"><span>8</span>Bilan et partage</div>
-<section class="chapter" aria-labelledby="bilan"><h2 id="bilan">Bilan et partage</h2><p class="section-meta">BILAN · 01:45–02:00 · 15 MIN</p><p><strong>Le test de sortie.</strong> Dans un nouveau chat Agent, vérifiez que votre dossier de transmission est lisible par une machine.</p>
-<div class="codewrap"><div class="codebar"><span>Test de sortie</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Lis design-output/&lt;EPIC&gt;/handoff/handoff-manifest.json et valide-le
-contre .cursor/skills/prototyper-epic/references/handoff-manifest.schema.json.
-Dis si le manifeste est valide, quel est son statut, combien de
-questions ouvertes il contient et combien sont bloquantes. Ne modifie rien.</code></pre></div>
-<p>Le manifeste doit être valide, avec le statut <code>review_required</code>. Si ce n’est pas le cas, lisez le point de la DoD concerné : vous pourrez corriger votre agent ce soir, puis relancer la production.</p>
-<p><strong>La démo croisée.</strong> Si l’animateur le propose, ouvrez le prototype d’un autre participant et relevez un point : un critère qu’on voit bien, ou un comportement qu’on ne sait pas d’où il vient.</p>
-<p><strong>Le tour de table.</strong> Dans le chat de la visioconférence, répondez à cette question : quelle question ouverte bloquante votre agent a-t-il fait remonter, et qu’est-ce que le produit ne sait pas faire ? Quelques volontaires développent à l’oral.</p>
-<p><strong>Le partage.</strong> Partagez vos briques sur le canal indiqué par l’animateur : <code>.cursor/rules/proto-conventions.mdc</code>, le dossier <code>.cursor/skills/prototyper-epic/</code> et <code>.cursor/agents/epic-designer.md</code>.</p>
-<h2>Quatre questions pour ancrer</h2><ul class="think"><li>Pourquoi la conduite du PO est-elle une skill, et la production un agent ?</li><li>Qu’est-ce que le Dev ou le QA a compris, ou n’a pas pu comprendre, en lisant seulement le dossier ?</li><li>Quel comportement de votre prototype n’avait aucune source dans la story, et comment est-il noté ?</li><li>Qu’est-ce qui garantit qu’une relance met à jour le dossier sans le dupliquer ?</li></ul>
-<h2>Comparer avec les briques de référence</h2><p>Maintenant que vos briques fonctionnent, comparez-les avec celles de l’équipe pédagogique. Il n’y a pas un seul bon agent : seulement des agents qui passent les jalons. Cherchez ce que la référence prévoit et que vous n’aviez pas anticipé, et inversement.</p><div class="resource-list"><a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/blob/main/ateliers/03-prototype/solutions/README.md" target="_blank" rel="noopener"><strong>Briques de référence du jour 3</strong><span><code>ateliers/03-prototype/solutions/</code> · rule, skill et agent unique ; mode d’emploi dans le README</span></a><a href="https://github.com/viviencolas/ai-shift-sdlc-workshop/blob/main/ateliers/03-prototype/exemple/README.md" target="_blank" rel="noopener"><strong>Dossier d’exemple</strong><span><code>ateliers/03-prototype/exemple/</code> · le prototype et le dossier de transmission de l’epic de démonstration</span></a></div><p class="muted">Pour remplacer une de vos briques par la référence, copiez seulement son fichier : la copie du dossier entier écrase vos fichiers de même nom.</p>
-<label class="check"><input type="checkbox" data-check="bilan-manifeste"><span>Mon manifeste est valide et son statut est review_required.</span></label><label class="check"><input type="checkbox" data-check="bilan-share"><span>J’ai partagé mes briques et la question bloquante que mon agent a fait remonter.</span></label>
-</section>
-<div class="part-label" id="passage"><span>9</span>Passage au jour suivant</div>
-<section class="chapter" aria-labelledby="passage-j4"><h2 id="passage-j4">Ce que les jours 4 et 5 reprennent</h2><p class="section-meta">PASSAGE · VERS QUALITY ET CODE</p><p>Le prototype et le dossier sont dans votre dossier de travail : les agents des jours 4 et 5 les lisent depuis <code>design-output/&lt;EPIC&gt;/</code>. Les stories restent la source de vérité dans Jira ; le dossier n’en remplace aucune.</p><div class="table-wrap"><table><thead><tr><th scope="col">Ce qui passe</th><th scope="col">Où le lire</th><th scope="col">Qui le reprend</th></tr></thead><tbody><tr><td>Le prototype, comme référence de comportement</td><td><code>design-output/&lt;EPIC&gt;/prototype/index.html</code></td><td>Jour 4 Quality et jour 5 Code, en lecture seule</td></tr><tr><td>Les critères, leur origine et les hypothèses</td><td><code>handoff/ACCEPTANCE_CRITERIA.md</code></td><td>Jour 4 Quality (tests)</td></tr><tr><td>La traçabilité story, AC, REQ, état, action</td><td><code>handoff/TRACEABILITY.md</code></td><td>Jour 4 et jour 5</td></tr><tr><td>Le brief d’implémentation et le prompt de départ</td><td><code>handoff/IMPLEMENTATION_BRIEF.md</code>, <code>handoff/PROMPT_FOR_DEV_AGENT.md</code></td><td>Jour 5 Code</td></tr><tr><td>Le statut et les questions ouvertes</td><td><code>handoff/handoff-manifest.json</code></td><td>Jour 4 et jour 5</td></tr><tr><td>Les stories d’origine</td><td><a href="https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2" target="_blank" rel="noopener">Jira AS2</a>, enfants de votre epic</td><td>Source de vérité de tous les jours</td></tr></tbody></table></div>
-<p><strong>Un statut honnête.</strong> Tant que le sponsor et les utilisateurs n’ont pas relu le prototype, le statut reste <code>review_required</code> et les questions bloquantes restent ouvertes : l’agent du jour 5 doit s’arrêter dessus et demander une décision humaine.</p>
-<aside class="notebox"><strong>À confirmer avec les animateurs des jours 4 et 5</strong><p>Le contrat de transmission décrit ci-dessus est celui du jour 3. Les guides des jours 4 et 5 sont rédigés par leurs animateurs : la façon dont ils lisent ce dossier est à confirmer avec eux.</p></aside>
-<p><a class="text-link" href="jour-2-specify.html">← Revoir le jour 2 · Specify</a> <span><a class="button primary" href="jour-4-quality.html">Préparer le jour 4 <span aria-hidden="true">↗</span></a> <a class="text-link" href="jour-5-code.html">Voir le jour 5 · Code →</a></span></p>
-</section>
-<nav class="pager" aria-label="Jours précédent et suivant"><a href="jour-2-specify.html"><span>← Jour 2</span>Specify</a><a class="next" href="jour-4-quality.html"><span>Jour 4 →</span>Quality</a></nav>
-<footer class="footer">Guide AI SDLC · Agentic SDLC · semaine du 7 au 11 décembre 2026.<br>Présentation adaptée du <a href="https://agentic-sdlc-gilt.vercel.app/">manuel J3 de référence</a> de Yassine Aqejjaj. <button id="print" type="button">Imprimer la page</button></footer></main></div><button class="floating" id="back-top" type="button">↑ Haut de page</button><div id="toast" role="status" aria-live="polite"></div>
+</main></div><button class="floating" id="back-top" type="button">↑ Haut de page</button><div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
 const key=document.body.dataset.store||'ai-sdlc-guide';
@@ -1002,4 +750,4 @@ groups.forEach(x=>x.querySelector('.toc-sec').classList.toggle('has-active',x===
 if(g===last)return;last=g;groups.forEach(x=>setOpen(x,x===g));}
 new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
 sync();})();
-</script></body></html>
+</script><script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));var e=h&&document.getElementById(h);if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}}window.addEventListener('hashchange',o);document.addEventListener('DOMContentLoaded',o);document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').slice(1)===location.hash.slice(1))setTimeout(o,0);});})();</script></body></html>
