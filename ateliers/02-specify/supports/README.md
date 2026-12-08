@@ -17,6 +17,6 @@ Deux écrans :
 
 1. Ouvrez le support dans le navigateur, partagez ou projetez cette fenêtre (plein écran, touche F) : c'est la **fenêtre projetée**, celle que voient les participants.
 2. Appuyez sur P ou S, de préférence avant de passer en plein écran : la fenêtre présentateur s'ouvre. Déplacez-la sur votre **écran d'animateur** (le portable, pas l'écran partagé), puis agrandissez-la.
-3. Naviguez dans l'une ou l'autre des deux fenêtres (flèches) : elles restent synchronisées. Sur une slide à étapes, comme la slide 7 de la première partie, la flèche droite révèle d'abord l'étape suivante, puis passe à la slide suivante. La touche T de la vue présentateur lance ou met en pause le minuteur de l'exercice affiché.
+3. Naviguez dans l'une ou l'autre des deux fenêtres (flèches) : elles restent synchronisées. Sur une slide à étapes, comme les slides 3 et 8 de la première partie, la flèche droite révèle d'abord l'étape suivante, puis passe à la slide suivante. La touche T de la vue présentateur lance ou met en pause le minuteur de l'exercice affiché.
 
 Dans la vue présentateur : C met le chronomètre en pause, R le remet à zéro (à faire au démarrage du support), + et - changent la taille du texte. Le mode fonctionne sans serveur ni dépendance, depuis un fichier local ou publié ; si le navigateur bloque la fenêtre, autorisez les pop-up pour le site.
