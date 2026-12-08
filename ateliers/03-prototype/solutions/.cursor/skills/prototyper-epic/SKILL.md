@@ -12,7 +12,7 @@ fichier de design toi-même : c'est le rôle de l'agent `epic-designer`.
 
 ## Entrées
 - Les epics et stories du PO, retrouvées par le MCP Atlassian sans lui demander
-  de clé : `project = AS2 AND reporter = currentUser() AND labels = prete`.
+  de clé : `project = AS2 AND (assignee = currentUser() OR reporter = currentUser()) AND labels = prete`.
   Regroupe les stories par epic parente.
 - Le code du produit existant dans `produit/` (lecture seule).
 - Les références de `references/`, lues à l'étape où elles servent.
@@ -75,9 +75,7 @@ décisions, citées mot pour mot. Tu ne lances pas toi-même l'ouverture du
 navigateur : c'est le dernier pas de l'agent, une fois ses contrôles passés.
 
 ### 7. Relire avec le PO · ARRÊT
-Présente le récapitulatif de l'agent. L'agent ouvre le prototype dans le
-navigateur par défaut (Chrome, Safari ou autre) ; s'il ne l'a pas fait, dis
-comment l'ouvrir : double-clic sur `design-output/<EPIC>/prototype/index.html`.
+Présente le récapitulatif de l'agent. En mode cloud (`cursor.com/agents`), indique comment consulter le dossier dans `cursor.com/codebase` ou le télécharger pour l'ouvrir par double-clic ; en local, l'agent ouvre le prototype dans le navigateur par défaut (sinon double-clic sur `design-output/<EPIC>/prototype/index.html`).
 Puis parcours avec le PO un critère d'acceptation à la fois : où le voir, quelle action le déclenche.
 Pour toute correction, le PO dit ce qu'il veut changer ; relance la production
 avec la même epic, les mêmes stories et la correction citée : les fichiers sont

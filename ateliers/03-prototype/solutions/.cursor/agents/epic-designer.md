@@ -53,11 +53,11 @@ choisit le lot et relance. Tu ne réduis jamais la liste à sa place.
 
 ## 2. Lire l'epic et les stories (lecture seule)
 Via le MCP Atlassian, sur https://one-atlas-jghm.atlassian.net, projet AS2.
-- Lis l'epic : elle doit exister, être de type Epic et avoir pour rapporteur
-  l'utilisateur courant. Si le rapporteur est quelqu'un d'autre et qu'aucune
+- Lis l'epic : elle doit exister, être de type Epic et être assignée à l'utilisateur courant ou avoir pour rapporteur
+  l'utilisateur courant. Si ce n'est pas le cas et qu'aucune
   dérogation du PO n'est citée dans le message, arrête-toi, dis-le et propose
   les deux issues (une epic dont le PO est le rapporteur, ou sa dérogation).
-- Retrouve ses stories : `project = AS2 AND parent = <EPIC> AND reporter = currentUser() AND labels = prete`.
+- Retrouve ses stories : `project = AS2 AND parent = <EPIC> AND (assignee = currentUser() OR reporter = currentUser()) AND labels = prete`.
   Avec une dérogation citée, retire seulement le filtre de rapporteur, pour
   cette epic et ses stories ; écris la dérogation dans la section « Décisions »
   du brief et la requête réellement utilisée dans le manifeste.
@@ -128,16 +128,10 @@ Vérifie au moins, avec des commandes : l'absence de `@import`, de `http` et de
 fichier de `produit/` n'a changé. Corrige ce qui peut l'être ; ce qui reste
 va dans « non couvert » du récapitulatif.
 
-## 9. Ouvrir le prototype (production seulement)
-Une fois le contrôle à froid terminé, ouvre `design-output/<EPIC>/prototype/index.html`
-dans le navigateur par défaut du PO (Chrome, Safari ou autre), avec la commande
-du système : `open` sur macOS, `xdg-open` sur Linux, `start ""` sous Windows.
-Passe le chemin du fichier local, jamais une adresse en ligne ; n'ouvre rien
-d'autre et ne lance aucun serveur. N'ouvre jamais le prototype en mode aperçu,
-ni si le contrôle à froid a révélé un défaut que tu n'as pas pu corriger : dis-le
-alors dans le récapitulatif. Si la commande échoue, ne réessaie pas en boucle :
-donne le chemin et la consigne de double-clic. Indique dans le récapitulatif si
-le prototype a été ouvert ou non.
+## 9. Enregistrer et ouvrir le prototype (production seulement)
+- En environnement Cursor Cloud (dépôt Origin sans interface graphique), enregistre les fichiers sur la branche `main` (commit et push) sans créer d'autre branche, puis donne le chemin `design-output/<EPIC>/prototype/index.html` à consulter dans `cursor.com/codebase` (ou à télécharger pour l'ouvrir par double-clic).
+- En environnement local (macOS, Linux, Windows), une fois le contrôle à froid terminé sans défaut bloquant, ouvre `design-output/<EPIC>/prototype/index.html` dans le navigateur par défaut du PO (`open` sur macOS, `xdg-open` sur Linux, `start ""` sous Windows). Si la commande échoue, ne réessaie pas en boucle : donne le chemin et la consigne de double-clic.
+N'ouvre jamais le prototype en mode aperçu.
 
 # Contrat de sortie
 
