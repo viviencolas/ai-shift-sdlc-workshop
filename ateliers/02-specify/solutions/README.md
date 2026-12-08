@@ -45,6 +45,9 @@ Enregistre-les ensuite sur la branche main (commit et push), sans créer
 d'autre branche, puis liste le contenu de .cursor/.
 ```
 
+En local, collez le même prompt dans un chat Agent de votre projet du jour 1,
+sans la phrase « Enregistre-les ensuite sur la branche main… ».
+
 La copie écrase vos fichiers de même nom. Pour ne remplacer qu'une
 brique, ne citez que son fichier (par exemple
 `agents/jira-story-publisher.md`).
