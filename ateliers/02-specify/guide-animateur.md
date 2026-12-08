@@ -23,7 +23,7 @@ estimation n'est produite.
 |---|---|---|---|
 | 00:00 | 20 min | Exposé : de l'epic aux user stories, affiner et rendre nos US Ready (contrôles C1 à C10) | [Première partie](supports/support-premiere-partie.html) |
 | 00:20 | 10 min | Démonstration de la chaîne sur l'epic de démonstration | Première partie |
-| 00:30 | 5 min | Pause, puis exercice 0 : lire son epic | Première partie |
+| 00:30 | 5 min | Repères (ouvrir son espace), puis exercice 0 : lire son epic | Première partie |
 | 00:35 | 10 min | Exercice 1 : la rule | [Deuxième partie](supports/support-deuxieme-partie.html) |
 | 00:45 | 25 min | Exercice 2 : la skill | Deuxième partie |
 | 01:10 | 25 min | Exercice 3 : affiner son epic en jouant le PO | Deuxième partie |
@@ -43,7 +43,7 @@ estimation n'est produite.
 - [ ] Les membres ont le droit de créer un dépôt dans l'espace Origin `devoteam-ai-sdlc` ; sinon, l'animateur crée un dépôt privé `ai-shift-prénom` par participant et l'y invite.
 - [ ] Chaque participant a connecté le plugin Atlassian pour le cloud (connexion distincte de celle de l'app, site one-atlas-jghm) ; le prévoir dans le message de la veille, avec l'étape 1.2 du guide.
 - [ ] Une limite de dépense est posée pour les agents cloud de l'équipe, et le coût d'une journée a été estimé lors de la répétition.
-- [ ] Le rappel est prêt : chaque participant choisit son setup en haut du guide (« Mon setup ») et garde le même espace toute la journée. Cloud web : son dépôt et la branche `main` (celui du jour 1 s'il l'a fait sur le web), en gardant la ligne « Enregistre-le ensuite sur la branche main » des prompts. Projet local + GitHub : le projet Cursor du jour 1, en mode Agent. Le dire à l'ouverture et à la pause.
+- [ ] Le rappel est prêt : chaque participant choisit son setup en haut du guide (« Mon setup ») et garde le même espace toute la journée. Cloud web : son dépôt et la branche `main` (celui du jour 1 s'il l'a fait sur le web), en gardant la ligne « Enregistre-le ensuite sur la branche main » des prompts. Projet local + GitHub : le chat de son Projet Grok Build du jour 1 (rubrique Projects de la barre latérale, jamais « New Chat »). Le dire à l'ouverture et à la slide des repères (00:30).
 - [ ] Pour le setup Cloud web, l'animateur connaît l'enchaînement réel de l'étape 1.2 : « Start from scratch », « Create Repo » sous la conversation, « Other » puis `ai-shift-prénom`, « Next », « Private », « Create repository ».
 - [ ] Le lien du projet Jira [AS2](https://one-atlas-jghm.atlassian.net/jira/software/projects/AS2/list?jql=project%20%3D%20AS2%20ORDER%20BY%20cf%5B10019%5D%20ASC) est prêt à coller dans le chat de la visioconférence, avec celui du guide participant.
 - [ ] Le mode présentateur (touche P ou S) est testé sur les deux écrans, avec les deux supports : [`supports/README.md`](supports/README.md).
