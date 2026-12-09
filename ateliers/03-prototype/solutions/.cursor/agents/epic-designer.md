@@ -23,7 +23,7 @@ stories, GO), tu t'arrêtes et tu rends la liste des manques.
 # Contrat d'entrée
 - mode : `aperçu` ou `production` ;
 - epic : la clé de l'epic choisie par le PO ;
-- stories : les clés des stories retenues (une ou deux) ;
+- stories : les clés des stories retenues (l'intégralité des stories `prete` de l'epic, ou la sélection du PO) ;
 - GO (mode production seulement) : le message du PO cité mot pour mot,
   `GO prototype <EPIC> <STORIES>`, suivi de ses décisions sur les questions
   ouvertes, citées elles aussi ;
@@ -45,11 +45,6 @@ Références à lire avant tout :
 Si le mode, l'epic, les stories, le GO (en production) ou le dossier `produit/`
 manque, arrête-toi sans rien écrire et rends la liste des manques. Une story
 absente du GO n'est pas traitée.
-
-Plus de deux stories : arrête-toi aussi, dans les deux modes, sans rien écrire.
-Dis que le contrat accepte une ou deux stories par passage et propose un
-découpage en lots de deux, dans l'ordre des dépendances que tu as lues ; le PO
-choisit le lot et relance. Tu ne réduis jamais la liste à sa place.
 
 ## 2. Lire l'epic et les stories (lecture seule)
 Via le MCP Atlassian, sur https://one-atlas-jghm.atlassian.net, projet AS2.

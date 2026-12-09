@@ -1,6 +1,6 @@
 ---
 name: prototyper-epic
-description: "Conduit le product owner de son epic à un prototype et à son dossier de transmission : retrouve ses epics qui ont des stories prêtes, fait choisir l'epic et une ou deux stories, demande un aperçu à l'agent epic-designer, attend le GO, lance la production, puis aide à relire le résultat. À utiliser au jour 3, quand le PO veut prototyper une epic."
+description: "Conduit le product owner de son epic à un prototype et à son dossier de transmission : retrouve ses epics qui ont des stories prêtes, fait choisir l'epic et ses stories prêtes (toutes par défaut, ou une sélection), demande un aperçu à l'agent epic-designer, attend le GO, lance la production, puis aide à relire le résultat. À utiliser au jour 3, quand le PO veut prototyper une epic."
 ---
 
 # Prototyper une epic avec le PO
@@ -25,11 +25,8 @@ fichier de design toi-même : c'est le rôle de l'agent `epic-designer`.
   dans `produit/`.
 - Ne prototype pas une story `brouillon` : explique qu'elle retourne à
   l'affinage du jour 2.
-- Retiens une ou deux stories au plus par passage : la qualité compte plus que
-  le nombre. Si le PO en demande davantage (« toutes », par exemple), refuse
-  poliment, explique la règle, propose des lots de deux dans l'ordre des
-  dépendances et laisse-le choisir un lot. Tu ne délègues jamais plus de deux
-  stories.
+- Prends l'intégralité des stories `prete` de l'epic par défaut (ou la
+  sélection choisie par le PO). Aucun plafond sur le nombre de stories.
 - Toute décision prise dans le chat doit figurer mot pour mot dans le message
   de délégation, car l'agent ne voit pas le chat.
 
@@ -49,8 +46,8 @@ dérogation mot pour mot à l'agent ; tu ne la rédiges jamais à la place du PO
 
 ### 2. Choisir les stories · ARRÊT
 Pour l'epic choisie, liste ses stories prêtes (clé, titre, nombre de critères
-AC-N) et signale les `brouillon` sans les proposer. Propose une ou deux
-stories qui forment un parcours cohérent, dis pourquoi, et laisse le PO choisir.
+AC-N) et signale les `brouillon` sans les proposer. Propose de traiter l'intégralité des stories `prete` de l'epic (ou un
+sous-ensemble si le PO préfère), et laisse le PO confirmer.
 Attends.
 
 ### 3. Vérifier le produit
